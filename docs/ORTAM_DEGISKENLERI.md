@@ -74,6 +74,8 @@ Yayın adımı Faz 1 kodu hazır olunca yapılır.
 
 Vercel'e ayrıca girilecekler: `DATABASE_URL` (6543), beş `SUPABASE_S3_*`/`SUPABASE_BUCKET` satırı ve varsa e-posta satırları. `DB_TARGET`, `TEST_DATABASE_URL` ve `SUPABASE_ANON_KEY` girilmez.
 
+Vercel'de **Enable access to System Environment Variables** açık olmalı; uygulama deploy adreslerini buradan öğrenir.
+
 Vercel'de farklı olanlar: `DJANGO_DEBUG` boş, `DJANGO_SECRET_KEY` yeni üretilmiş, `ALLOWED_HOSTS=<uygulama>.vercel.app`,
 `CSRF_TRUSTED_ORIGINS=https://<uygulama>.vercel.app`, `SITE_URL` aynı adres, `MIGRATION_DATABASE_URL` girilmez.
 

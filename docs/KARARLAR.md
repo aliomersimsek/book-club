@@ -23,3 +23,4 @@
 | 2026-12-24 | E-posta doğrulaması kapalı (`ACCOUNT_EMAIL_VERIFICATION=none`). | Planda istenmiyor ve SMTP henüz yok. |
 | 2026-12-24 | Avatar en fazla 4 MB; sunucuda 512 px JPEG olarak yeniden kodlanır. | Vercel istek sınırı 4,5 MB; yeniden kodlama EXIF konumunu siler. |
 | 2026-12-24 | `check --deploy` W005 ve W021 bırakıldı. | `vercel.app` alt alan adında HSTS preload/subdomain ayarı bizim kararımız değil; alan adı Faz 8'de. |
+| 2026-12-24 | Vercel'in bildirdiği deploy, dal ve üretim adresleri `ALLOWED_HOSTS` ve `CSRF_TRUSTED_ORIGINS` listelerine eklenir; joker (`.vercel.app`) kullanılmaz. | Her deploy ayrı adres alıyor ve 400 veriyordu; liste dar kalıyor. |

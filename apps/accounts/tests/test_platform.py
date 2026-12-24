@@ -6,6 +6,7 @@ from django.core.management import CommandError, call_command
 from django.urls import reverse
 
 from config.database import database_config
+from config.hosts import vercel_hosts
 
 POOLER = "postgresql://postgres.abc:p%40ss@host.pooler.supabase.com"
 
@@ -49,3 +50,10 @@ def test_seed_demo_refuses_a_remote_database(settings, db):
 def test_healthz_is_public(client, db):
     response = client.get(reverse("healthz"))
     assert (response.status_code, response.json()) == (200, {"status": "ok"})
+
+
+def test_vercel_addresses_are_accepted_exactly():
+    environ = {"VERCEL_URL": "app-abc123-team.vercel.app",
+               "VERCEL_PROJECT_PRODUCTION_URL": "app.vercel.app", "VERCEL_BRANCH_URL": ""}
+    assert vercel_hosts(environ) == ["app-abc123-team.vercel.app", "app.vercel.app"]
+    assert vercel_hosts({}) == []

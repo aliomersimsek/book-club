@@ -6,6 +6,7 @@ from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 from config.database import database_config
+from config.hosts import vercel_hosts
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env.local")
@@ -38,6 +39,11 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
+if HOSTED:
+    # Every deployment gets its own address, which cannot be listed by hand. Only the exact
+    # names Vercel reports are accepted, never a *.vercel.app wildcard.
+    ALLOWED_HOSTS += vercel_hosts(os.environ)
+    CSRF_TRUSTED_ORIGINS += [f"https://{host}" for host in vercel_hosts(os.environ)]
 APP_NAME = env("APP_NAME", "Kitaplık")
 SITE_URL = env("SITE_URL", "http://localhost:8000")
 
