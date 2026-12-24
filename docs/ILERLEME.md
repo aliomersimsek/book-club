@@ -5,8 +5,8 @@
 | Faz | Konu | Durum |
 |---|---|---|
 | 0 | Prototip (yerel) | Uygulandı; kullanıcı incelemesi ve onayı bekliyor |
-| 1 | Altyapı ve giriş | Migration yapıldı; Vercel yayını ve yayında doğrulama bekliyor |
-| 2 | Katalog ve kütüphane | Başlamadı |
+| 1 | Altyapı ve giriş | Google hariç tamamlandı ve yayında doğrulandı |
+| 2 | Katalog ve kütüphane | Plan onayı bekliyor |
 | 3 | Barkod, QR, kapak fotoğrafı | Başlamadı |
 | 4 | Yapay zekâ asistanı | Başlamadı |
 | 5 | Kitap kulübü | Başlamadı |
@@ -25,12 +25,12 @@
 Doğrulama (2026-12-24): `pytest` 49 test geçti, `ruff` temiz. README adımları projenin temiz bir kopyasında çalıştırıldı (uv önbelleği ve kurulu Python 3.13 vardı). Ekranlar tarayıcıda 360 px genişlikte ölçüldü; gerçek telefonda denenmedi. Giriş ve kayıt ekranlarına menüden değil, çıkış yapınca ulaşılır.
 
 ### Faz 1
-- [ ] Yayındaki adreste iki yöntemle de giriş yapılıyor. (Google kısmı ertelendi, bkz. KARARLAR.md)
-- [ ] Veri Supabase'e yazılıyor; ardışık isteklerde prepared statement hatası yok.
-- [ ] Anon anahtarla tablolar okunamıyor.
+- [ ] Yayındaki adreste iki yöntemle de giriş yapılıyor. (Kullanıcı adı/e-posta + parola: kullanıcı yayında doğruladı. Google ertelendi.)
+- [x] Veri Supabase'e yazılıyor; ardışık isteklerde prepared statement hatası yok.
+- [x] Anon anahtarla tablolar okunamıyor.
 - [ ] Aynı e-postalı hesaplar kendiliğinden birleşmiyor. (Google ile birlikte ertelendi)
 
-Durum (2026-12-24): 68 test SQLite ve Postgres 17'de geçti. Kod özel GitHub deposunda. Üretim Supabase'e (Postgres 17) migration uygulandı: 23 tablonun hepsinde RLS açık; transaction pooler üzerinden 12 ardışık sorgu hatasız. Yukarıdaki maddeler yayında henüz **doğrulanmadı**: Vercel yayını yok, anon anahtar testi yapılmadı (`SUPABASE_ANON_KEY` boş), e-posta ayarları boş olduğu için şifre sıfırlama yayında çalışmayacak.
+Durum (2026-12-24): yayın https://book-club-seven-chi.vercel.app. 69 test (SQLite; Postgres 17'de 68 test, sonradan eklenen adres testi yalnızca SQLite'ta) geçti. Üretimde kayıt, kitap ekleme ve avatar yükleme doğrulandı; avatar Storage'da. Anon anahtarla REST istekleri veri döndürmüyor (503 PGRST002) ve `anon` rolü RLS nedeniyle satır görmüyor (23/23 tablo, politika yok). Doğrulanmadı: şifre sıfırlama (SMTP boş), yayında hız sınırı ve hesap silme, Data API düğmesinin kapalı olduğu (panelden bakılmadı).
 
 ### Faz 2
 - [ ] Türkçe ve yabancı kitap aranıp eklenebiliyor; kaynak çökünce elle giriş çalışıyor.
