@@ -1,0 +1,178 @@
+"""Library business rules (project plan sections 6.2 and 6.3)."""
+
+from django.db import transaction
+from django.db.models import Count, F
+from django.utils import timezone
+
+from apps.catalog import services as catalog
+from apps.catalog.text import normalize
+
+from .models import ProgressLog, UserBook
+
+Status = UserBook.Status
+
+SORTS = {
+    "added": "Eklenme",
+    "rating": "Puan",
+    "read": "Okuma tarihi",
+    "title": "Ad",
+}
+
+
+class LibraryError(Exception):
+    """A rule violation with a message that can be shown to the user."""
+
+
+def _log(user_book, from_page, to_page):
+    if from_page != to_page:
+        ProgressLog.objects.create(
+            user_book=user_book,
+            logged_on=timezone.localdate(),
+            from_page=from_page,
+            to_page=to_page,
+        )
+
+
+def _apply_status(user_book, status):
+    previous = user_book.status
+    today = timezone.localdate()
+    user_book.status = status
+    if status != Status.FINISHED:
+        user_book.finished_year = user_book.finished_month = None
+    if status == Status.READING and not user_book.started_on:
+        user_book.started_on = today
+    if status == Status.FINISHED and previous != Status.FINISHED:
+        user_book.finished_year, user_book.finished_month = today.year, today.month
+        total = user_book.total_pages
+        if total:
+            # Only a book that was being read counts as pages read today; shelving an
+            # old read must not inflate statistics or streaks.
+            if previous == Status.READING:
+                _log(user_book, user_book.current_page, total)
+            user_book.current_page = total
+
+
+@transaction.atomic
+def change_status(user_book, status):
+    if status not in Status.values:
+        raise LibraryError("Geçersiz raf.")
+    if status == user_book.status:
+        return user_book
+    if status == Status.READING and user_book.status == Status.FINISHED:
+        # Re-reading is out of scope, so this is a correction: start over from zero.
+        user_book.current_page = 0
+    _apply_status(user_book, status)
+    user_book.save()
+    return user_book
+
+
+@transaction.atomic
+def add_book(user, *, status, title, author_names, isbn13=None, genres=(), **fields):
+    """Return (user_book, created); an already shelved book is returned untouched."""
+    book = catalog.find_existing(user, title, author_names, isbn13)
+    if book is None:
+        book = catalog.create_book(
+            title=title,
+            author_names=author_names,
+            genres=genres,
+            created_by=user,
+            isbn13=isbn13,
+            **fields,
+        )
+    user_book, created = UserBook.objects.get_or_create(
+        user=user, book=book, defaults={"status": Status.WANT}
+    )
+    if created:
+        change_status(user_book, status)
+    return user_book, created
+
+
+@transaction.atomic
+def set_page(user_book, page):
+    """Record the current page. Return True when the last page has been reached."""
+    if user_book.status != Status.READING:
+        raise LibraryError("Sayfa yalnızca okuduğun kitaplar için güncellenir.")
+    if page < 0:
+        raise LibraryError("Sayfa numarası negatif olamaz.")
+    total = user_book.total_pages
+    if total and page > total:
+        raise LibraryError(f"Bu kitap {total} sayfa; daha büyük bir sayfa giremezsin.")
+    _log(user_book, user_book.current_page, page)
+    user_book.current_page = page
+    user_book.save()
+    return bool(total) and page == total
+
+
+def set_page_count(user_book, count):
+    """Set the page count of the reader's own edition; None falls back to the book's."""
+    if count is not None and count < 1:
+        raise LibraryError("Sayfa sayısı en az 1 olmalı.")
+    total = count or user_book.book.page_count
+    if user_book.status == Status.FINISHED and total:
+        user_book.current_page = total
+    elif total and user_book.current_page > total:
+        raise LibraryError(f"Kaldığın sayfa ({user_book.current_page}) bu sayıdan büyük.")
+    user_book.page_count_override = count
+    user_book.save()
+
+
+def set_rating(user_book, rating):
+    if not user_book.can_rate:
+        raise LibraryError("Yalnızca bitirdiğin veya yarım bıraktığın kitaplara puan verebilirsin.")
+    if rating is not None and rating not in range(1, 6):
+        raise LibraryError("Puan 1 ile 5 arasında olmalı.")
+    user_book.rating = rating
+    user_book.save()
+
+
+def set_review(user_book, review, visibility):
+    if visibility not in UserBook.Visibility.values:
+        raise LibraryError("Geçersiz görünürlük seçimi.")
+    user_book.review = review.strip()
+    user_book.review_visibility = visibility
+    user_book.save()
+
+
+def set_finished_date(user_book, year, month):
+    if user_book.status != Status.FINISHED:
+        raise LibraryError("Okuma tarihi yalnızca okuduğun kitaplar için girilir.")
+    today = timezone.localdate()
+    if month and not year:
+        raise LibraryError("Ay seçtiysen yılı da gir.")
+    if month and month not in range(1, 13):
+        raise LibraryError("Geçersiz ay.")
+    if year and year < 1900:
+        raise LibraryError("Yıl 1900 veya sonrası olmalı.")
+    if year and (year, month or 1) > (today.year, today.month):
+        raise LibraryError("Gelecek bir tarih giremezsin.")
+    user_book.finished_year, user_book.finished_month = year, month
+    user_book.save()
+
+
+def shelf(user, status, query="", genre="", sort="added"):
+    books = (
+        UserBook.objects.filter(user=user, status=status)
+        .select_related("book")
+        .prefetch_related("book__authors", "book__genres")
+    )
+    if query:
+        books = books.filter(book__search_text__contains=normalize(query))
+    if genre:
+        books = books.filter(book__genres__slug=genre)
+    order = {
+        "added": ["-created_at"],
+        "rating": [F("rating").desc(nulls_last=True), "-created_at"],
+        "read": [
+            F("finished_year").desc(nulls_last=True),
+            F("finished_month").desc(nulls_last=True),
+            "-created_at",
+        ],
+        "title": ["book__title_key"],
+    }
+    return books.order_by(*order.get(sort, order["added"]), "-pk")
+
+
+def shelf_counts(user):
+    rows = UserBook.objects.filter(user=user).values("status").annotate(total=Count("id"))
+    counts = {row["status"]: row["total"] for row in rows}
+    return {status: counts.get(status, 0) for status in Status.values}

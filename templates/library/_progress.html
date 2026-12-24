@@ -1,0 +1,30 @@
+<div id="progress-{{ item.pk }}" class="space-y-2">
+  {% if item.percent is not None %}
+  <div class="bar" role="progressbar" aria-label="Okuma ilerlemesi" aria-valuenow="{{ item.percent }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ item.percent }}%"></span></div>
+  <p class="text-sm font-medium">%{{ item.percent }} · {{ item.current_page }} / {{ item.total_pages }} sayfa</p>
+  {% else %}
+  <p class="text-sm font-medium">{{ item.current_page }}. sayfadasın. Yüzdeyi görmek için <a class="link" href="{% url 'book_detail' item.pk %}#sayfa-sayisi">toplam sayfa sayısını gir</a>.</p>
+  {% endif %}
+
+  {% if item.status == "reading" %}
+  <form method="post" action="{% url 'update_progress' item.pk %}" hx-post="{% url 'update_progress' item.pk %}" hx-target="#progress-{{ item.pk }}" hx-swap="outerHTML" hx-disabled-elt="find button" class="flex flex-wrap items-end gap-2" novalidate>
+    {% csrf_token %}
+    <label class="min-w-0 flex-1">Bulunduğun sayfa
+      <input type="number" name="page" min="0" {% if item.total_pages %}max="{{ item.total_pages }}"{% endif %} inputmode="numeric" value="{{ item.current_page }}">
+    </label>
+    <button class="btn">Kaydet</button>
+    <span class="muted hidden w-full [.htmx-request_&]:block" aria-live="polite">Kaydediliyor…</span>
+  </form>
+  {% endif %}
+
+  {% if progress_error %}<p role="alert" class="text-sm text-red-700">{{ progress_error }}</p>{% endif %}
+
+  {% if reached_end and item.status == "reading" %}
+  <form method="post" action="{% url 'update_status' item.pk %}" class="flex flex-wrap items-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 p-3">
+    {% csrf_token %}
+    <p class="text-sm font-semibold">Son sayfaya ulaştın. Bitirdin mi?</p>
+    <input type="hidden" name="status" value="finished">
+    <button class="btn">Evet, bitirdim</button>
+  </form>
+  {% endif %}
+</div>

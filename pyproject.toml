@@ -1,0 +1,36 @@
+[project]
+name = "book-club"
+version = "0.1.0"
+description = "Kitap takip ve kitap kulübü uygulaması"
+readme = "README.md"
+authors = [
+    { name = "Ali Ömer Şimşek", email = "aliomersimsek@gmail.com" }
+]
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "django>=5.2,<5.3",
+    "django-allauth>=65",
+    "django-storages[s3]>=1.14",
+    "pillow>=11",
+    "psycopg[binary]>=3.2",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-django>=4.9", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["apps"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["migrations", ".tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "DJ"]

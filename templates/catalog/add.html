@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Kitap ekle{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold">Kitap ekle</h1>
+<div x-data="{ tab: 'manual' }" class="space-y-4">
+  <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <button type="button" @click="tab = 'manual'" :class="tab === 'manual' ? 'btn' : 'btn-secondary'" :aria-pressed="tab === 'manual'" class="min-w-0">Elle giriş</button>
+    <button type="button" @click="tab = 'scan'" :class="tab === 'scan' ? 'btn' : 'btn-secondary'" :aria-pressed="tab === 'scan'" class="min-w-0">Barkod / QR</button>
+    <button type="button" @click="tab = 'photo'" :class="tab === 'photo' ? 'btn' : 'btn-secondary'" :aria-pressed="tab === 'photo'" class="min-w-0">Kapak fotoğrafı</button>
+    <button type="button" @click="tab = 'search'" :class="tab === 'search' ? 'btn' : 'btn-secondary'" :aria-pressed="tab === 'search'" class="min-w-0">Arama</button>
+  </div>
+
+  <form method="post" class="card space-y-3" x-show="tab === 'manual'" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% include "_field.html" with field=form.title %}
+    {% include "_field.html" with field=form.authors %}
+    {% include "_field.html" with field=form.status %}
+    {% include "_field.html" with field=form.page_count %}
+    {% include "_field.html" with field=form.isbn %}
+    <fieldset>
+      <legend class="text-sm font-medium text-stone-700">Tür</legend>
+      <div class="mt-1 grid grid-cols-2 gap-1">
+        {% for box in form.genres %}<label class="flex items-center gap-2">{{ box.tag }} {{ box.choice_label }}</label>{% endfor %}
+      </div>
+    </fieldset>
+    {% include "_field.html" with field=form.publisher %}
+    {% include "_field.html" with field=form.published_year %}
+    {% include "_field.html" with field=form.language %}
+    {% include "_field.html" with field=form.description %}
+    <button class="btn w-full">Kütüphaneme ekle</button>
+  </form>
+
+  <section class="card space-y-3 text-center" x-show="tab === 'scan'" x-cloak>
+    {% include "_sample_badge.html" %}
+    <div class="mx-auto flex h-40 max-w-xs items-center justify-center rounded-lg bg-stone-800 text-sm text-white">Kamera önizlemesi burada olacak</div>
+    <p class="muted">Kitabın arkasındaki barkod okutulacak. Tarama Faz 3'te çalışacak.</p>
+    <button type="button" class="btn w-full" disabled>Taramayı başlat</button>
+  </section>
+
+  <section class="card space-y-3" x-show="tab === 'photo'" x-cloak>
+    {% include "_sample_badge.html" %}
+    <p class="muted">Kapak fotoğrafından tanıma Faz 3'te çalışacak. Örnek adaylar:</p>
+    <ul class="space-y-2">
+      <li class="flex items-center justify-between gap-2"><span class="text-sm">Kürk Mantolu Madonna · Sabahattin Ali</span><button type="button" class="btn-secondary" disabled>Seç</button></li>
+      <li class="flex items-center justify-between gap-2"><span class="text-sm">İçimizdeki Şeytan · Sabahattin Ali</span><button type="button" class="btn-secondary" disabled>Seç</button></li>
+    </ul>
+  </section>
+
+  <section class="card space-y-3" x-show="tab === 'search'" x-cloak>
+    {% include "_sample_badge.html" %}
+    <label class="block">Ad, yazar veya ISBN<input type="search" disabled></label>
+    <p class="muted">Katalog araması Faz 2'de çalışacak. Örnek sonuç:</p>
+    <p class="text-sm">Tutunamayanlar · Oğuz Atay</p>
+  </section>
+</div>
+{% endblock %}

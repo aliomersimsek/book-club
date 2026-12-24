@@ -1,0 +1,7 @@
+.env*
+.tools
+.venv
+db.sqlite3
+media
+.idea
+.claude

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Giriş{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold">Giriş yap</h1>
+<form method="post" action="{% url 'account_login' %}" class="card space-y-3">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% include "_field.html" with field=form.login %}
+  {% include "_field.html" with field=form.password %}
+  {% if form.remember %}<label class="flex items-center gap-2">{{ form.remember }} Beni hatırla</label>{% endif %}
+  {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+  <button class="btn w-full">Giriş yap</button>
+</form>
+<p class="text-sm"><a class="link" href="{% url 'account_reset_password' %}">Şifremi unuttum</a></p>
+<p class="text-sm">Hesabın yok mu? <a class="link" href="{% url 'account_signup' %}">Kayıt ol</a></p>
+{% endblock %}

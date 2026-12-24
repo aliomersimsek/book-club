@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Hesabı sil{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold">Hesabı sil</h1>
+<p class="text-sm">Hesabın, kütüphanen, puanların, yorumların, ilerleme geçmişin ve profil fotoğrafın kalıcı olarak silinir. <strong>Bu işlem geri alınamaz.</strong></p>
+<form method="post" class="card space-y-3">
+  {% csrf_token %}
+  {% include "_field.html" with field=form.password %}
+  <button class="btn w-full">Hesabımı kalıcı olarak sil</button>
+</form>
+<p><a class="link" href="{% url 'profile' %}">Vazgeç</a></p>
+{% endblock %}

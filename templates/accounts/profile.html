@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Profil{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold break-words">{{ user.username }}</h1>
+<p><a class="link" href="{% url 'stats' %}">İstatistiklerim</a></p>
+
+<section class="card space-y-3">
+  <h2 class="font-semibold">Profil fotoğrafı</h2>
+  {% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="Profil fotoğrafın" class="size-20 rounded-full object-cover">{% endif %}
+  <form method="post" action="{% url 'avatar' %}" enctype="multipart/form-data" class="space-y-2">
+    {% csrf_token %}
+    <label class="block">Fotoğraf seç<input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" required data-shrink></label>
+    <button class="btn">Yükle</button>
+  </form>
+  {% if profile.avatar %}<form method="post" action="{% url 'avatar' %}">{% csrf_token %}<button name="remove" value="1" class="link cursor-pointer text-sm">Fotoğrafı kaldır</button></form>{% endif %}
+</section>
+
+<section class="card space-y-3">
+  <h2 class="font-semibold">Ayarlar</h2>
+  <form method="post" class="space-y-3">
+    {% csrf_token %}
+    {% include "_field.html" with field=form.display_name %}
+    {% include "_field.html" with field=form.yearly_goal %}
+    <label class="flex items-center gap-2">{{ form.email_notifications }} E-posta bildirimleri</label>
+    <button class="btn">Kaydet</button>
+  </form>
+</section>
+
+<section class="card space-y-3">
+  <div class="flex items-center justify-between gap-2"><h2 class="font-semibold">Rozetler</h2>{% include "_sample_badge.html" %}</div>
+  <ul class="grid grid-cols-2 gap-2">
+    {% for badge in badges %}
+    <li class="rounded-lg border p-3 {% if badge.earned %}border-emerald-300 bg-emerald-50{% else %}border-stone-200 bg-stone-100{% endif %}">
+      <p class="text-sm font-semibold">{{ badge.name }}</p>
+      <p class="muted">{{ badge.condition }}</p>
+      <p class="mt-1 text-xs font-medium">{% if badge.earned %}Kazanıldı{% else %}Kilitli · {{ badge.progress }}{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="card space-y-2">
+  <h2 class="font-semibold">Hesap</h2>
+  <p><a class="link" href="{% url 'account_change_password' %}">Parolayı değiştir</a></p>
+  <p><a class="link" href="{% url 'delete_account' %}">Hesabı sil</a></p>
+  <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button class="btn-secondary w-full">Çıkış yap</button></form>
+</section>
+<script src="{% static 'js/avatar.js' %}" defer></script>
+{% endblock %}

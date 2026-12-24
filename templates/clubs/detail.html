@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ club.name }}{% endblock %}
+{% block content %}
+<div class="flex items-start justify-between gap-2"><h1 class="min-w-0 text-2xl font-bold break-words">{{ club.name }}</h1>{% include "_sample_badge.html" %}</div>
+<p class="muted">{{ club.description }}</p>
+
+<section class="card space-y-1">
+  <h2 class="font-semibold">Ortak kitap</h2>
+  <p class="text-sm">{{ club.book }} · {{ club.author }}</p>
+  <p class="muted">Hedef: {{ club.target }}</p>
+  <button type="button" class="btn" disabled>Okumaya başla</button>
+</section>
+
+<section class="card space-y-3">
+  <h2 class="font-semibold">İlerleme panosu</h2>
+  <ul class="space-y-3">
+    {% for member in members %}
+    <li class="flex items-center gap-3">
+      <span aria-hidden="true" class="flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-900">{{ member.initial }}</span>
+      <div class="min-w-0 flex-1">
+        <p class="flex justify-between gap-2 text-sm"><span class="font-medium">{{ member.name }}</span><span>{% if member.percent is not None %}%{{ member.percent }}{% else %}{{ member.state }}{% endif %}</span></p>
+        <div class="bar" aria-hidden="true"><span style="width: {{ member.percent|default:0 }}%"></span></div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="card space-y-1">
+  <h2 class="font-semibold">Toplantı</h2>
+  <p class="text-xl font-bold text-emerald-800">{{ meeting.days_left }} gün kaldı</p>
+  <p class="text-sm">{{ meeting.when }} · {{ meeting.where }}</p>
+  <p class="muted">{{ meeting.message }}</p>
+</section>
+
+<section class="card space-y-3">
+  <h2 class="font-semibold">Kitap önerileri</h2>
+  <ul class="space-y-3">
+    {% for item in suggestions %}
+    <li>
+      <p class="text-sm font-semibold">{{ item.title }}</p>
+      <p class="muted">{{ item.by }}: {{ item.note }}</p>
+      <p class="text-sm">Ortalama {{ item.average }} · {{ item.votes }} oy</p>
+    </li>
+    {% empty %}<li class="empty">Henüz öneri yok.</li>{% endfor %}
+  </ul>
+  <button type="button" class="btn-secondary" disabled>Kitap öner (Faz 5'te)</button>
+</section>
+
+<section class="card space-y-2">
+  <h2 class="font-semibold">Üyeler</h2>
+  <ul class="space-y-1 text-sm">{% for member in members %}<li>{{ member.name }} <span class="muted">· {{ member.role }}</span></li>{% endfor %}</ul>
+  <button type="button" class="btn-secondary" disabled>Davet et (Faz 5'te)</button>
+</section>
+{% endblock %}

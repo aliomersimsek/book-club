@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Kütüphane{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold">Kütüphane</h1>
+<div id="shelf" class="space-y-4">
+  <nav aria-label="Raflar">
+    <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      {% for value, label, count in tabs %}
+      <li><a href="?tab={{ value }}" class="flex h-full items-center justify-between gap-1 rounded-lg border px-3 py-2 text-sm font-medium {% if value == status %}border-emerald-700 bg-emerald-700 text-white{% else %}border-stone-300 bg-white{% endif %}" {% if value == status %}aria-current="true"{% endif %}><span>{{ label }}</span><span>{{ count }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <form method="get" action="{% url 'library' %}" class="card grid grid-cols-2 gap-2"
+        hx-get="{% url 'library' %}" hx-target="#shelf" hx-select="#shelf" hx-swap="outerHTML" hx-push-url="true" hx-indicator="#shelf-loading">
+    <input type="hidden" name="tab" value="{{ status }}">
+    <label class="col-span-2">Kütüphanede ara
+      <input type="search" name="q" value="{{ query }}" placeholder="Ad, yazar veya ISBN">
+    </label>
+    <label>Tür
+      <select name="genre"><option value="">Tümü</option>{% for g in genres %}<option value="{{ g.slug }}" {% if g.slug == genre %}selected{% endif %}>{{ g.name_tr }}</option>{% endfor %}</select>
+    </label>
+    <label>Sıralama
+      <select name="sort">{% for value, label in sorts %}<option value="{{ value }}" {% if value == sort %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    </label>
+    <button class="btn col-span-2">Uygula</button>
+    <p id="shelf-loading" class="htmx-indicator muted col-span-2" aria-live="polite">Yükleniyor…</p>
+  </form>
+
+  <ul class="space-y-2">
+    {% for item in books %}
+    <li class="card space-y-1">
+      <a class="link break-words" href="{% url 'book_detail' item.pk %}">{{ item.book.title }}</a>
+      <p class="muted">{{ item.book.author_names }}</p>
+      {% if item.status == "reading" and item.percent is not None %}
+      <div class="bar" aria-hidden="true"><span style="width: {{ item.percent }}%"></span></div>
+      <p class="text-xs font-medium">%{{ item.percent }}</p>
+      {% endif %}
+      {% if item.can_rate and item.rating %}<p class="text-sm">Puanın: {{ item.rating }} / 5</p>{% endif %}
+    </li>
+    {% empty %}
+    <li class="empty">{% if query or genre %}Aramana uyan kitap yok.{% else %}Bu raf boş. <a class="link" href="{% url 'add_book' %}">Kitap ekle</a>{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

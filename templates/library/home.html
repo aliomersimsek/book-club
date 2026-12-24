@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Ana sayfa{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold">Merhaba, {{ user.profile.display_name|default:user.username }}</h1>
+
+<section class="space-y-3">
+  <h2 class="font-semibold">Şu an okuduklarım</h2>
+  {% for item in reading %}
+  <article class="card space-y-2">
+    <p><a class="link break-words" href="{% url 'book_detail' item.pk %}">{{ item.book.title }}</a></p>
+    <p class="muted">{{ item.book.author_names }}</p>
+    {% include "library/_progress.html" %}
+  </article>
+  {% empty %}
+  <p class="empty">Şu an okuduğun bir kitap yok. <a class="link" href="{% url 'add_book' %}">Kitap ekle</a></p>
+  {% endfor %}
+</section>
+
+<section class="card space-y-1">
+  <div class="flex items-center justify-between gap-2"><h2 class="font-semibold">Yaklaşan toplantı</h2>{% include "_sample_badge.html" %}</div>
+  <p class="text-2xl font-bold text-emerald-800">{{ meeting.days_left }} gün kaldı</p>
+  <p class="muted">{{ meeting.club }} · {{ meeting.when }}</p>
+  <p class="text-sm">{{ meeting.message }}</p>
+  <a class="link text-sm" href="{% url 'club_detail' %}">Kulübe git</a>
+</section>
+
+<section class="card space-y-2">
+  <div class="flex items-center justify-between gap-2"><h2 class="font-semibold">Sana öneriler</h2>{% include "_sample_badge.html" %}</div>
+  <ul class="space-y-2">
+    {% for book in recommendations %}<li><p class="text-sm font-semibold">{{ book.title }} <span class="muted">· {{ book.author }}</span></p><p class="muted">{{ book.reason }}</p></li>{% endfor %}
+  </ul>
+  <a class="link text-sm" href="{% url 'assistant' %}">Tümünü gör</a>
+</section>
+
+<section class="card space-y-2">
+  <div class="flex items-center justify-between gap-2"><h2 class="font-semibold">Popülerler</h2>{% include "_sample_badge.html" %}</div>
+  <ol class="space-y-1 text-sm">
+    {% for book in popular %}<li>{{ book.rank }}. {{ book.title }} <span class="muted">· {{ book.author }}</span></li>{% endfor %}
+  </ol>
+</section>
+
+<p><a class="link" href="{% url 'stats' %}">İstatistiklerim</a></p>
+{% endblock %}

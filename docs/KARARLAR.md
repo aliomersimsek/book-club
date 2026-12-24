@@ -1,0 +1,25 @@
+# Kararlar
+
+| Tarih | Karar | Gerekçe |
+|---|---|---|
+| 2026-12-24 | Plan dosyası `docs/PROJE_PLANI.md` konumunda kalır (Bölüm 4 ağacında kökte görünüyor). | Dosya zaten orada; taşımanın faydası yok. |
+| 2026-12-24 | Proje kökü mevcut `book_club/` klasörüdür (ağaçtaki `kitaplik/` yerine). | Ad geçici; uygulama adı `APP_NAME` ayarından gelir. |
+| 2026-12-24 | Python 3.13 (3.16 alfa yerine); `src/` iskeleti silindi. | Plan 3.13 istiyor, Django 5.2 alfa sürümü desteklemiyor; klasör yapısı Bölüm 4'e uyduruldu. Kullanıcı onayladı. |
+| 2026-12-24 | Kütüphane araması, filtre, sıralama, `ProgressLog`, "Bitirdin mi?" ve kişisel sayfa sayısı Faz 0'da gerçek. | Planda ne gerçek ne örnek sayılmıştı; maliyeti düşük. |
+| 2026-12-24 | Okuduklarım/yarım rafından çıkan kitabın puanı saklanır, gösterilmez; bitiş tarihi silinir. | Planda belirtilmemiş; veri kaybetmeden düzeltmeye izin verir. |
+| 2026-12-24 | `finished` → `reading` geçişinde sayfa sıfırlanır. | Yeniden okuma kapsam dışı; geçiş düzeltme sayılır. |
+| 2026-12-24 | Bitirince `ProgressLog` yalnızca kitap `reading` durumundayken yazılır. | Eskiden okunan kitabı rafa koymak bugünün sayfa ve seri istatistiğini şişirmesin. |
+| 2026-12-24 | `Book` üzerinde `title_key` ve `search_text` alanları. | SQLite Türkçe harflerde büyük/küçük harf duyarsız arama yapamıyor; I/ı/İ/i eşit sayılır. |
+| 2026-12-24 | Elle eklenen kitap, ISBN yoksa başka kullanıcıyla paylaşılmaz. | Gizlilik; ortak katalog davranışı Faz 2'de netleşecek. ISBN eşleşirse aynı kayıt kullanılır. |
+| 2026-12-24 | Kayıtta e-posta zorunlu; Google düğmesi ve şifre sıfırlama Faz 0'da pasif. | Bölüm 6.1 e-posta istiyor; diğerleri Faz 1 işi. |
+| 2026-12-24 | İstatistik, bildirimler ve profile üst çubuk, ana sayfa ve profilden erişilir. | Alt menü beş öğeyle sınırlı. |
+| 2026-12-24 | `Profile.avatar` ve `Book.cover_file` şimdilik metin alanı. | Yükleme Faz 1'de Supabase Storage ile gelecek; Faz 0'da Pillow gerekmez. |
+| 2026-12-24 | `DJANGO_DEBUG` varsayılan kapalı; yerelde `.env.local` ile açılır. | Yanlışlıkla üretimde açık kalmasın. |
+| 2026-12-24 | Kütüphaneden kitap kaldırma Faz 2'ye eklendi (kullanıcı isteği). Kayıt ve ilerleme geçmişi silinir, katalogdaki kitap kalır. | Yanlış eklenen kitap silinemiyordu. |
+| 2026-12-24 | Google ile giriş ertelendi (kullanıcı isteği); kullanıcı hatırlatınca eklenecek. Faz 1 kullanıcı adı + şifre girişiyle ilerler. | Şimdilik istenmiyor. |
+| 2026-12-24 | Yerel makine SQLite'ta kalır; Supabase'e `DEBUG` kapalıyken veya `DB_TARGET` ile bağlanılır. Testler her zaman SQLite veya `TEST_DATABASE_URL` kullanır. | Tek Supabase projesi üretimdir; örnek hesaplar ve denemeler oraya gitmemeli. Kullanıcı onayladı. |
+| 2026-12-24 | Hesap silme Faz 1'de; kulüp sahibi silemez. Kullanıcının başkasınca kullanılmayan elle eklediği kitaplar da silinir. | Planda hiçbir faza yazılmamıştı; devir Faz 5'te gelecek. |
+| 2026-12-24 | Hız sınırı sayaçları veritabanı önbelleğinde; istemci IP'si `x-vercel-forwarded-for`. | Serverless örnekler belleği paylaşmaz; başlığı Vercel yazar. |
+| 2026-12-24 | E-posta doğrulaması kapalı (`ACCOUNT_EMAIL_VERIFICATION=none`). | Planda istenmiyor ve SMTP henüz yok. |
+| 2026-12-24 | Avatar en fazla 4 MB; sunucuda 512 px JPEG olarak yeniden kodlanır. | Vercel istek sınırı 4,5 MB; yeniden kodlama EXIF konumunu siler. |
+| 2026-12-24 | `check --deploy` W005 ve W021 bırakıldı. | `vercel.app` alt alan adında HSTS preload/subdomain ayarı bizim kararımız değil; alan adı Faz 8'de. |

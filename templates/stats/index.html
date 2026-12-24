@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}İstatistik{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between gap-2"><h1 class="text-2xl font-bold">İstatistik</h1>{% include "_sample_badge.html" %}</div>
+<form method="get" class="flex items-end gap-2">
+  <label class="flex-1">Yıl<select name="yil">{% for y in years %}<option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></label>
+  <button class="btn-secondary">Göster</button>
+</form>
+
+<dl class="grid grid-cols-2 gap-2">
+  <div class="card"><dt class="muted">Biten kitap</dt><dd class="text-2xl font-bold">{{ data.books }}</dd></div>
+  <div class="card"><dt class="muted">Okunan sayfa</dt><dd class="text-2xl font-bold">{{ data.pages }}</dd></div>
+  <div class="card"><dt class="muted">Ortalama puan</dt><dd class="text-2xl font-bold">{{ data.average_rating }}</dd></div>
+  <div class="card"><dt class="muted">Ortalama uzunluk</dt><dd class="text-2xl font-bold">{{ data.average_length }}</dd></div>
+  <div class="card"><dt class="muted">Tamamlama oranı</dt><dd class="text-2xl font-bold">%{{ data.completion }}</dd></div>
+  <div class="card"><dt class="muted">Okuma serisi</dt><dd class="text-2xl font-bold">{{ data.streak }} gün</dd></div>
+</dl>
+
+<section class="card space-y-2">
+  <h2 class="font-semibold">Yıllık hedef</h2>
+  <div class="bar" aria-hidden="true"><span style="width: {{ goal_percent }}%"></span></div>
+  <p class="text-sm">{{ data.books }} / {{ data.goal }} kitap (%{{ goal_percent }})</p>
+</section>
+
+<section class="card space-y-2">
+  <h2 class="font-semibold">Aylık biten kitap</h2>
+  <div class="relative h-52"><canvas id="monthly-chart" role="img" aria-label="Aylara göre biten kitap grafiği; sayılar aşağıdaki listede"></canvas></div>
+  <dl class="grid grid-cols-4 gap-1 text-center text-xs">
+    {% for month, value in monthly %}<div class="rounded bg-stone-100 py-1"><dt>{{ month }}</dt><dd class="font-bold">{{ value }}</dd></div>{% endfor %}
+  </dl>
+  {% if data.unknown_month %}<p class="muted">Ayı bilinmeyen: {{ data.unknown_month }} kitap.</p>{% endif %}
+</section>
+
+<section class="card grid grid-cols-1 gap-4 sm:grid-cols-3">
+  <div><h2 class="font-semibold">Türler</h2><ul class="text-sm">{% for name, count in data.genres %}<li>{{ name }}: {{ count }}</li>{% endfor %}</ul></div>
+  <div><h2 class="font-semibold">Yazarlar</h2><ul class="text-sm">{% for name, count in data.authors %}<li>{{ name }}: {{ count }}</li>{% endfor %}</ul></div>
+  <div><h2 class="font-semibold">Puan dağılımı</h2><ul class="text-sm">{% for star, count in data.ratings %}<li>{{ star }} yıldız: {{ count }}</li>{% endfor %}</ul></div>
+</section>
+
+<p><a class="link" href="{% url 'profile' %}">Rozetlerimi gör</a></p>
+{{ chart|json_script:"chart-data" }}
+<script src="{% static 'vendor/chart.umd.js' %}" defer></script>
+<script src="{% static 'js/stats.js' %}" defer></script>
+{% endblock %}

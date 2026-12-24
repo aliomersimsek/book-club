@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Kayıt{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold">Kayıt ol</h1>
+<form method="post" action="{% url 'account_signup' %}" class="card space-y-3">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form.visible_fields %}{% include "_field.html" %}{% endfor %}
+  {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+  {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+  <button class="btn w-full">Hesap oluştur</button>
+</form>
+<p class="text-sm">Zaten hesabın var mı? <a class="link" href="{% url 'account_login' %}">Giriş yap</a></p>
+{% endblock %}

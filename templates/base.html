@@ -1,0 +1,48 @@
+{% load static %}<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="htmx-config" content='{"includeIndicatorStyles": true, "allowEval": false}'>
+  <title>{% block title %}{% endblock %} · {{ APP_NAME }}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <header class="sticky top-0 z-10 border-b border-stone-200 bg-white">
+    <div class="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-3">
+      <a href="{% url 'home' %}" class="truncate text-lg font-bold text-emerald-800">{{ APP_NAME }}</a>
+      {% if user.is_authenticated %}
+      <div class="flex shrink-0 items-center gap-4 text-sm font-medium">
+        <a href="{% url 'notifications' %}">Bildirimler</a>
+        <a href="{% url 'profile' %}">Profil</a>
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-2xl space-y-4 px-4 pt-4 pb-28 {% block main_class %}{% endblock %}">
+    {% for message in messages %}
+    <p role="status" class="rounded-lg border px-3 py-2 text-sm {% if message.tags == 'error' %}border-red-300 bg-red-50 text-red-800{% else %}border-emerald-300 bg-emerald-50 text-emerald-900{% endif %}">{{ message }}</p>
+    {% endfor %}
+    <p id="network-error" role="alert" hidden class="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">İşlem tamamlanamadı. Bağlantını kontrol edip tekrar dene.</p>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% if user.is_authenticated %}
+  {% with page=request.resolver_match.url_name %}
+  <nav aria-label="Ana menü" class="fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white">
+    <ul class="mx-auto grid max-w-2xl grid-cols-5 text-center text-xs font-medium">
+      <li><a href="{% url 'home' %}" class="block py-4 {% if page == 'home' %}text-emerald-800 font-bold{% else %}text-stone-600{% endif %}" {% if page == 'home' %}aria-current="page"{% endif %}>Ana sayfa</a></li>
+      <li><a href="{% url 'library' %}" class="block py-4 {% if page == 'library' or page == 'book_detail' %}text-emerald-800 font-bold{% else %}text-stone-600{% endif %}" {% if page == 'library' %}aria-current="page"{% endif %}>Kütüphane</a></li>
+      <li><a href="{% url 'add_book' %}" class="block py-4 {% if page == 'add_book' %}text-emerald-800 font-bold{% else %}text-stone-600{% endif %}" {% if page == 'add_book' %}aria-current="page"{% endif %}>Ekle</a></li>
+      <li><a href="{% url 'clubs' %}" class="block py-4 {% if page == 'clubs' or page == 'club_detail' %}text-emerald-800 font-bold{% else %}text-stone-600{% endif %}" {% if page == 'clubs' %}aria-current="page"{% endif %}>Kulüpler</a></li>
+      <li><a href="{% url 'assistant' %}" class="block py-4 {% if page == 'assistant' %}text-emerald-800 font-bold{% else %}text-stone-600{% endif %}" {% if page == 'assistant' %}aria-current="page"{% endif %}>Asistan</a></li>
+    </ul>
+  </nav>
+  {% endwith %}
+  {% endif %}
+  <script src="{% static 'js/app.js' %}" defer></script>
+</body>
+</html>
