@@ -5,7 +5,7 @@
 | Faz | Konu | Durum |
 |---|---|---|
 | 0 | Prototip (yerel) | Uygulandı; kullanıcı incelemesi ve onayı bekliyor |
-| 1 | Altyapı ve giriş | Kod hazır; migration, yayın ve yayında doğrulama bekliyor |
+| 1 | Altyapı ve giriş | Migration yapıldı; Vercel yayını ve yayında doğrulama bekliyor |
 | 2 | Katalog ve kütüphane | Başlamadı |
 | 3 | Barkod, QR, kapak fotoğrafı | Başlamadı |
 | 4 | Yapay zekâ asistanı | Başlamadı |
@@ -30,7 +30,7 @@ Doğrulama (2026-12-24): `pytest` 49 test geçti, `ruff` temiz. README adımlar�
 - [ ] Anon anahtarla tablolar okunamıyor.
 - [ ] Aynı e-postalı hesaplar kendiliğinden birleşmiyor. (Google ile birlikte ertelendi)
 
-Durum (2026-12-24): kod yerelde hazır; 68 test SQLite ve Postgres 17 üzerinde geçti. Yukarıdaki maddelerin hiçbiri henüz yayında **doğrulanmadı**. Üretim migration'ı ve deploy yapılmadı. E-posta ayarları boş olduğu için şifre sıfırlama yayında çalışmayacak.
+Durum (2026-12-24): 68 test SQLite ve Postgres 17'de geçti. Kod özel GitHub deposunda. Üretim Supabase'e (Postgres 17) migration uygulandı: 23 tablonun hepsinde RLS açık; transaction pooler üzerinden 12 ardışık sorgu hatasız. Yukarıdaki maddeler yayında henüz **doğrulanmadı**: Vercel yayını yok, anon anahtar testi yapılmadı (`SUPABASE_ANON_KEY` boş), e-posta ayarları boş olduğu için şifre sıfırlama yayında çalışmayacak.
 
 ### Faz 2
 - [ ] Türkçe ve yabancı kitap aranıp eklenebiliyor; kaynak çökünce elle giriş çalışıyor.
