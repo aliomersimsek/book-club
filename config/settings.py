@@ -185,3 +185,15 @@ if HOSTED:
     SECURE_HSTS_SECONDS = 3600
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+
+# Django only prints errors to the console when DEBUG is on. Send request errors and rejected
+# Host headers to the console as well, so they show up in the hosting logs.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "loggers": {
+        name: {"handlers": ["console"], "level": "ERROR", "propagate": False}
+        for name in ("django.request", "django.security.DisallowedHost")
+    },
+}
