@@ -1,12 +1,34 @@
 from django.shortcuts import render
 
 from apps.catalog import services as catalog
+from apps.catalog.external import SourceError
 from apps.library.models import UserBook
 
 from . import services
 from .forms import FilterForm
 
 MODES = {"read": "Okuduklarıma göre", "library": "Kütüphaneme göre"}
+
+
+def _search_outside(user, context, filters, genre_name):
+    """Fill in both sources; one failing does not hide the other."""
+    try:
+        catalog.check_search_limit(user)
+    except catalog.SearchLimit as error:
+        context["outside_errors"] = [str(error)]
+        return
+    context["outside_errors"] = errors = []
+    try:
+        context["online"] = services.online_matches(skip=context["matches"], **filters)
+    except SourceError as error:
+        errors.append(str(error))
+    try:
+        context["google"] = services.google_matches(
+            genre=filters["genre"], genre_name=genre_name.lower(),
+            language=filters["language"], author=filters["author"],
+        )
+    except SourceError as error:
+        errors.append(str(error))
 
 
 def index(request):
@@ -32,15 +54,11 @@ def index(request):
     }
     if filtering and form.is_valid():
         data = form.cleaned_data
-        context["matches"] = services.filter_books(
-            request.user,
-            genre=data["genre"].slug if data["genre"] else "",
-            language=data["language"],
-            author=data["author"],
-            year_from=data["year_from"],
-            year_to=data["year_to"],
-            max_pages=data["max_pages"],
-        )
+        genre = data["genre"]
+        filters = {**data, "genre": genre.slug if genre else ""}
+        context["matches"] = services.filter_books(request.user, **filters)
+        if genre or data["author"].strip():
+            _search_outside(request.user, context, filters, genre.name_tr if genre else "")
     if context["mode"]:
         if context["needs_genres"] and not chosen:
             context["ask_genres"] = True

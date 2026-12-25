@@ -4,7 +4,7 @@ from collections import Counter
 
 from django.db.models import Count
 
-from apps.catalog import open_library
+from apps.catalog import google_books, open_library
 from apps.catalog import services as catalog
 from apps.catalog.external import SourceError
 from apps.catalog.models import Book, Genre
@@ -29,6 +29,8 @@ SUBJECTS = {
     "siir": "poetry", "cocuk": "children's fiction", "genclik": "young adult fiction",
     "bilim": "popular science", "toplum-siyaset": "social science", "is-ekonomi": "business",
 }
+# A bare genre name is too vague for these.
+TURKISH_QUERIES = {"polisiye": "polisiye roman", "korku": "korku romanı"}
 
 
 def filter_books(user, *, genre="", language="", author="", year_from=None, year_to=None,
@@ -52,6 +54,51 @@ def filter_books(user, *, genre="", language="", author="", year_from=None, year
     # Matched in Python so that Turkish letters fold the same way as in search.
     matches = (b for b in books if any(wanted in normalize(a.name) for a in b.authors.all()))
     return [book for book, _ in zip(matches, range(FILTER_LIMIT), strict=False)]
+
+
+def online_matches(*, genre="", language="", author="", year_from=None, year_to=None,
+                   max_pages=None, skip=()):
+    """The same filters on Open Library, or None when they are too broad to send.
+
+    Open Library applies them itself; its page count is the median over editions and
+    its year is the year of first publication.
+    """
+    parts = []
+    if genre in SUBJECTS:
+        parts.append(f'subject:"{SUBJECTS[genre]}"')
+    author = " ".join(author.replace('"', " ").split())
+    if author:
+        parts.append(f'author:"{author}"')
+    if not parts:
+        return None
+    if year_from or year_to:
+        parts.append(f"first_publish_year:[{year_from or '*'} TO {year_to or '*'}]")
+    if max_pages:
+        parts.append(f"number_of_pages_median:[1 TO {max_pages}]")
+    found = catalog.cached_search(open_library, " ".join(parts), language=language)
+    shown = {normalize(book.title) for book in skip}
+    return [book for book in found if normalize(book.title) not in shown]
+
+
+def google_matches(*, genre="", genre_name="", language="", author=""):
+    """Google Books by genre, author and language only, or None without genre or author.
+
+    Its terms do not allow filtering or reordering results, so page and year limits are
+    not applied here. Its subject search ignores the language, so for Turkish the genre
+    is searched as Turkish words instead.
+    """
+    parts = []
+    if genre in SUBJECTS:
+        if language == "tr":
+            parts.append(TURKISH_QUERIES.get(genre, genre_name))
+        else:
+            parts.append(f'subject:"{SUBJECTS[genre]}"')
+    author = " ".join(author.replace('"', " ").split())
+    if author:
+        parts.append(f'inauthor:"{author}"')
+    if not parts:
+        return None
+    return catalog.cached_search(google_books, " ".join(parts), language=language)
 
 
 def library_of(user):

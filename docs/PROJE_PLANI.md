@@ -229,7 +229,7 @@ Rozetler ilgili olaydan sonra kontrol edilir, bir kez kazanılır ve geri alınm
 Yapay zekâ asistanı, Claude API ve güncel çok satan listeleri projeden çıkarıldı: ücretli servis kullanılmaz.
 
 ### Filtre
-Tür, dil, yazar, yıl aralığı ve en çok sayfa ile katalogda arar. Bilgisi eksik kitap, o filtre seçilince listeye girmez.
+Tür, dil, yazar, yıl aralığı ve en çok sayfa ile katalogda arar; tür veya yazar seçilince aynı ölçütler Open Library'ye de gönderilir (sayfa: baskıların ortancası, yıl: ilk basım). Google Books sonuçları ayrıca, yalnızca tür, yazar ve dile göre ve süzülmeden listelenir. Katalogda bilgisi eksik kitap, o filtre seçilince listeye girmez.
 
 ### Öneri
 - İki mod: **okuduklarıma göre** (yüksek puanlanan yazar ve türler) ve **kütüphaneme göre** (tüm rafların tür dağılımı).

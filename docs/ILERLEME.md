@@ -58,6 +58,8 @@ Yayın (2026-12-25): deploy başarılı. Kullanıcı yayında telefonda barkodun
 
 Doğrulama (2026-12-25): 122 test (SQLite) geçti, `ruff` temiz; veritabanı değişikliği yok. Tarayıcıda 360 px genişlikte filtre ve gerçek Open Library ile öneri denendi. Doğrulanmadı: yayın, gerçek telefon.
 
+Düzeltme (2026-12-25): kullanıcı yayında filtrenin sonuç bulamadığını bildirdi (katalog küçük). Filtre artık Open Library'de de arıyor; 125 test geçti, "polisiye, en çok 500" ve "kişisel gelişim, Türkçe, en çok 300" yerelde sonuç verdi. Ardından Google Books listesi eklendi (kullanıcı isteği).
+
 ### Faz 5
 - [ ] Davet bağlantısı süre dolunca veya iptal edilince çalışmıyor.
 - [ ] Bir üye sayfa girince panodaki yüzdesi güncelleniyor; farklı baskılar doğru hesaplanıyor.

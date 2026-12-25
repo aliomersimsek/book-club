@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Keşfet{% endblock %}
 {% block content %}
 <h1 class="text-2xl font-bold">Keşfet</h1>
@@ -13,18 +14,45 @@
   <div>{{ form.year_to.label_tag }}{{ form.year_to }}{{ form.year_to.errors }}</div>
   <div class="col-span-2">{{ form.max_pages.label_tag }}{{ form.max_pages }}{{ form.max_pages.errors }}</div>
   <button class="btn col-span-2">Ara</button>
-  <p class="muted col-span-2">Uygulamanın kataloğunda arar.</p>
+  <p class="muted col-span-2">Uygulamanın kataloğunda, Open Library'de ve Google Books'ta arar. Türkçe baskılar için dili Türkçe seç.</p>
 </form>
 
 {% if matches is not None %}
 <section class="space-y-2" id="sonuclar">
-  <h2 class="font-semibold">Sonuçlar</h2>
+  {% if matches %}
+  <h2 class="font-semibold">Katalogda</h2>
   <ul class="space-y-2">
     {% for book in matches %}
     {% include "catalog/_result.html" with source="local" source_id=book.pk authors=book.author_names cover=book.cover info_url="" reason="" %}
-    {% empty %}<li class="empty">Katalogda bu filtrelere uyan kitap yok.</li>{% endfor %}
+    {% endfor %}
   </ul>
-  <p class="text-sm"><a class="link" href="{% url 'add_book' %}">Aramayı internette sürdür</a></p>
+  {% endif %}
+
+  {% if online %}
+  <h2 class="font-semibold">Open Library'de</h2>
+  <p class="muted">Sayfa sayısı baskıların ortalamasına, yıl süzgeci ilk basım yılına göredir.</p>
+  <ul class="space-y-2">
+    {% for book in online %}
+    {% include "catalog/_result.html" with source=book.source source_id=book.source_id authors=book.authors|join:", " cover=book.cover_url info_url=book.info_url reason="" %}
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if google %}
+  <h2 class="font-semibold">Google Books sonuçları</h2>
+  <p class="muted">Yalnızca tür, yazar ve dile göre aranır; sayfa ve yıl sınırı bu listeye uygulanmaz.</p>
+  <ul class="space-y-2">
+    {% for book in google %}
+    {% include "catalog/_result.html" with source=book.source source_id=book.source_id authors=book.authors|join:", " cover=book.cover_url info_url=book.info_url reason="" %}
+    {% endfor %}
+  </ul>
+  <p><img src="{% static 'img/google-poweredby.png' %}" width="62" height="30" alt="powered by Google"></p>
+  {% endif %}
+
+  {% for error in outside_errors %}<p role="alert" class="text-sm text-red-700">{{ error }}</p>{% endfor %}
+  {% if not matches and not online and not google %}<p class="empty">Bu filtrelere uyan kitap bulunamadı.</p>{% endif %}
+  {% if outside_errors is None %}<p class="muted">İnternette de aramak için bir tür veya yazar seç.</p>{% endif %}
+  <p class="text-sm"><a class="link" href="{% url 'add_book' %}">Ad veya ISBN ile ara</a></p>
 </section>
 {% endif %}
 

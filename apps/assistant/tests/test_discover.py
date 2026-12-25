@@ -3,7 +3,7 @@ from django.urls import reverse
 
 from apps.accounts.models import User
 from apps.assistant import services
-from apps.catalog import open_library
+from apps.catalog import google_books, open_library
 from apps.catalog import services as catalog
 from apps.catalog.external import ExternalBook, SourceError
 from apps.catalog.models import Genre
@@ -26,6 +26,20 @@ def book(title, author="Yazar", genre="bilim-kurgu", **fields):
     return catalog.create_book(
         title=title, author_names=[author], genres=Genre.objects.filter(slug=genre), **fields
     )
+
+
+@pytest.fixture(autouse=True)
+def google_state(monkeypatch):
+    state = {"books": [], "queries": []}
+
+    def search(query, *, isbn=None, language=""):
+        state["queries"].append((query, language))
+        if isinstance(state["books"], Exception):
+            raise state["books"]
+        return state["books"]
+
+    monkeypatch.setattr(google_books, "search", search)
+    return state
 
 
 @pytest.fixture
@@ -135,3 +149,53 @@ def test_most_added_needs_three_readers_and_skips_manual_books(client, user):
 
 def test_discover_requires_login(client, db):
     assert reverse("account_login") in client.get(reverse("discover")).url
+
+
+def filter_page(client, **params):
+    return client.get(reverse("discover"), {"ara": "1", **params}).content.decode()
+
+
+def test_filter_also_searches_open_library(client, user, open_library_books):
+    open_library_books["books"] = [
+        ExternalBook(source="openlibrary", source_id="/books/OL5M", title="Dışarıdan")
+    ]
+    page = filter_page(client, genre="polisiye", max_pages="500", year_from="2000")
+    assert "Dışarıdan" in page
+    assert open_library_books["queries"] == [
+        'subject:"detective and mystery stories" first_publish_year:[2000 TO *] '
+        "number_of_pages_median:[1 TO 500]"
+    ]
+
+
+def test_filter_without_genre_or_author_stays_local(client, user, open_library_books):
+    assert "bir tür veya yazar seç" in filter_page(client, max_pages="300")
+    assert not open_library_books["queries"]
+
+
+def test_filter_survives_source_failure(client, user, open_library_books):
+    book("Katalogdan", genre="polisiye", page_count=100)
+    open_library_books["books"] = SourceError("Open Library şu an yanıt vermiyor.")
+    page = filter_page(client, genre="polisiye")
+    assert "Katalogdan" in page and "yanıt vermiyor" in page
+
+
+def test_google_results_are_listed_unfiltered_with_attribution(
+    client, user, open_library_books, google_state
+):
+    google_state["books"] = [
+        ExternalBook(source="google", source_id="g1", title="Uzun Polisiye", page_count=900)
+    ]
+    page = filter_page(client, genre="polisiye", language="tr", max_pages="100")
+    assert "Uzun Polisiye" in page and "google-poweredby.png" in page
+    assert google_state["queries"] == [("polisiye roman", "tr")]
+    filter_page(client, genre="polisiye", author="Christie")
+    assert google_state["queries"][-1] == (
+        'subject:"detective and mystery stories" inauthor:"Christie"', ""
+    )
+
+
+def test_one_source_failing_keeps_the_other(client, user, open_library_books, google_state):
+    open_library_books["books"] = SourceError("Open Library şu an yanıt vermiyor.")
+    google_state["books"] = [ExternalBook(source="google", source_id="g2", title="Ayakta")]
+    page = filter_page(client, genre="korku")
+    assert "Ayakta" in page and "yanıt vermiyor" in page
