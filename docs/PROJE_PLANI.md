@@ -35,7 +35,7 @@ Kullanıcıların okudukları kitapları takip ettiği, kendine kitap önerisi a
 | Hızlı ekleme | Barkod/QR tarama, arama, elle giriş |
 | Keşfet | Katalogda filtre, basit öneri, en çok eklenenler |
 | Kitap kulübü | Davet, ortak kitap, üye ilerlemesi, öneri ve puanlama |
-| Toplantı | Tarih belirleme, yaklaşınca hatırlatma ve motivasyon mesajı |
+| Toplantı | Tarih belirleme, geri sayım ve günlük sayfa hedefi |
 | İstatistik ve rozet | Okuma istatistikleri, otomatik kazanılan rozetler |
 
 ---
@@ -77,7 +77,7 @@ kitaplik/
 │   ├── library/       # UserBook, ilerleme, yorum, puan
 │   ├── assistant/     # Keşfet: filtre, öneri, en çok eklenenler
 │   ├── clubs/         # kulüp, davet, ortak okuma, öneri, toplantı
-│   ├── notifications/ # uygulama içi bildirim, e-posta, cron uçları
+│   ├── notifications/ # uygulama içi bildirim
 │   └── stats/         # istatistik, rozet
 ├── templates/
 └── static/
@@ -112,7 +112,7 @@ Tüm modellerde `created_at` ve `updated_at` vardır. Zamanlar UTC saklanır, `E
 
 **accounts**
 - `User`: ilk migration'dan itibaren özel model (`AbstractUser`).
-- `Profile`: `user`, `display_name`, `avatar`, `yearly_goal` (boş olabilir), `email_notifications` (varsayılan açık).
+- `Profile`: `user`, `display_name`, `avatar`, `yearly_goal` (boş olabilir).
 
 **catalog**
 - `Book`: `title`, `subtitle`, `authors` (M2M), `genres` (M2M), `isbn13` (benzersiz, boş olabilir), `isbn10`, `publisher`, `published_year`, `page_count`, `language`, `description`, `cover_url`, `cover_file`, `source` (google / openlibrary / manual), `source_id`, `created_by`.
@@ -151,7 +151,7 @@ Tüm modellerde `created_at` ve `updated_at` vardır. Zamanlar UTC saklanır, `E
 ## 6. Özellikler ve iş kuralları
 
 ### 6.1 Giriş
-- Kullanıcı adı veya e-posta + şifre ile kayıt ve giriş. E-posta kayıtta istenir (şifre sıfırlama ve hatırlatma için).
+- Kullanıcı adı veya e-posta + şifre ile kayıt ve giriş. E-posta kayıtta istenir (şifre sıfırlama için).
 - Giriş denemelerinde hız sınırı, şifre sıfırlama, çıkış, hesap silme bulunur.
 
 ### 6.2 Kütüphane
@@ -191,13 +191,11 @@ Aynı kitap zaten kütüphanedeyse yeni kayıt açılmaz; mevcut kayıt gösteri
 - **Öneri:** Her üye not ekleyerek kitap önerebilir; üyeler 1–5 puan verir ve puanını değiştirebilir. Öneren kendi önerisini puanlayamaz. Liste ortalama puan, sonra oy sayısına göre sıralanır. Sahip bir öneriyi tek tıkla sıradaki ortak kitap yapabilir.
 - Kulüpte seçilen veya önerilen elle girilmiş kitap yalnızca o kulübün üyelerine görünür.
 
-### 6.6 Toplantı ve hatırlatma
-- Sahip tarih, saat, yer veya bağlantı belirler; değişiklik ve iptalde üyelere bildirim gider.
-- Hatırlatma 7 gün, 3 gün, 1 gün kala ve toplantı günü gönderilir: uygulama içi bildirim ve (açıksa) e-posta. Ayrıca ana sayfada geri sayım gösterilir.
-- Mesaj üyenin durumuna göre motive eder: kalan sayfa ve günden günlük hedef hesaplanır ("Günde 18 sayfayla toplantıya yetişirsin"). Geride kalanı utandıran dil kullanılmaz; bitiren tebrik edilir.
-- Günlük hedef kodda hesaplanır. Faz 6'da cümleler hazır bir havuzdan (en az 30 Türkçe cümle) seçilir.
-- Zamanlama: `vercel.json` içindeki günlük cron, `/cron/daily/` ucunu çağırır (Hobby planda günde bir kez, belirtilen saat dilimi içinde). Vercel cron'u eski özellik sayıp Schedules'a geçiriyor; uygulama sırasında dokümana bak ve kararı yaz. Uç, iş mantığını bir servise bırakır; tetikleyici sonradan değişebilsin.
-- Uç, `Authorization: Bearer <CRON_SECRET>` başlığını doğrular. İki kez çalışsa bile `dedupe_key` sayesinde aynı hatırlatma tekrar gitmez. Bir gün atlanırsa yalnızca en güncel hatırlatma gönderilir. Tarih değişirse hatırlatmalar yeni tarihe göre yeniden hesaplanır.
+### 6.6 Toplantı ve geri sayım
+- Sahip tarih, saat, yer veya bağlantı belirler; değişiklik ve iptalde üyelere uygulama içi bildirim gider. Kulübün aynı anda tek yaklaşan toplantısı olur.
+- Ana sayfada ve kulüp sayfasında geri sayım gösterilir. Gün hesabı İstanbul saatine göredir.
+- Üyenin kalan sayfasından günlük hedef hesaplanır ("Günde 18 sayfayla toplantıya yetişirsin"). Geride kalanı utandıran dil kullanılmaz; bitiren tebrik edilir.
+- Zamanlanmış hatırlatma, cron ve e-posta bildirimi yoktur.
 
 ### 6.7 İstatistik
 Yıl seçilebilir. Gösterilecekler: biten kitap ve sayfa sayısı, aylık kitap grafiği, tür dağılımı, en çok okunan yazarlar, ortalama puan ve puan dağılımı, ortalama kitap uzunluğu, tamamlama oranı (biten / (biten + yarım)), okuma serisi, yıllık hedef ilerlemesi.
@@ -341,14 +339,13 @@ Her listede boş durum, yükleniyor ve hata görünümü olsun. Grafikler sayıs
 - [ ] Üye olmayan kulüp sayfasını göremiyor.
 - [ ] Üye başına öneri başına tek puan var.
 
-### Faz 6: Toplantı ve hatırlatma
-- Toplantı yönetimi, günlük cron, e-posta, motivasyon mesajları, geri sayım.
+### Faz 6: Toplantı ve geri sayım
+- Toplantı yönetimi, geri sayım, günlük sayfa hedefi.
 
 **Kabul kriterleri**
-- [ ] 7 / 3 / 1 / 0 gün hatırlatmaları sahte saatle test ediliyor.
-- [ ] Cron iki kez çalışınca tekrar bildirim oluşmuyor; yanlış anahtarla uç reddediyor.
 - [ ] Toplantı ertelenince ve iptal edilince davranış doğru.
 - [ ] Gece yarısı çevresinde gün hesabı İstanbul saatine göre doğru.
+- [ ] Üye olmayan toplantıyı göremiyor; yalnızca sahip değiştirebiliyor.
 
 ### Faz 7: İstatistik ve rozet
 - Bölüm 6.7 ve 6.8.
@@ -380,9 +377,8 @@ Her listede boş durum, yükleniyor ve hata görünümü olsun. Grafikler sayıs
 | `DATABASE_URL` | 1 | Supabase transaction pooler (6543) |
 | `MIGRATION_DATABASE_URL` | 1 | Supabase session pooler (5432); yalnızca yerelde |
 | `SUPABASE_S3_ENDPOINT`, `SUPABASE_S3_REGION`, `SUPABASE_S3_ACCESS_KEY`, `SUPABASE_S3_SECRET_KEY`, `SUPABASE_BUCKET` | 1 | Dosya depolama |
-| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | 1 | SMTP: şifre sıfırlama, hatırlatma |
+| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | 1 | SMTP: şifre sıfırlama |
 | `GOOGLE_BOOKS_API_KEY` | 2 | Kitap arama |
-| `CRON_SECRET` | 4 | Günlük görev ucu |
 
 Üretim, önizleme ve yerel ortam ayrı değerler kullansın; önizleme yayını üretim veritabanına bağlanmasın.
 

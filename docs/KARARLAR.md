@@ -44,4 +44,4 @@
 | 2026-12-25 | Davet yalnızca sahipte; bağlantı süresi dolana kadar çok kişilik; üye çıkarılınca açık bağlantılar iptal edilir. | Faz 5 planı; çıkarılan üye eski bağlantıyla geri girmesin. |
 | 2026-12-25 | Ayrılan üyenin puanları silinir, önerileri kalır; hesap silinince önerileri de silinir. | Faz 5 planı ve bölüm 9. |
 | 2026-12-25 | Hesap silinirken başkalarının kullandığı elle girilmiş kitap bir kullanana devredilir. | Sahipsiz kalırsa ortak kataloğa geçip herkese görünürdü. |
-| 2026-12-25 | Uygulama içi ad "Marginalia"; logo açık kitap ve tüy (`static/img/logo.svg`). Proje adı book club kalır. | Kullanıcı seçimi; marka ve alan adı uygunluğu kontrol edilmedi. |
+| 2026-12-25 | Hatırlatma (7/3/1/0 gün), cron, e-posta bildirimi ve motivasyon cümlesi havuzu projeden çıkarıldı; toplantı, geri sayım ve günlük hedef kalır. Profildeki e-posta bildirimi kutusu kaldırıldı, veritabanı alanı duruyor. | Kullanıcı isteği. |

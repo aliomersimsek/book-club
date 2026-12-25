@@ -22,7 +22,6 @@
     {% csrf_token %}
     {% include "_field.html" with field=form.display_name %}
     {% include "_field.html" with field=form.yearly_goal %}
-    <label class="flex items-center gap-2">{{ form.email_notifications }} E-posta bildirimleri</label>
     <button class="btn">Kaydet</button>
   </form>
 </section>

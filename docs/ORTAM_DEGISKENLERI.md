@@ -46,7 +46,7 @@ Alan adın olmadığı için en basit yol Gmail uygulama şifresi. Google hesab�
 | `EMAIL_HOST_PASSWORD` | Uygulama şifresi (boşluksuz) |
 | `DEFAULT_FROM_EMAIL` | Gmail adresin |
 
-Hatırlatma e-postalarında gönderen olarak bu adres görünür. İstemezsen ayrı bir Gmail hesabı aç.
+Şifre sıfırlama e-postalarında gönderen olarak bu adres görünür. İstemezsen ayrı bir Gmail hesabı aç.
 
 ## 4. GitHub ve Vercel
 

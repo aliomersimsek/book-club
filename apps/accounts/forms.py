@@ -8,7 +8,7 @@ from .models import Profile
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = Profile
-        fields = ("display_name", "yearly_goal", "email_notifications")
+        fields = ("display_name", "yearly_goal")
 
 
 class AvatarForm(forms.Form):

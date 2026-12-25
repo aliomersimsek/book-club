@@ -10,7 +10,7 @@
 | 3 | Barkod ve QR | Yayında, kullanıcı telefonda denedi |
 | 4 | Keşfet (yapay zekâsız) | Yayında, kullanıcı denedi |
 | 5 | Kitap kulübü | Yayında, kullanıcı denedi |
-| 6 | Toplantı ve hatırlatma | Başlamadı |
+| 6 | Toplantı ve geri sayım | Başlamadı |
 | 7 | İstatistik ve rozet | Başlamadı |
 | 8 | Yayına hazırlık | Başlamadı |
 
@@ -70,10 +70,9 @@ Düzeltme (2026-12-25): kullanıcı yayında filtrenin sonuç bulamadığını b
 Doğrulama (2026-12-25): 145 test SQLite ve Postgres 17'de geçti, `ruff` temiz. Tarayıcıda 360 px genişlikte bağlantı oluşturma, öneri, okumaya başlama, öneriyi ortak kitap yapma ve ikinci üyede bildirim denendi. Davete katılma yalnızca testlerle denendi. Üretim migration'ı ve deploy yapıldı (2026-12-25). Kullanıcı yayında kulüp akışının çalıştığını bildirdi (2026-12-25).
 
 ### Faz 6
-- [ ] 7 / 3 / 1 / 0 gün hatırlatmaları sahte saatle test ediliyor.
-- [ ] Cron iki kez çalışınca tekrar bildirim oluşmuyor; yanlış anahtarla uç reddediyor.
 - [ ] Toplantı ertelenince ve iptal edilince davranış doğru.
 - [ ] Gece yarısı çevresinde gün hesabı İstanbul saatine göre doğru.
+- [ ] Üye olmayan toplantıyı göremiyor; yalnızca sahip değiştirebiliyor.
 
 ### Faz 7
 - [ ] İstatistikler elle hesaplanmış örnek veriyle birebir tutuyor.
