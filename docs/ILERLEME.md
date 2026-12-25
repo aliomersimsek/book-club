@@ -12,7 +12,7 @@
 | 5 | Kitap kulübü | Yayında, kullanıcı denedi |
 | 6 | Toplantı ve geri sayım | Yayında, kullanıcı denedi |
 | 7 | İstatistik ve rozet | Yayında, kullanıcı denedi |
-| 8 | Yayına hazırlık | Yerelde uygulandı; yayın onayı bekliyor |
+| 8 | Yayına hazırlık | Yayında; bilgiler ve iki hesapla deneme bekliyor |
 
 ## Kabul kriterleri
 
@@ -88,4 +88,4 @@ Doğrulama (2026-12-25): 162 test SQLite ve Postgres 17'de geçti, `ruff` temiz.
 - [x] Tüm testler Postgres üzerinde geçiyor (170 test, Postgres 17).
 - [ ] İki gerçek hesapla uçtan uca kulüp senaryosu yayında tamamlandı.
 
-Yapılanlar (2026-12-25): yönetici paneli ve yorum gizleme, gizlilik sayfası, ana ekrana ekleme, erişim testleri, ana sayfa ve kulüp listesinde sorgu tekrarı giderildi, `backup` komutu. Üretimde yalnızca okuma ile bakıldı: demo hesap yok, 30 tablonun hepsinde RLS açık. Doğrulanmadı: yayın ve üretim migration'ı (`library.0002`, `admin`), gizlilik metninin onayı ve iletişim bilgisi, yayında hız sınırı ve hesap silme, gerçek telefonda ana ekrana ekleme.
+Yapılanlar (2026-12-25): yönetici paneli ve yorum gizleme, gizlilik sayfası, ana ekrana ekleme, erişim testleri, ana sayfa ve kulüp listesinde sorgu tekrarı giderildi, `backup` komutu. Üretimde yalnızca okuma ile bakıldı: demo hesap yok, 30 tablonun hepsinde RLS açık. Üretim migration'ı (`library.0002`, `admin`) ve deploy yapıldı. Doğrulanmadı: gizlilik metninin onayı ve iletişim bilgisi, yayında hız sınırı ve hesap silme, gerçek telefonda ana ekrana ekleme.

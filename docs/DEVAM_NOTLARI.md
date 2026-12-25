@@ -40,4 +40,4 @@ Faz 4 yapay zekâsız Keşfet olarak yayında ve kullanıcı denedi. Faz 5 (kita
 
 Arayüz yenilemesi 2026-12-25 tarihinde yayınlandı ve kullanıcı telefonda denedi.
 
-Faz 8 yerelde uygulandı, commit edilmedi. Yayın için: üretim migration'ı, push, `PRIVACY_CONTROLLER`/`PRIVACY_CONTACT`, `createsuperuser`, ardından iki hesapla deneme.
+Faz 8 yayında. Kalan: `PRIVACY_CONTROLLER`/`PRIVACY_CONTACT`, `createsuperuser`, ardından iki hesapla deneme.
