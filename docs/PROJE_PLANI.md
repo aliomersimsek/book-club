@@ -195,6 +195,7 @@ Aynı kitap zaten kütüphanedeyse yeni kayıt açılmaz; mevcut kayıt gösteri
 - Sahip tarih, saat, yer veya bağlantı belirler; değişiklik ve iptalde üyelere uygulama içi bildirim gider. Kulübün aynı anda tek yaklaşan toplantısı olur.
 - Ana sayfada ve kulüp sayfasında geri sayım gösterilir. Gün hesabı İstanbul saatine göredir.
 - Üyenin kalan sayfasından günlük hedef hesaplanır ("Günde 18 sayfayla toplantıya yetişirsin"). Geride kalanı utandıran dil kullanılmaz; bitiren tebrik edilir.
+- Geri sayımın altında, üyenin durumuna uyan ve her gün değişen hazır bir motivasyon cümlesi gösterilir (en az 30 Türkçe cümle).
 - Zamanlanmış hatırlatma, cron ve e-posta bildirimi yoktur.
 
 ### 6.7 İstatistik

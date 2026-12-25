@@ -16,6 +16,14 @@
   {% endfor %}
 </section>
 
+{% for card in meeting_cards %}
+<section class="card space-y-2">
+  <h2 class="font-semibold">Yaklaşan toplantı</h2>
+  <p class="break-words"><a class="link text-sm" href="{% url 'club_detail' card.meeting.club_id %}">{{ card.meeting.club.name }}</a></p>
+  {% include "clubs/_meeting.html" %}
+</section>
+{% endfor %}
+
 {% if club_readings %}
 <section class="card space-y-2">
   <h2 class="font-semibold">Kulübümde okunan</h2>

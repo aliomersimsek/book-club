@@ -9,6 +9,8 @@ urlpatterns = [
     path("<int:pk>/", views.detail, name="club_detail"),
     path("<int:pk>/basla/", views.start_reading, name="start_club_reading"),
     path("<int:pk>/kitap/", views.set_book, name="set_club_book"),
+    path("<int:pk>/toplanti/", views.save_meeting, name="save_meeting"),
+    path("<int:pk>/toplanti/iptal/", views.cancel_meeting, name="cancel_meeting"),
     path("<int:pk>/oneri/", views.add_suggestion, name="add_suggestion"),
     path("<int:pk>/oneri/<int:suggestion_pk>/puan/", views.rate_suggestion,
          name="rate_suggestion"),

@@ -1,0 +1,8 @@
+<p class="text-xl font-bold text-emerald-800">{{ card.countdown }}</p>
+<p class="text-sm">{{ card.meeting.starts_at|date:"j E Y, l H:i" }}</p>
+{% if card.meeting.location_or_link %}
+<p class="text-sm break-all">{% if card.meeting.is_link %}<a class="link" href="{{ card.meeting.location_or_link }}" target="_blank" rel="noopener noreferrer">{{ card.meeting.location_or_link }}</a>{% else %}{{ card.meeting.location_or_link }}{% endif %}</p>
+{% endif %}
+{% if card.meeting.note %}<p class="muted break-words">{{ card.meeting.note }}</p>{% endif %}
+{% if card.target %}<p class="text-sm font-medium">{{ card.target }}</p>{% endif %}
+{% if card.motivation %}<p class="muted italic">{{ card.motivation }}</p>{% endif %}

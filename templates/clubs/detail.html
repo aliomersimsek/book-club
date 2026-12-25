@@ -60,6 +60,26 @@
 </section>
 {% endif %}
 
+<section class="card space-y-2">
+  <h2 class="font-semibold">Toplantı</h2>
+  {% if meeting_card %}
+  {% include "clubs/_meeting.html" with card=meeting_card %}
+  {% else %}
+  <p class="muted">Planlanmış toplantı yok.</p>
+  {% endif %}
+  {% if is_owner %}
+  <details>
+    <summary class="link cursor-pointer text-sm">{% if meeting_card %}Toplantıyı değiştir{% else %}Toplantı belirle{% endif %}</summary>
+    <form method="post" action="{% url 'save_meeting' club.pk %}" class="mt-2 space-y-2">
+      {% csrf_token %}
+      {{ meeting_form.as_div }}
+      <button class="btn">Kaydet</button>
+    </form>
+  </details>
+  {% if meeting_card %}<p><a class="link text-sm" href="{% url 'cancel_meeting' club.pk %}">Toplantıyı iptal et</a></p>{% endif %}
+  {% endif %}
+</section>
+
 <section class="card space-y-3">
   <h2 class="font-semibold">Kitap önerileri</h2>
   <ul class="space-y-4">

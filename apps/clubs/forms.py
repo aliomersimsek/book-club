@@ -38,6 +38,17 @@ class _OwnBookForm(forms.Form):
         )
 
 
+class MeetingForm(forms.Form):
+    starts_at = forms.DateTimeField(
+        label="Tarih ve saat",
+        widget=forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
+    )
+    location_or_link = forms.CharField(
+        label="Yer veya bağlantı", required=False, max_length=300
+    )
+    note = forms.CharField(label="Not (isteğe bağlı)", required=False, max_length=500)
+
+
 class SetBookForm(_OwnBookForm):
     target_date = forms.DateField(
         label="Hedef tarih (isteğe bağlı)", required=False,

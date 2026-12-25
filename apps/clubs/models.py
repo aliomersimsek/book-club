@@ -140,3 +140,34 @@ class SuggestionRating(TimeStampedModel):
 
     def __str__(self):
         return f"{self.suggestion}: {self.score}"
+
+
+class Meeting(TimeStampedModel):
+    class Status(models.TextChoices):
+        PLANNED = "planned", "Planlandı"
+        CANCELLED = "cancelled", "İptal edildi"
+        DONE = "done", "Yapıldı"
+
+    club = models.ForeignKey(Club, on_delete=models.CASCADE, related_name="meetings")
+    club_reading = models.ForeignKey(
+        ClubReading, null=True, blank=True, on_delete=models.SET_NULL, related_name="meetings"
+    )
+    starts_at = models.DateTimeField()
+    location_or_link = models.CharField(max_length=300, blank=True)
+    note = models.CharField(max_length=500, blank=True)
+    status = models.CharField(max_length=9, choices=Status, default=Status.PLANNED)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["club"], condition=Q(status="planned"),
+                name="one_planned_meeting_per_club",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.club}: {self.starts_at:%Y-%m-%d %H:%M}"
+
+    @property
+    def is_link(self):
+        return self.location_or_link.startswith(("https://", "http://"))

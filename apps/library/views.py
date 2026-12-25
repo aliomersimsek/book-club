@@ -9,6 +9,7 @@ from apps.catalog import services as catalog
 from apps.catalog.forms import ManualBookForm, PickForm, SearchForm
 from apps.catalog.isbn import extract_isbn
 from apps.catalog.models import Book, Genre
+from apps.clubs import meetings
 from apps.clubs import services as clubs
 from config.images import ImageError, reencode
 
@@ -33,6 +34,7 @@ def home(request):
     return render(request, "library/home.html", {
         "reading": services.shelf(request.user, UserBook.Status.READING),
         "club_readings": clubs.readings_for(request.user),
+        "meeting_cards": meetings.cards_for(request.user),
         "most_added": discovery.most_added()[:3],
     })
 

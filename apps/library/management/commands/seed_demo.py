@@ -8,7 +8,7 @@ from django.utils import timezone
 from apps.accounts.models import User
 from apps.catalog import services as catalog
 from apps.catalog.models import Genre
-from apps.clubs.models import Club, ClubReading, Membership
+from apps.clubs.models import Club, ClubReading, Meeting, Membership
 from apps.library.models import ProgressLog, UserBook
 
 # Public sample password for local demo accounts; the command refuses to run without DEBUG.
@@ -109,6 +109,14 @@ class Command(BaseCommand):
                 "book": books[0],
                 "started_on": today,
                 "target_date": today + timedelta(days=21),
+            },
+        )
+        Meeting.objects.get_or_create(
+            club=club,
+            status=Meeting.Status.PLANNED,
+            defaults={
+                "starts_at": timezone.now() + timedelta(days=12),
+                "location_or_link": "Kadıköy, sahildeki kafe",
             },
         )
         self.stdout.write(self.style.SUCCESS(

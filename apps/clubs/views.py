@@ -2,11 +2,12 @@ from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from apps.accounts.models import User
 
-from . import forms, services
+from . import forms, meetings, services
 from .models import Club, Suggestion
 
 
@@ -108,7 +109,18 @@ def detail(request, pk):
         context["joined"] = reading.participants.filter(
             user=request.user, user_book__isnull=False
         ).first()
+    meeting = meetings.upcoming(club)
+    if meeting:
+        context["meeting_card"] = meetings.card(meeting, request.user)
     if is_owner:
+        context["meeting_form"] = forms.MeetingForm(
+            auto_id="meeting_%s",
+            initial={
+                "starts_at": timezone.localtime(meeting.starts_at),
+                "location_or_link": meeting.location_or_link,
+                "note": meeting.note,
+            } if meeting else None,
+        )
         context["book_form"] = forms.SetBookForm(user=request.user, auto_id="set_%s")
         context["invite_form"] = forms.InviteForm()
         context["invitations"] = [
@@ -143,6 +155,38 @@ def set_book(request, pk):
     else:
         messages.error(request, "Kütüphanenden bir kitap ve geçerli bir tarih seç.")
     return _back(club)
+
+
+@require_POST
+def save_meeting(request, pk):
+    club = _owned(request, pk)
+    form = forms.MeetingForm(request.POST)
+    if form.is_valid():
+        _attempt(
+            request,
+            lambda: meetings.save(club, **form.cleaned_data),
+            "Toplantı kaydedildi.",
+        )
+    else:
+        messages.error(request, "Geçerli bir tarih ve saat gir.")
+    return _back(club)
+
+
+def cancel_meeting(request, pk):
+    club = _owned(request, pk)
+    meeting = meetings.upcoming(club)
+    if meeting is None:
+        return _back(club)
+    if request.method == "POST":
+        meetings.cancel(meeting)
+        messages.success(request, "Toplantı iptal edildi.")
+        return _back(club)
+    return render(request, "clubs/confirm.html", {
+        "club": club,
+        "title": "Toplantıyı iptal et",
+        "text": "Üyelere iptal bildirimi gider.",
+        "button": "İptal et",
+    })
 
 
 @require_POST
