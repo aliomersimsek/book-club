@@ -1,0 +1,8 @@
+{% load account %}{% autoescape off %}{% user_display user as name %}{% blocktranslate %}Merhaba {{ name }},{% endblocktranslate %}
+
+{% blocktranslate with app=APP_NAME|default:"Marginalia" %}{{ app }} hesabının e-posta adresini bu adresle değiştirmek için aşağıdaki bağlantıyı aç:{% endblocktranslate %}
+
+{{ activate_url }}
+
+{% translate "Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin; adres değişmez." %}
+{% endautoescape %}

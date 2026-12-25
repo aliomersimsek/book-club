@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Profil{% endblock %}
+{% block title %}{% translate "Profil" %}{% endblock %}
 {% block content %}
 <header class="flex items-center gap-4">
-  {% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="Profil fotoğrafın" class="size-20 shrink-0 rounded-full object-cover ring-4 ring-white shadow-md">{% else %}<span class="monogram !size-20 !text-3xl ring-4 ring-white shadow-md" aria-hidden="true">{{ user.username|first|upper }}</span>{% endif %}
+  {% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="{% translate "Profil fotoğrafın" %}" class="size-20 shrink-0 rounded-full object-cover ring-4 ring-surface shadow-md">{% else %}<span class="monogram !size-20 !text-3xl ring-4 ring-surface shadow-md" aria-hidden="true">{{ user.username|first|upper }}</span>{% endif %}
   <div class="min-w-0">
     <h1 class="page-title break-words">{{ profile.display_name|default:user.username }}</h1>
     <p class="muted break-words">@{{ user.username }}</p>
@@ -11,53 +11,69 @@
 </header>
 
 <a class="card card-link flex items-center gap-4" href="{% url 'stats' %}">
-  <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-900">{% include "_icon.html" with name="chart" %}</span>
-  <span class="min-w-0 flex-1 font-serif font-semibold">İstatistiklerim</span>
+  <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-gold-strong">{% include "_icon.html" with name="chart" %}</span>
+  <span class="min-w-0 flex-1 font-serif font-semibold">{% translate "İstatistiklerim" %}</span>
   {% include "_icon.html" with name="chevron" class="size-5 text-stone-400" %}
 </a>
 
 <section class="card space-y-4">
-  <h2 class="section-title">Rozetler</h2>
+  <h2 class="section-title">{% translate "Rozetler" %}</h2>
   <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3">
     {% for badge in badges %}
     <li class="flex flex-col rounded-xl border p-3 {% if badge.earned %}border-amber-300 bg-amber-50{% else %}border-stone-200 bg-stone-50{% endif %}">
       <span class="mb-2 flex size-9 items-center justify-center rounded-full {% if badge.earned %}bg-amber-400 text-amber-950{% else %}bg-stone-200 text-stone-500{% endif %}">{% if badge.earned %}{% include "_icon.html" with name="medal" %}{% else %}{% include "_icon.html" with name="lock" class="size-4" %}{% endif %}</span>
       <p class="font-serif text-sm font-semibold">{{ badge.name }}</p>
       <p class="text-xs leading-snug text-stone-600">{{ badge.condition }}</p>
-      <p class="mt-auto pt-2 text-xs font-semibold tabular-nums {% if badge.earned %}text-amber-800{% else %}text-stone-500{% endif %}">{% if badge.earned %}Kazanıldı{% else %}<span class="sr-only">Kilitli · </span>{{ badge.progress }}{% endif %}</p>
+      <p class="mt-auto pt-2 text-xs font-semibold tabular-nums {% if badge.earned %}text-gold{% else %}text-stone-500{% endif %}">{% if badge.earned %}{% translate "Kazanıldı" %}{% else %}<span class="sr-only">{% translate "Kilitli ·" %} </span>{{ badge.progress }}{% endif %}</p>
     </li>
     {% endfor %}
   </ul>
 </section>
 
 <section class="card space-y-4">
-  <h2 class="section-title">Ayarlar</h2>
+  <h2 class="section-title">{% translate "Ayarlar" %}</h2>
   <form method="post" class="space-y-4">
     {% csrf_token %}
     {% include "_field.html" with field=form.display_name %}
     {% include "_field.html" with field=form.yearly_goal %}
-    <button class="btn w-full">Kaydet</button>
+    <button class="btn w-full">{% translate "Kaydet" %}</button>
   </form>
 </section>
 
 <section class="card space-y-3">
-  <h2 class="section-title">Profil fotoğrafı</h2>
+  <h2 class="section-title">{% translate "Görünüm" %}</h2>
+  <fieldset class="grid grid-cols-3 gap-2">
+    <legend class="sr-only">{% translate "Tema" %}</legend>
+    <label class="choice justify-center"><input type="radio" name="theme" value="auto">{% translate "Otomatik" %}</label>
+    <label class="choice justify-center"><input type="radio" name="theme" value="light">{% translate "Açık" %}</label>
+    <label class="choice justify-center"><input type="radio" name="theme" value="dark">{% translate "Koyu" %}</label>
+  </fieldset>
+</section>
+
+<section class="card space-y-3">
+  <h2 class="section-title">{% translate "Dil" %}</h2>
+  {% include "_language.html" %}
+</section>
+
+<section class="card space-y-3">
+  <h2 class="section-title">{% translate "Profil fotoğrafı" %}</h2>
   <form method="post" action="{% url 'avatar' %}" enctype="multipart/form-data" class="space-y-3">
     {% csrf_token %}
-    <label>Fotoğraf seç<input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" required data-shrink></label>
-    <button class="btn-secondary w-full">Yükle</button>
+    <label>{% translate "Fotoğraf seç" %}<input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" required data-shrink></label>
+    <button class="btn-secondary w-full">{% translate "Yükle" %}</button>
   </form>
-  {% if profile.avatar %}<form method="post" action="{% url 'avatar' %}">{% csrf_token %}<button name="remove" value="1" class="btn-danger btn-sm w-full">Fotoğrafı kaldır</button></form>{% endif %}
+  {% if profile.avatar %}<form method="post" action="{% url 'avatar' %}">{% csrf_token %}<button name="remove" value="1" class="btn-danger btn-sm w-full">{% translate "Fotoğrafı kaldır" %}</button></form>{% endif %}
 </section>
 
 <section class="card">
-  <h2 class="section-title">Hesap</h2>
+  <h2 class="section-title">{% translate "Hesap" %}</h2>
   <ul class="rows mt-1">
-    <li><a class="row text-sm font-semibold" href="{% url 'account_change_password' %}"><span class="flex-1">Parolayı değiştir</span>{% include "_icon.html" with name="chevron" class="size-4 text-stone-400" %}</a></li>
-    <li><a class="row text-sm font-semibold" href="{% url 'privacy' %}"><span class="flex-1">Gizlilik ve KVKK</span>{% include "_icon.html" with name="chevron" class="size-4 text-stone-400" %}</a></li>
-    <li><a class="row text-sm font-semibold text-red-700" href="{% url 'delete_account' %}"><span class="flex-1">Hesabı sil</span>{% include "_icon.html" with name="chevron" class="size-4" %}</a></li>
+    <li><a class="row text-sm font-semibold" href="{% url 'account_email' %}"><span class="flex-1">{% translate "E-posta adresini değiştir" %}</span>{% include "_icon.html" with name="chevron" class="size-4 text-stone-400" %}</a></li>
+    <li><a class="row text-sm font-semibold" href="{% url 'account_change_password' %}"><span class="flex-1">{% translate "Parolayı değiştir" %}</span>{% include "_icon.html" with name="chevron" class="size-4 text-stone-400" %}</a></li>
+    <li><a class="row text-sm font-semibold" href="{% url 'privacy' %}"><span class="flex-1">{% translate "Gizlilik ve KVKK" %}</span>{% include "_icon.html" with name="chevron" class="size-4 text-stone-400" %}</a></li>
+    <li><a class="row text-sm font-semibold text-danger" href="{% url 'delete_account' %}"><span class="flex-1">{% translate "Hesabı sil" %}</span>{% include "_icon.html" with name="chevron" class="size-4" %}</a></li>
   </ul>
-  <form method="post" action="{% url 'account_logout' %}" class="mt-3">{% csrf_token %}<button class="btn-secondary w-full">Çıkış yap</button></form>
+  <form method="post" action="{% url 'account_logout' %}" class="mt-3">{% csrf_token %}<button class="btn-secondary w-full">{% translate "Çıkış yap" %}</button></form>
 </section>
 <script src="{% static 'js/shrink.js' %}" defer></script>
 {% endblock %}

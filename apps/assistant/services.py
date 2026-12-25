@@ -3,6 +3,7 @@
 from collections import Counter
 
 from django.db.models import Count
+from django.utils.translation import gettext
 
 from apps.catalog import google_books, open_library
 from apps.catalog import services as catalog
@@ -22,19 +23,33 @@ LIKED = 4
 
 # Open Library subjects for our genre slugs.
 SUBJECTS = {
-    "roman": "fiction", "oyku": "short stories", "bilim-kurgu": "science fiction",
-    "fantastik": "fantasy", "polisiye": "detective and mystery stories", "gerilim": "thriller",
-    "korku": "horror", "klasik": "classics", "tarih": "history", "biyografi": "biography",
-    "psikoloji": "psychology", "felsefe": "philosophy", "kisisel-gelisim": "self-help",
-    "siir": "poetry", "cocuk": "children's fiction", "genclik": "young adult fiction",
-    "bilim": "popular science", "toplum-siyaset": "social science", "is-ekonomi": "business",
+    "roman": "fiction",
+    "oyku": "short stories",
+    "bilim-kurgu": "science fiction",
+    "fantastik": "fantasy",
+    "polisiye": "detective and mystery stories",
+    "gerilim": "thriller",
+    "korku": "horror",
+    "klasik": "classics",
+    "tarih": "history",
+    "biyografi": "biography",
+    "psikoloji": "psychology",
+    "felsefe": "philosophy",
+    "kisisel-gelisim": "self-help",
+    "siir": "poetry",
+    "cocuk": "children's fiction",
+    "genclik": "young adult fiction",
+    "bilim": "popular science",
+    "toplum-siyaset": "social science",
+    "is-ekonomi": "business",
 }
 # A bare genre name is too vague for these.
 TURKISH_QUERIES = {"polisiye": "polisiye roman", "korku": "korku romanı"}
 
 
-def filter_books(user, *, genre="", language="", author="", year_from=None, year_to=None,
-                 max_pages=None):
+def filter_books(
+    user, *, genre="", language="", author="", year_from=None, year_to=None, max_pages=None
+):
     """Books in the catalog matching every given filter. A missing value never matches."""
     books = Book.objects.visible_to(user).prefetch_related("authors")
     if genre:
@@ -56,8 +71,9 @@ def filter_books(user, *, genre="", language="", author="", year_from=None, year
     return [book for book, _ in zip(matches, range(FILTER_LIMIT), strict=False)]
 
 
-def online_matches(*, genre="", language="", author="", year_from=None, year_to=None,
-                   max_pages=None, skip=()):
+def online_matches(
+    *, genre="", language="", author="", year_from=None, year_to=None, max_pages=None, skip=()
+):
     """The same filters on Open Library, or None when they are too broad to send.
 
     Open Library applies them itself; its page count is the median over editions and
@@ -148,8 +164,12 @@ class _Picker:
     def add(self, *, title, isbn13, author, **pick):
         key = normalize(title)
         author_key = normalize(author.split(",")[0])
-        if (self.full or key in self.titles or (isbn13 and isbn13 in self.isbns)
-                or (author_key and self.per_author[author_key] >= PER_AUTHOR)):
+        if (
+            self.full
+            or key in self.titles
+            or (isbn13 and isbn13 in self.isbns)
+            or (author_key and self.per_author[author_key] >= PER_AUTHOR)
+        ):
             return
         self.titles.add(key)
         self.per_author[author_key] += 1
@@ -160,18 +180,31 @@ def _add_from_catalog(picker, filters, reason):
     books = Book.objects.filter(created_by__isnull=True, **filters).prefetch_related("authors")
     for book in books.annotate(readers=Count("user_books")).order_by("-readers", "title_key")[:30]:
         picker.add(
-            title=book.title, isbn13=book.isbn13, author=book.author_names,
-            book=book, source="local", source_id=book.pk, authors=book.author_names,
-            cover=book.cover, info_url="", reason=reason,
+            title=book.title,
+            isbn13=book.isbn13,
+            author=book.author_names,
+            book=book,
+            source="local",
+            source_id=book.pk,
+            authors=book.author_names,
+            cover=book.cover,
+            info_url="",
+            reason=reason,
         )
 
 
 def _add_from_open_library(picker, query, language, reason):
     for book in catalog.cached_search(open_library, query, language=language):
         picker.add(
-            title=book.title, isbn13=book.isbn13, author=", ".join(book.authors),
-            book=book, source=book.source, source_id=book.source_id,
-            authors=", ".join(book.authors), cover=book.cover_url, info_url=book.info_url,
+            title=book.title,
+            isbn13=book.isbn13,
+            author=", ".join(book.authors),
+            book=book,
+            source=book.source,
+            source_id=book.source_id,
+            authors=", ".join(book.authors),
+            cover=book.cover_url,
+            info_url=book.info_url,
             reason=reason,
         )
 
@@ -187,16 +220,24 @@ def suggest(user, mode, chosen=()):
 
     wanted = []  # (catalog filters, Open Library query, reason)
     for name, (_, best) in sorted(authors.items(), key=lambda a: (-a[1][0], a[0]))[:2]:
-        reason = f"{name}: bu yazara {best} puan verdin." if best else f"{name} okudun."
+        reason = (
+            gettext("%(name)s: bu yazara %(score)s puan verdin.") % {"name": name, "score": best}
+            if best
+            else gettext("%(name)s okudun.") % {"name": name}
+        )
         clean = name.replace('"', " ")
         wanted.append(({"authors__name": name}, f'author:"{clean}"', reason))
     for slug in genres:
         if chosen:
-            reason = f"{names[slug]} türünü seçtin."
+            reason = gettext("%(genre)s türünü seçtin.") % {"genre": gettext(names[slug])}
         elif mode == "read":
-            reason = f"Beğendiğin kitaplarda {names[slug]} öne çıkıyor."
+            reason = gettext("Beğendiğin kitaplarda %(genre)s öne çıkıyor.") % {
+                "genre": gettext(names[slug])
+            }
         else:
-            reason = f"Kütüphanende {names[slug]} öne çıkıyor."
+            reason = gettext("Kütüphanende %(genre)s öne çıkıyor.") % {
+                "genre": gettext(names[slug])
+            }
         wanted.append(({"genres__slug": slug}, f'subject:"{SUBJECTS[slug]}"', reason))
 
     picker = _Picker(items)

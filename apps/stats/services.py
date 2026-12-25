@@ -5,6 +5,7 @@ from datetime import timedelta
 
 from django.db.models import F
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from apps.library.models import ProgressLog, UserBook
 
@@ -68,7 +69,7 @@ def yearly(user, year):
     for item in books:
         if item.finished_month:
             monthly[item.finished_month - 1] += 1
-        genres.update([genre.name_tr for genre in item.book.genres.all()] or ["Türü yok"])
+        genres.update([str(genre) for genre in item.book.genres.all()] or [gettext("Türü yok")])
         authors.update(author.name for author in item.book.authors.all())
 
     def ranked(counter):

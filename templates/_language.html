@@ -1,0 +1,7 @@
+{% get_current_language as current %}
+<form method="post" action="{% url 'set_language' %}" class="flex justify-center gap-2">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <button name="language" value="tr" lang="tr" class="{% if current == 'tr' %}btn{% else %}btn-secondary{% endif %} btn-sm" aria-pressed="{% if current == 'tr' %}true{% else %}false{% endif %}">Türkçe</button>
+  <button name="language" value="en" lang="en" class="{% if current == 'en' %}btn{% else %}btn-secondary{% endif %} btn-sm" aria-pressed="{% if current == 'en' %}true{% else %}false{% endif %}">English</button>
+</form>

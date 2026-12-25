@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Kitabı kaldır{% endblock %}
+{% block title %}{% translate "Kitabı kaldır" %}{% endblock %}
 {% block content %}
-<h1 class="page-title">Kütüphaneden kaldır</h1>
+<h1 class="page-title">{% translate "Kütüphaneden kaldır" %}</h1>
 <section class="card space-y-4">
-  <p class="break-words"><strong>{{ item.book.title }}</strong> için puanın, yorumun, ilerleme geçmişin ve raf kaydın silinir. <strong>Bu işlem geri alınamaz.</strong></p>
+  <p class="break-words">{% blocktranslate with title=item.book.title %}<strong>{{ title }}</strong> için puanın, yorumun, ilerleme geçmişin ve raf kaydın silinir.{% endblocktranslate %} <strong>{% translate "Bu işlem geri alınamaz." %}</strong></p>
   <form method="post" action="{% url 'remove_book' item.pk %}" class="grid grid-cols-2 gap-2">
     {% csrf_token %}
-    <a class="btn-secondary" href="{% url 'book_detail' item.pk %}">Vazgeç</a>
-    <button class="btn !border-red-700 !bg-red-700 hover:!bg-red-800">Evet, kaldır</button>
+    <a class="btn-secondary" href="{% url 'book_detail' item.pk %}">{% translate "Vazgeç" %}</a>
+    <button class="btn !border-red-700 !bg-red-700 hover:!bg-red-800">{% translate "Evet, kaldır" %}</button>
   </form>
 </section>
 {% endblock %}

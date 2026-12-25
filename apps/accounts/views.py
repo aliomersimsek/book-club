@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth import logout
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext
 from django.views.decorators.http import require_POST
 
 from apps.stats import badges
@@ -20,7 +21,7 @@ def profile(request):
     if request.method == "POST" and form.is_valid():
         form.save()
         badges.award(request.user)
-        messages.success(request, "Profilin güncellendi.")
+        messages.success(request, gettext("Profilin güncellendi."))
         return redirect("profile")
     return render(request, "accounts/profile.html", {
         "form": form, "avatar_form": AvatarForm(), "profile": instance,
@@ -33,7 +34,7 @@ def avatar(request):
     instance = _profile(request.user)
     if "remove" in request.POST:
         services.remove_avatar(instance)
-        messages.success(request, "Fotoğrafın kaldırıldı.")
+        messages.success(request, gettext("Fotoğrafın kaldırıldı."))
         return redirect("profile")
     form = AvatarForm(request.POST, request.FILES)
     if not form.is_valid():
@@ -41,7 +42,7 @@ def avatar(request):
         return redirect("profile")
     try:
         services.set_avatar(instance, form.cleaned_data["avatar"])
-        messages.success(request, "Fotoğrafın güncellendi.")
+        messages.success(request, gettext("Fotoğrafın güncellendi."))
     except services.AccountError as error:
         messages.error(request, str(error))
     return redirect("profile")
@@ -57,6 +58,6 @@ def delete_account(request):
             messages.error(request, str(error))
             return redirect("delete_account")
         logout(request)
-        messages.success(request, "Hesabın ve kişisel verilerin silindi.")
+        messages.success(request, gettext("Hesabın ve kişisel verilerin silindi."))
         return redirect("account_login")
     return render(request, "accounts/delete.html", {"form": form})

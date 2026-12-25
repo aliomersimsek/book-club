@@ -3,6 +3,7 @@
 from urllib.parse import urlencode
 
 from django.conf import settings
+from django.utils.translation import gettext
 
 from .external import MAX_RESULTS, ExternalBook, SourceError, get_json, year_from
 
@@ -44,7 +45,7 @@ def _parse(item):
 
 def search(query, *, isbn=None, language=""):
     if not settings.GOOGLE_BOOKS_API_KEY:
-        raise SourceError(f"{NAME} henüz yapılandırılmadı.")
+        raise SourceError(gettext("%(source)s henüz yapılandırılmadı.") % {"source": NAME})
     params = {
         "q": f"isbn:{isbn}" if isbn else query,
         "maxResults": MAX_RESULTS,

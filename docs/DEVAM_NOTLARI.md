@@ -41,3 +41,5 @@ Faz 4 yapay zekâsız Keşfet olarak yayında ve kullanıcı denedi. Faz 5 (kita
 Arayüz yenilemesi 2026-12-25 tarihinde yayınlandı ve kullanıcı telefonda denedi.
 
 Faz 8 yayında. Kalan: `createsuperuser`, ardından iki hesapla deneme.
+
+Yerelde hazır, yayında değil (2026-12-26): e-posta değiştirme, ana ekrana ekleme pop-up'ı, açık/koyu tema, İngilizce. Yayında `accounts.0004_profile_language` migration'ı gerekir. İngilizce gizlilik metni (`templates/_privacy_en.html`) onay bekliyor.

@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Keşfet{% endblock %}
+{% block title %}{% translate "Keşfet" %}{% endblock %}
 {% block content %}
 <header>
-  <h1 class="page-title">Keşfet</h1>
-  <p class="muted mt-1">Sıradaki kitabını filtreyle ara ya da öneri al.</p>
+  <h1 class="page-title">{% translate "Keşfet" %}</h1>
+  <p class="muted mt-1">{% translate "Sıradaki kitabını filtreyle ara ya da öneri al." %}</p>
 </header>
 
 <form method="get" action="{% url 'discover' %}#sonuclar" class="card grid grid-cols-2 gap-x-3 gap-y-4" novalidate>
-  <h2 class="section-title col-span-2">Filtreyle ara</h2>
+  <h2 class="section-title col-span-2">{% translate "Filtreyle ara" %}</h2>
   <input type="hidden" name="ara" value="1">
   {% include "_field.html" with field=form.genre %}
   {% include "_field.html" with field=form.language %}
@@ -16,14 +16,14 @@
   {% include "_field.html" with field=form.year_from %}
   {% include "_field.html" with field=form.year_to %}
   <div class="col-span-2">{% include "_field.html" with field=form.max_pages %}</div>
-  <button class="btn col-span-2">{% include "_icon.html" with name="search" class="size-4" %} Ara</button>
-  <p class="help col-span-2 !mt-0 text-center">Uygulamanın kataloğunda, Open Library'de ve Google Books'ta arar. Türkçe baskılar için dili Türkçe seç.</p>
+  <button class="btn col-span-2">{% include "_icon.html" with name="search" class="size-4" %} {% translate "Ara" %}</button>
+  <p class="help col-span-2 !mt-0 text-center">{% translate "Uygulamanın kataloğunda, Open Library'de ve Google Books'ta arar. Türkçe baskılar için dili Türkçe seç." %}</p>
 </form>
 
 {% if matches is not None %}
 <section class="space-y-2" id="sonuclar">
   {% if matches %}
-  <h2 class="section-title">Katalogda</h2>
+  <h2 class="section-title">{% translate "Katalogda" %}</h2>
   <ul class="space-y-3">
     {% for book in matches %}
     {% include "catalog/_result.html" with source="local" source_id=book.pk authors=book.author_names cover=book.cover info_url="" reason="" %}
@@ -32,8 +32,8 @@
   {% endif %}
 
   {% if online %}
-  <h2 class="section-title">Open Library'de</h2>
-  <p class="muted">Sayfa sayısı baskıların ortalamasına, yıl süzgeci ilk basım yılına göredir.</p>
+  <h2 class="section-title">{% translate "Open Library'de" %}</h2>
+  <p class="muted">{% translate "Sayfa sayısı baskıların ortalamasına, yıl süzgeci ilk basım yılına göredir." %}</p>
   <ul class="space-y-3">
     {% for book in online %}
     {% include "catalog/_result.html" with source=book.source source_id=book.source_id authors=book.authors|join:", " cover=book.cover_url info_url=book.info_url reason="" %}
@@ -42,8 +42,8 @@
   {% endif %}
 
   {% if google %}
-  <h2 class="section-title">Google Books sonuçları</h2>
-  <p class="muted">Yalnızca tür, yazar ve dile göre aranır; sayfa ve yıl sınırı bu listeye uygulanmaz.</p>
+  <h2 class="section-title">{% translate "Google Books sonuçları" %}</h2>
+  <p class="muted">{% translate "Yalnızca tür, yazar ve dile göre aranır; sayfa ve yıl sınırı bu listeye uygulanmaz." %}</p>
   <ul class="space-y-3">
     {% for book in google %}
     {% include "catalog/_result.html" with source=book.source source_id=book.source_id authors=book.authors|join:", " cover=book.cover_url info_url=book.info_url reason="" %}
@@ -53,18 +53,18 @@
   {% endif %}
 
   {% for error in outside_errors %}<p role="alert" class="alert alert-error">{{ error }}</p>{% endfor %}
-  {% if not matches and not online and not google %}<p class="empty">Bu filtrelere uyan kitap bulunamadı.</p>{% endif %}
-  {% if outside_errors is None %}<p class="muted">İnternette de aramak için bir tür veya yazar seç.</p>{% endif %}
-  <p class="text-sm"><a class="link" href="{% url 'add_book' %}">Ad veya ISBN ile ara</a></p>
+  {% if not matches and not online and not google %}<p class="empty">{% translate "Bu filtrelere uyan kitap bulunamadı." %}</p>{% endif %}
+  {% if outside_errors is None %}<p class="muted">{% translate "İnternette de aramak için bir tür veya yazar seç." %}</p>{% endif %}
+  <p class="text-sm"><a class="link" href="{% url 'add_book' %}">{% translate "Ad veya ISBN ile ara" %}</a></p>
 </section>
 {% endif %}
 
 <section class="card space-y-3" id="oneriler">
-  <h2 class="section-title">Öneriler</h2>
+  <h2 class="section-title">{% translate "Öneriler" %}</h2>
   <form method="get" action="{% url 'discover' %}#oneriler" class="space-y-3">
     {% if needs_genres %}
     <fieldset>
-      <legend class="text-sm">Kütüphanende henüz az kitap var. İlgini çeken en fazla üç tür seç.</legend>
+      <legend class="text-sm">{% translate "Kütüphanende henüz az kitap var. İlgini çeken en fazla üç tür seç." %}</legend>
       <div class="mt-2 grid grid-cols-2 gap-2">
         {% for slug, label in genre_choices %}<label class="choice"><input type="checkbox" name="tur" value="{{ slug }}" {% if slug in chosen %}checked{% endif %}> {{ label }}</label>{% endfor %}
       </div>
@@ -74,7 +74,7 @@
       {% for value, label in modes.items %}<button name="mode" value="{{ value }}" class="{% if value == mode %}btn{% else %}btn-secondary{% endif %}">{{ label }}</button>{% endfor %}
     </div>
   </form>
-  {% if ask_genres %}<p role="alert" class="alert alert-error">Önce en az bir tür seç.</p>{% endif %}
+  {% if ask_genres %}<p role="alert" class="alert alert-error">{% translate "Önce en az bir tür seç." %}</p>{% endif %}
   {% if limit_error %}<p role="alert" class="empty">{{ limit_error }}</p>{% endif %}
   {% for error in errors %}<p role="alert" class="alert alert-error">{{ error }}</p>{% endfor %}
 </section>
@@ -83,15 +83,15 @@
 <ul class="space-y-3">
   {% for pick in picks %}
   {% include "catalog/_result.html" with book=pick.book source=pick.source source_id=pick.source_id authors=pick.authors cover=pick.cover info_url=pick.info_url reason=pick.reason %}
-  {% empty %}<li class="empty">Şimdilik öneri bulamadım. Okuduğun kitaplara puan verdikçe öneriler iyileşir.</li>{% endfor %}
+  {% empty %}<li class="empty">{% translate "Şimdilik öneri bulamadım. Okuduğun kitaplara puan verdikçe öneriler iyileşir." %}</li>{% endfor %}
 </ul>
 {% endif %}
 
 <section class="card space-y-2">
-  <h2 class="section-title">En çok eklenenler</h2>
+  <h2 class="section-title">{% translate "En çok eklenenler" %}</h2>
   <ol class="rows">
-    {% for book in most_added %}<li class="row"><span class="w-6 shrink-0 text-center font-serif text-xl font-bold text-emerald-800/60">{{ forloop.counter }}</span><span class="min-w-0"><span class="book-title block">{{ book.title }}</span><span class="muted block break-words">{{ book.author_names }}</span></span></li>
-    {% empty %}<li class="empty">Liste, bir kitap en az {{ min_readers }} kişinin kütüphanesine eklenince dolar.</li>{% endfor %}
+    {% for book in most_added %}<li class="row"><span class="w-6 shrink-0 text-center font-serif text-xl font-bold text-brand/60">{{ forloop.counter }}</span><span class="min-w-0"><span class="book-title block">{{ book.title }}</span><span class="muted block break-words">{{ book.author_names }}</span></span></li>
+    {% empty %}<li class="empty">{% blocktranslate %}Liste, bir kitap en az {{ min_readers }} kişinin kütüphanesine eklenince dolar.{% endblocktranslate %}</li>{% endfor %}
   </ol>
 </section>
 {% endblock %}

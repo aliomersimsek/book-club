@@ -1,0 +1,1640 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 23:57+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Profil fotoğrafı"
+msgstr "Profile photo"
+
+msgid "Parolan"
+msgstr "Your password"
+
+msgid "Parola hatalı."
+msgstr "Wrong password."
+
+msgid "Bu e-posta adresi başka bir hesapta kayıtlı."
+msgstr "This email address belongs to another account."
+
+msgid "Görünen ad"
+msgstr "Display name"
+
+msgid "Yıllık hedef"
+msgstr "Yearly goal"
+
+msgid "E-posta bildirimleri"
+msgstr "Email notifications"
+
+msgid "Dil"
+msgstr "Language"
+
+msgid "Yöneticisi olduğun bir kulüp var. Yöneticiliği devretmeden veya kulübü silmeden hesabını silemezsin."
+msgstr "You are the admin of a club. Transfer the role or delete the club before deleting your account."
+
+msgid "Profilin güncellendi."
+msgstr "Profile updated."
+
+msgid "Fotoğrafın kaldırıldı."
+msgstr "Photo removed."
+
+msgid "Fotoğrafın güncellendi."
+msgstr "Photo updated."
+
+msgid "Hesabın ve kişisel verilerin silindi."
+msgstr "Your account and personal data were deleted."
+
+msgid "Tür"
+msgstr "Genre"
+
+msgid "Tümü"
+msgstr "All"
+
+msgid "Türkçe"
+msgstr "Turkish"
+
+msgid "İngilizce"
+msgstr "English"
+
+msgid "Yazar"
+msgstr "Author"
+
+msgid "Yıl (en az)"
+msgstr "Year (from)"
+
+msgid "Yıl (en çok)"
+msgstr "Year (to)"
+
+msgid "Sayfa (en çok)"
+msgstr "Pages (at most)"
+
+#, python-format
+msgid "%(name)s: bu yazara %(score)s puan verdin."
+msgstr "%(name)s: you gave this author %(score)s points."
+
+#, python-format
+msgid "%(name)s okudun."
+msgstr "You read %(name)s."
+
+#, python-format
+msgid "%(genre)s türünü seçtin."
+msgstr "You picked %(genre)s."
+
+#, python-format
+msgid "Beğendiğin kitaplarda %(genre)s öne çıkıyor."
+msgstr "%(genre)s stands out among the books you liked."
+
+#, python-format
+msgid "Kütüphanende %(genre)s öne çıkıyor."
+msgstr "%(genre)s stands out in your library."
+
+msgid "Okuduklarıma göre"
+msgstr "Based on what I've read"
+
+msgid "Kütüphaneme göre"
+msgstr "Based on my library"
+
+#, python-format
+msgid "%(source)s şu an yanıt vermiyor."
+msgstr "%(source)s is not responding right now."
+
+msgid "Kitap adı"
+msgstr "Title"
+
+msgid "Birden fazla yazarı virgülle ayır."
+msgstr "Separate several authors with commas."
+
+msgid "Sayfa sayısı"
+msgstr "Page count"
+
+msgid "Yayınevi"
+msgstr "Publisher"
+
+msgid "Basım yılı"
+msgstr "Publication year"
+
+msgid "Belirtilmedi"
+msgstr "Not specified"
+
+msgid "Diğer"
+msgstr "Other"
+
+msgid "Açıklama"
+msgstr "Description"
+
+msgid "Kapak fotoğrafı"
+msgstr "Cover photo"
+
+msgid "Raf"
+msgstr "Shelf"
+
+msgid "En az bir yazar gir."
+msgstr "Enter at least one author."
+
+msgid "Yazar adı çok uzun."
+msgstr "Author name is too long."
+
+msgid "Ad, yazar veya ISBN"
+msgstr "Title, author or ISBN"
+
+msgid "Roman"
+msgstr "Novel"
+
+msgid "Öykü"
+msgstr "Short stories"
+
+msgid "Bilim Kurgu"
+msgstr "Science fiction"
+
+msgid "Fantastik"
+msgstr "Fantasy"
+
+msgid "Polisiye"
+msgstr "Crime"
+
+msgid "Gerilim"
+msgstr "Thriller"
+
+msgid "Korku"
+msgstr "Horror"
+
+msgid "Klasik"
+msgstr "Classics"
+
+msgid "Tarih"
+msgstr "History"
+
+msgid "Biyografi"
+msgstr "Biography"
+
+msgid "Psikoloji"
+msgstr "Psychology"
+
+msgid "Felsefe"
+msgstr "Philosophy"
+
+msgid "Kişisel Gelişim"
+msgstr "Self-help"
+
+msgid "Şiir"
+msgstr "Poetry"
+
+msgid "Çocuk"
+msgstr "Children"
+
+msgid "Gençlik"
+msgstr "Young adult"
+
+msgid "Bilim"
+msgstr "Science"
+
+msgid "Toplum ve Siyaset"
+msgstr "Society and politics"
+
+msgid "İş ve Ekonomi"
+msgstr "Business and economics"
+
+#, python-format
+msgid "%(source)s henüz yapılandırılmadı."
+msgstr "%(source)s is not configured yet."
+
+msgid "Geçersiz ISBN."
+msgstr "Invalid ISBN."
+
+msgid "Elle giriş"
+msgstr "Manual entry"
+
+msgid "Çok fazla arama yaptın. Biraz sonra tekrar dene."
+msgstr "Too many searches. Try again shortly."
+
+msgid "Kulüp adı"
+msgstr "Club name"
+
+msgid "Kullanıcı adı"
+msgstr "Username"
+
+msgid "Kitap"
+msgstr "Book"
+
+msgid "Kütüphanenden seç"
+msgstr "Choose from your library"
+
+msgid "Tarih ve saat"
+msgstr "Date and time"
+
+msgid "Yer veya bağlantı"
+msgstr "Place or link"
+
+msgid "Not (isteğe bağlı)"
+msgstr "Note (optional)"
+
+msgid "Hedef tarih (isteğe bağlı)"
+msgstr "Target date (optional)"
+
+msgid "Toplantı zamanı ileride olmalı."
+msgstr "The meeting time must be in the future."
+
+msgid "Yeni toplantı"
+msgstr "New meeting"
+
+msgid "Toplantı güncellendi"
+msgstr "Meeting updated"
+
+msgid "Toplantı iptal edildi"
+msgstr "Meeting cancelled"
+
+msgid "Ortak kitapta “Okumaya başla” dersen günlük hedefin burada görünür."
+msgstr "Press “Start reading” on the club book to see your daily target here."
+
+msgid "Kitabı bitirdin, tebrikler!"
+msgstr "You finished the book, congratulations!"
+
+msgid "Günlük hedef için kitabının sayfa sayısını gir."
+msgstr "Enter your book's page count to get a daily target."
+
+#, python-format
+msgid "Toplantı bugün; kalan %(remaining)s sayfa."
+msgstr "The meeting is today; %(remaining)s pages left."
+
+#, python-format
+msgid "Günde %(per_day)s sayfayla toplantıya yetişirsin."
+msgstr "%(per_day)s pages a day gets you there by the meeting."
+
+msgid "Bugün"
+msgstr "Today"
+
+msgid "Yarın"
+msgstr "Tomorrow"
+
+#, python-format
+msgid "%(days)s gün kaldı"
+msgstr "%(days)s days left"
+
+msgid "Yönetici"
+msgstr "Admin"
+
+msgid "Üye"
+msgstr "Member"
+
+msgid "Sürüyor"
+msgstr "Ongoing"
+
+msgid "Tamamlandı"
+msgstr "Completed"
+
+msgid "Bekliyor"
+msgstr "Pending"
+
+msgid "Kabul edildi"
+msgstr "Accepted"
+
+msgid "Reddedildi"
+msgstr "Declined"
+
+msgid "İptal edildi"
+msgstr "Cancelled"
+
+msgid "Açık"
+msgstr "Light"
+
+msgid "Seçildi"
+msgstr "Selected"
+
+msgid "Arşivlendi"
+msgstr "Archived"
+
+msgid "Planlandı"
+msgstr "Planned"
+
+msgid "Yapıldı"
+msgstr "Held"
+
+msgid "İlk sayfa, en güzel başlangıçtır."
+msgstr "The first page is the best beginning."
+
+msgid "Başlamak için bugün iyi bir gün."
+msgstr "Today is a good day to start."
+
+msgid "Kapağı açman yeterli; gerisi kendiliğinden gelir."
+msgstr "Just open the cover; the rest follows."
+
+msgid "On dakikalık bir okuma bile güzel bir başlangıç."
+msgstr "Even ten minutes is a lovely start."
+
+msgid "Kitap seni bekliyor, acelesi yok."
+msgstr "The book is waiting for you, no rush."
+
+msgid "Bir çay koy, ilk sayfaya bir göz at."
+msgstr "Pour a cup of tea and peek at page one."
+
+msgid "Her sayfa seni sohbete biraz daha yaklaştırıyor."
+msgstr "Every page brings you closer to the conversation."
+
+msgid "Azar azar okumak da okumaktır."
+msgstr "Reading a little at a time is still reading."
+
+msgid "Bugün birkaç sayfa, yarın koca bir bölüm."
+msgstr "A few pages today, a whole chapter tomorrow."
+
+msgid "Kendi hızın en doğru hız."
+msgstr "Your own pace is the right pace."
+
+msgid "Güzel gidiyorsun, kaldığın yerden devam."
+msgstr "You're doing well; carry on where you left off."
+
+msgid "Uyumadan önce birkaç sayfa iyi gelir."
+msgstr "A few pages before sleep do you good."
+
+msgid "Yolda, sırada, molada: her an bir sayfalık yer var."
+msgstr "On the way, in a queue, on a break: there's always room for a page."
+
+msgid "Altını çizdiğin bir cümle, buluşmada güzel bir sohbet açar."
+msgstr "A sentence you underline can start a great talk at the meeting."
+
+msgid "Okuduğun her sayfa senin kazancın."
+msgstr "Every page you read is yours to keep."
+
+msgid "Merak ettiğin yer tam bir sonraki sayfada olabilir."
+msgstr "The part you're curious about may be on the very next page."
+
+msgid "Küçük adımlar kalın kitapları bitirir."
+msgstr "Small steps finish big books."
+
+msgid "Bir bölüm daha; belki en sevdiğin o olacak."
+msgstr "One more chapter; it may become your favourite."
+
+msgid "Sessiz bir köşe bul, hikâye seni içine alsın."
+msgstr "Find a quiet corner and let the story take you in."
+
+msgid "Buluşmaya götüreceğin bir soru not et."
+msgstr "Note down a question to bring to the meeting."
+
+msgid "Telefonu bir kenara bırak, on sayfa senin olsun."
+msgstr "Put the phone aside and give yourself ten pages."
+
+msgid "Kitapla geçen her dakika güzel bir dakika."
+msgstr "Every minute with a book is a good minute."
+
+msgid "Dün nerede kaldıysan, bugün oradan bir adım öteye."
+msgstr "From where you stopped yesterday, one step further today."
+
+msgid "Okumak yarış değil, keyif."
+msgstr "Reading is a pleasure, not a race."
+
+msgid "Bir karakter aklında kaldıysa doğru yoldasın."
+msgstr "If a character stays with you, you're on the right track."
+
+msgid "Arkadaşların da aynı hikâyenin içinde; yalnız değilsin."
+msgstr "Your friends are inside the same story; you're not alone."
+
+msgid "Harika! Şimdi sıra en sevdiğin yeri seçmekte."
+msgstr "Great! Now pick your favourite part."
+
+msgid "Bitirdin; aklında kalanları buluşmada paylaş."
+msgstr "You finished; share what stayed with you at the meeting."
+
+msgid "Bir kitap daha senin oldu."
+msgstr "One more book is yours."
+
+msgid "Sıradaki ortak kitap için bir öneri düşünebilirsin."
+msgstr "You could think of a suggestion for the next club book."
+
+msgid "Sonunu ele vermeden heyecanlandırmak artık sana düşüyor."
+msgstr "Now it's your job to excite others without spoiling the ending."
+
+msgid "Güzel iş! Notlarını tazeyken yazabilirsin."
+msgstr "Nice work! Write your notes while they're fresh."
+
+msgid "Ayrılmadan önce yöneticiliği devret veya kulübü sil."
+msgstr "Transfer the admin role or delete the club before leaving."
+
+msgid "Kulübün yöneticisi çıkarılamaz."
+msgstr "The club admin can't be removed."
+
+msgid "Yöneticilik yalnızca başka bir üyeye devredilebilir."
+msgstr "The admin role can only be passed to another member."
+
+msgid "Bu kullanıcı adıyla biri bulunamadı."
+msgstr "Nobody found with that username."
+
+msgid "Bu kişi zaten üye."
+msgstr "This person is already a member."
+
+msgid "Bu kişiye zaten davet gönderildi."
+msgstr "This person has already been invited."
+
+msgid "Kulüp daveti"
+msgstr "Club invitation"
+
+#, python-brace-format
+msgid "{name} seni {club} kulübüne davet etti."
+msgstr "{name} invited you to {club}."
+
+msgid "Yeni ortak kitap"
+msgstr "New club book"
+
+msgid "Henüz başlamadı"
+msgstr "Not started"
+
+msgid "Yarım bıraktı"
+msgstr "Stopped reading"
+
+msgid "Okuyor"
+msgstr "Reading"
+
+msgid "Bu kitap zaten kulübün ortak kitabı."
+msgstr "This is already the club book."
+
+msgid "Bu kitap zaten önerilmiş."
+msgstr "This book has already been suggested."
+
+msgid "Kendi önerine puan veremezsin."
+msgstr "You can't rate your own suggestion."
+
+msgid "Bu öneriye puan verilemiyor."
+msgstr "This suggestion can't be rated."
+
+msgid "Kulüp kuruldu."
+msgstr "Club created."
+
+msgid "Kulübe katıldın."
+msgstr "You joined the club."
+
+msgid "Daveti reddettin."
+msgstr "You declined the invitation."
+
+msgid "Kitap kütüphanene bağlandı. Sayfanı buradan girebilirsin."
+msgstr "The book is linked to your library. You can enter your page here."
+
+msgid "Ortak kitap kaydedildi."
+msgstr "Club book saved."
+
+msgid "Kütüphanenden bir kitap ve geçerli bir tarih seç."
+msgstr "Choose a book from your library and a valid date."
+
+msgid "Toplantı kaydedildi."
+msgstr "Meeting saved."
+
+msgid "Geçerli bir tarih ve saat gir."
+msgstr "Enter a valid date and time."
+
+msgid "Toplantı iptal edildi."
+msgstr "Meeting cancelled."
+
+msgid "Toplantıyı iptal et"
+msgstr "Cancel meeting"
+
+msgid "Üyelere iptal bildirimi gider."
+msgstr "Members will be told it is cancelled."
+
+msgid "İptal et"
+msgstr "Cancel"
+
+msgid "Önerin eklendi."
+msgstr "Suggestion added."
+
+msgid "Kütüphanenden bir kitap seç."
+msgstr "Choose a book from your library."
+
+msgid "Puanın kaydedildi."
+msgstr "Your rating was saved."
+
+msgid "Öneri ortak kitap oldu."
+msgstr "The suggestion is now the club book."
+
+msgid "Öneri kaldırıldı."
+msgstr "Suggestion removed."
+
+msgid "Davet gönderildi."
+msgstr "Invitation sent."
+
+msgid "Davet bağlantısı oluşturuldu."
+msgstr "Invite link created."
+
+msgid "Davet iptal edildi."
+msgstr "Invitation cancelled."
+
+msgid "Üye çıkarıldı."
+msgstr "Member removed."
+
+msgid "Yöneticilik devredildi."
+msgstr "Admin role transferred."
+
+msgid "Yöneticiliği devret"
+msgstr "Transfer admin role"
+
+#, python-format
+msgid "%(name)s kulübün yöneticisi olacak; sen üye kalacaksın."
+msgstr "%(name)s will be the club admin; you will stay as a member."
+
+msgid "Devret"
+msgstr "Transfer"
+
+#, python-format
+msgid "“%(club)s” kulübünden ayrıldın."
+msgstr "You left “%(club)s”."
+
+msgid "Kulüpten ayrıl"
+msgstr "Leave club"
+
+msgid "Verdiğin puanlar ve panodaki ilerlemen silinir. Kütüphanendeki kitaplar kalır."
+msgstr "Your scores and board progress are deleted. Books in your library stay."
+
+msgid "Ayrıl"
+msgstr "Leave"
+
+#, python-format
+msgid "“%(club)s” kulübü silindi."
+msgstr "“%(club)s” was deleted."
+
+msgid "Kulübü sil"
+msgstr "Delete club"
+
+msgid "Kulüp, üyelikler, öneriler ve puanlar kalıcı olarak silinir. Üyelerin kütüphaneleri değişmez."
+msgstr "The club, memberships, suggestions and scores are permanently deleted. Members' libraries don't change."
+
+msgid "Kalıcı olarak sil"
+msgstr "Delete permanently"
+
+msgid "Sayfa numarasını yaz."
+msgstr "Enter the page number."
+
+msgid "Sayfa numarası tam sayı olmalı."
+msgstr "The page number must be a whole number."
+
+msgid "Okuyor olduklarım"
+msgstr "Reading"
+
+msgid "Okuduklarım"
+msgstr "Read"
+
+msgid "Okumak istediklerim"
+msgstr "Want to read"
+
+msgid "Yarım kalanlar"
+msgstr "Unfinished"
+
+msgid "Özel"
+msgstr "Private"
+
+msgid "Herkese açık"
+msgstr "Public"
+
+msgid "Eklenme"
+msgstr "Date added"
+
+msgid "Puan"
+msgstr "Rating"
+
+msgid "Okuma tarihi"
+msgstr "Reading date"
+
+msgid "Ad"
+msgstr "Title"
+
+msgid "Geçersiz raf."
+msgstr "Invalid shelf."
+
+msgid "Sayfa yalnızca okuduğun kitaplar için güncellenir."
+msgstr "You can only update the page for books you are reading."
+
+msgid "Sayfa numarası negatif olamaz."
+msgstr "The page number can't be negative."
+
+#, python-format
+msgid "Bu kitap %(total)s sayfa; daha büyük bir sayfa giremezsin."
+msgstr "This book has %(total)s pages; you can't enter a higher one."
+
+msgid "Sayfa sayısı en az 1 olmalı."
+msgstr "Page count must be at least 1."
+
+#, python-format
+msgid "Kaldığın sayfa (%(page)s) bu sayıdan büyük."
+msgstr "Your current page (%(page)s) is higher than this number."
+
+msgid "Yalnızca bitirdiğin veya yarım bıraktığın kitaplara puan verebilirsin."
+msgstr "You can only rate books you finished or stopped reading."
+
+msgid "Puan 1 ile 5 arasında olmalı."
+msgstr "The rating must be between 1 and 5."
+
+msgid "Geçersiz görünürlük seçimi."
+msgstr "Invalid visibility choice."
+
+msgid "Okuma tarihi yalnızca okuduğun kitaplar için girilir."
+msgstr "A reading date applies only to books you have read."
+
+msgid "Ay seçtiysen yılı da gir."
+msgstr "If you pick a month, enter the year too."
+
+msgid "Geçersiz ay."
+msgstr "Invalid month."
+
+msgid "Yıl 1900 veya sonrası olmalı."
+msgstr "The year must be 1900 or later."
+
+msgid "Gelecek bir tarih giremezsin."
+msgstr "You can't enter a future date."
+
+msgid "Girdiğin değer geçersiz."
+msgstr "The value you entered is invalid."
+
+msgid "Kitap kütüphanene eklendi."
+msgstr "Book added to your library."
+
+msgid "Ne zaman okuduğunu aşağıdan girebilirsin; girene kadar yıllık istatistiğe eklenmez."
+msgstr "You can enter when you read it below; until then it isn't counted in yearly statistics."
+
+msgid "Bu kitap zaten kütüphanende. Mevcut kaydın açıldı."
+msgstr "This book is already in your library. Your existing entry is shown."
+
+msgid "Bu kodda kitap bilgisi yok."
+msgstr "This code has no book information."
+
+msgid "Aramak için en az 2 karakter yaz."
+msgstr "Type at least 2 characters to search."
+
+msgid "Arama sonucunun süresi doldu. Lütfen tekrar ara."
+msgstr "The search result expired. Please search again."
+
+#, python-format
+msgid "“%(title)s” kütüphanenden kaldırıldı."
+msgstr "“%(title)s” was removed from your library."
+
+#, python-format
+msgid "Raf güncellendi: %(shelf)s."
+msgstr "Shelf updated: %(shelf)s."
+
+msgid "Sayfa sayısı kaydedildi."
+msgstr "Page count saved."
+
+msgid "Yorumun kaydedildi."
+msgstr "Your review was saved."
+
+msgid "Okuma tarihi kaydedildi."
+msgstr "Reading date saved."
+
+msgid "İlk Sayfa"
+msgstr "First page"
+
+msgid "1 kitap bitir"
+msgstr "Finish 1 book"
+
+msgid "Kitap Kurdu I"
+msgstr "Bookworm I"
+
+msgid "10 kitap bitir"
+msgstr "Finish 10 books"
+
+msgid "Kitap Kurdu II"
+msgstr "Bookworm II"
+
+msgid "50 kitap bitir"
+msgstr "Finish 50 books"
+
+msgid "Kitap Kurdu III"
+msgstr "Bookworm III"
+
+msgid "100 kitap bitir"
+msgstr "Finish 100 books"
+
+msgid "Sayfa Avcısı I"
+msgstr "Page hunter I"
+
+msgid "Toplam 1.000 sayfa"
+msgstr "1,000 pages in total"
+
+msgid "Sayfa Avcısı II"
+msgstr "Page hunter II"
+
+msgid "Toplam 10.000 sayfa"
+msgstr "10,000 pages in total"
+
+msgid "Seri Okur I"
+msgstr "Streak reader I"
+
+msgid "7 gün üst üste ilerleme gir"
+msgstr "Log progress 7 days in a row"
+
+msgid "Seri Okur II"
+msgstr "Streak reader II"
+
+msgid "30 gün üst üste ilerleme gir"
+msgstr "Log progress 30 days in a row"
+
+msgid "Kaşif"
+msgstr "Explorer"
+
+msgid "5 farklı türde kitap bitir"
+msgstr "Finish books in 5 genres"
+
+msgid "Maratoncu"
+msgstr "Marathoner"
+
+msgid "500+ sayfalık kitap bitir"
+msgstr "Finish a book of 500+ pages"
+
+msgid "Eleştirmen"
+msgstr "Critic"
+
+msgid "10 kitaba yorum yaz"
+msgstr "Review 10 books"
+
+msgid "Hedef Tamam"
+msgstr "Goal reached"
+
+msgid "Yıllık hedefe ulaş"
+msgstr "Reach your yearly goal"
+
+msgid "Kurucu"
+msgstr "Founder"
+
+msgid "Kulüp kur ve en az 1 üye katılsın"
+msgstr "Create a club that at least 1 member joins"
+
+msgid "Takım Oyuncusu"
+msgstr "Team player"
+
+msgid "3 kulüp kitabını bitir"
+msgstr "Finish 3 club books"
+
+msgid "Yeni rozet"
+msgstr "New badge"
+
+#, python-brace-format
+msgid "“{badge}” rozetini kazandın."
+msgstr "You earned the “{badge}” badge."
+
+msgid "Türü yok"
+msgstr "No genre"
+
+msgid "Dosya 4 MB'tan küçük olmalı."
+msgstr "The file must be smaller than 4 MB."
+
+msgid "Yalnızca JPEG, PNG veya WebP yükleyebilirsin."
+msgstr "You can only upload JPEG, PNG or WebP."
+
+msgid "Fotoğraf okunamadı."
+msgstr "The photo couldn't be read."
+
+msgid "Sayfa bulunamadı"
+msgstr "Page not found"
+
+msgid "Aradığın sayfa taşınmış veya hiç var olmamış."
+msgstr "The page you're looking for has moved or never existed."
+
+msgid "Ana sayfaya dön"
+msgstr "Back to home"
+
+#, python-format
+msgid "%(APP_NAME)s telefonunda uygulama gibi dursun"
+msgstr "Keep %(APP_NAME)s on your phone like an app"
+
+msgid "Tarayıcıdaki <strong>Paylaş</strong> simgesine dokun."
+msgstr "Tap the <strong>Share</strong> icon in your browser."
+
+msgid "<strong>Ana Ekrana Ekle</strong> seçeneğini bul."
+msgstr "Find <strong>Add to Home Screen</strong>."
+
+msgid "<strong>Ekle</strong>'ye dokun."
+msgstr "Tap <strong>Add</strong>."
+
+msgid "Tarayıcının <strong>⋮</strong> menüsünü aç."
+msgstr "Open the browser's <strong>⋮</strong> menu."
+
+msgid "<strong>Ana ekrana ekle</strong> veya <strong>Uygulamayı yükle</strong> seçeneğine dokun."
+msgstr "Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>."
+
+msgid "Onayla."
+msgstr "Confirm."
+
+msgid "Anladım"
+msgstr "Got it"
+
+msgid "Ana sayfa"
+msgstr "Home"
+
+msgid "Kütüphane"
+msgstr "Library"
+
+msgid "Ekle"
+msgstr "Add"
+
+msgid "Kulüpler"
+msgstr "Clubs"
+
+msgid "Keşfet"
+msgstr "Discover"
+
+#, python-format
+msgid "Merhaba %(name)s,"
+msgstr "Hello %(name)s,"
+
+#, python-format
+msgid "%(app)s hesabının e-posta adresini bu adresle değiştirmek için aşağıdaki bağlantıyı aç:"
+msgstr "Open the link below to change your %(app)s account's email address to this one:"
+
+msgid "Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin; adres değişmez."
+msgstr "If you didn't ask for this, ignore this email; the address won't change."
+
+msgid "Yeni e-posta adresini onayla"
+msgstr "Confirm your new email address"
+
+msgid "E-posta adresi"
+msgstr "Email address"
+
+msgid "Şu anki adresin"
+msgstr "Your current address"
+
+msgid "Kayıtlı adres yok."
+msgstr "No address on file."
+
+msgid "Onay bekleyen adres"
+msgstr "Address awaiting confirmation"
+
+msgid "Bu adrese gönderdiğimiz bağlantıyı açana kadar eski adresin geçerli kalır. Gelmediyse spam klasörüne bak."
+msgstr "Your old address stays in use until you open the link we sent to this one. If it hasn't arrived, check your spam folder."
+
+msgid "Tekrar gönder"
+msgstr "Send again"
+
+msgid "Vazgeç"
+msgstr "Cancel"
+
+msgid "Yeni e-posta adresi"
+msgstr "New email address"
+
+msgid "Onay bağlantısı gönder"
+msgstr "Send confirmation link"
+
+msgid "Profile dön"
+msgstr "Back to profile"
+
+msgid "E-posta gönderimi kurulmadığı için adres şu an değiştirilemiyor."
+msgstr "The address can't be changed right now because email is not set up."
+
+msgid "E-posta onayı"
+msgstr "Email confirmation"
+
+#, python-format
+msgid "<strong>%(email)s</strong> adresini hesabına bağlamak için onayla."
+msgstr "Confirm to link <strong>%(email)s</strong> to your account."
+
+msgid "Adresi onayla"
+msgstr "Confirm address"
+
+msgid "Bu bağlantı geçersiz, süresi dolmuş veya daha önce kullanılmış."
+msgstr "This link is invalid, expired or already used."
+
+msgid "Devam et"
+msgstr "Continue"
+
+msgid "Giriş"
+msgstr "Sign in"
+
+msgid "Giriş yap"
+msgstr "Sign in"
+
+msgid "Okuma serüvenine kaldığın yerden devam et."
+msgstr "Pick up your reading where you left off."
+
+msgid "Kullanıcı adı veya e-posta"
+msgstr "Username or email"
+
+msgid "Beni hatırla"
+msgstr "Remember me"
+
+msgid "Şifremi unuttum"
+msgstr "Forgot password"
+
+msgid "Hesabın yok mu?"
+msgstr "No account yet?"
+
+msgid "Kayıt ol"
+msgstr "Sign up"
+
+msgid "Gizlilik"
+msgstr "Privacy"
+
+msgid "Çıkış yap"
+msgstr "Sign out"
+
+msgid "Çıkış yapmak istediğine emin misin?"
+msgstr "Are you sure you want to sign out?"
+
+msgid "Parolayı değiştir"
+msgstr "Change password"
+
+msgid "Mevcut parola"
+msgstr "Current password"
+
+msgid "Yeni parola"
+msgstr "New password"
+
+msgid "Yeni parola (tekrar)"
+msgstr "New password (again)"
+
+msgid "Parola sıfırlama"
+msgstr "Password reset"
+
+msgid "E-posta adresini yaz, sıfırlama bağlantısı gönderelim."
+msgstr "Enter your email address and we'll send a reset link."
+
+msgid "Bağlantı gönder"
+msgstr "Send link"
+
+msgid "E-posta gönderimi henüz kurulmadığı için parola sıfırlama şu an kullanılamıyor."
+msgstr "Password reset is unavailable because email is not set up yet."
+
+msgid "Girişe dön"
+msgstr "Back to sign in"
+
+msgid "Parola değiştirildi"
+msgstr "Password changed"
+
+msgid "Yeni parolanla giriş yapabilirsin."
+msgstr "You can now sign in with your new password."
+
+msgid "Giriş ekranına dön"
+msgstr "Back to the sign-in screen"
+
+msgid "Parolanı doğrula"
+msgstr "Confirm your password"
+
+msgid "Güvenliğin için devam etmeden önce parolanı yaz."
+msgstr "For your security, enter your password before continuing."
+
+msgid "Parola"
+msgstr "Password"
+
+msgid "Doğrula"
+msgstr "Confirm"
+
+msgid "Kayıt"
+msgstr "Sign up"
+
+msgid "Kütüphaneni kur, arkadaşlarınla birlikte oku."
+msgstr "Build your library and read with friends."
+
+msgid "Parola (tekrar)"
+msgstr "Password (again)"
+
+msgid "Hesap oluştur"
+msgstr "Create account"
+
+#, python-format
+msgid "Kayıt olmadan önce <a class=\"link\" href=\"%(privacy_url)s\">gizlilik metnini</a> oku."
+msgstr "Read the <a class=\"link\" href=\"%(privacy_url)s\">privacy notice</a> before signing up."
+
+msgid "Zaten hesabın var mı?"
+msgstr "Already have an account?"
+
+msgid "Hesabı sil"
+msgstr "Delete account"
+
+msgid "Hesabın, kütüphanen, puanların, yorumların, ilerleme geçmişin ve profil fotoğrafın kalıcı olarak silinir."
+msgstr "Your account, library, ratings, reviews, progress history and profile photo will be permanently deleted."
+
+msgid "Bu işlem geri alınamaz."
+msgstr "This cannot be undone."
+
+msgid "Hesabımı kalıcı olarak sil"
+msgstr "Permanently delete my account"
+
+msgid "Profil"
+msgstr "Profile"
+
+msgid "Profil fotoğrafın"
+msgstr "Your profile photo"
+
+msgid "İstatistiklerim"
+msgstr "My statistics"
+
+msgid "Rozetler"
+msgstr "Badges"
+
+msgid "Kazanıldı"
+msgstr "Earned"
+
+msgid "Kilitli ·"
+msgstr "Locked ·"
+
+msgid "Ayarlar"
+msgstr "Settings"
+
+msgid "Kaydet"
+msgstr "Save"
+
+msgid "Görünüm"
+msgstr "Appearance"
+
+msgid "Tema"
+msgstr "Theme"
+
+msgid "Otomatik"
+msgstr "Auto"
+
+msgid "Koyu"
+msgstr "Dark"
+
+msgid "Fotoğraf seç"
+msgstr "Choose a photo"
+
+msgid "Yükle"
+msgstr "Upload"
+
+msgid "Fotoğrafı kaldır"
+msgstr "Remove photo"
+
+msgid "Hesap"
+msgstr "Account"
+
+msgid "E-posta adresini değiştir"
+msgstr "Change email address"
+
+msgid "Gizlilik ve KVKK"
+msgstr "Privacy"
+
+msgid "Sıradaki kitabını filtreyle ara ya da öneri al."
+msgstr "Find your next book with filters, or get suggestions."
+
+msgid "Filtreyle ara"
+msgstr "Search with filters"
+
+msgid "Ara"
+msgstr "Search"
+
+msgid "Uygulamanın kataloğunda, Open Library'de ve Google Books'ta arar. Türkçe baskılar için dili Türkçe seç."
+msgstr "Searches the app's catalogue, Open Library and Google Books. For Turkish editions, set the language to Turkish."
+
+msgid "Katalogda"
+msgstr "In the catalogue"
+
+msgid "Open Library'de"
+msgstr "On Open Library"
+
+msgid "Sayfa sayısı baskıların ortalamasına, yıl süzgeci ilk basım yılına göredir."
+msgstr "Page counts are averaged over editions; the year filter uses the first publication year."
+
+msgid "Google Books sonuçları"
+msgstr "Google Books results"
+
+msgid "Yalnızca tür, yazar ve dile göre aranır; sayfa ve yıl sınırı bu listeye uygulanmaz."
+msgstr "Searched by genre, author and language only; page and year limits don't apply to this list."
+
+msgid "Bu filtrelere uyan kitap bulunamadı."
+msgstr "No books match these filters."
+
+msgid "İnternette de aramak için bir tür veya yazar seç."
+msgstr "Pick a genre or author to search online too."
+
+msgid "Ad veya ISBN ile ara"
+msgstr "Search by title or ISBN"
+
+msgid "Öneriler"
+msgstr "Suggestions"
+
+msgid "Kütüphanende henüz az kitap var. İlgini çeken en fazla üç tür seç."
+msgstr "Your library is still small. Pick up to three genres you like."
+
+msgid "Önce en az bir tür seç."
+msgstr "Pick at least one genre first."
+
+msgid "Şimdilik öneri bulamadım. Okuduğun kitaplara puan verdikçe öneriler iyileşir."
+msgstr "No suggestions yet. They get better as you rate the books you read."
+
+msgid "En çok eklenenler"
+msgstr "Most added"
+
+#, python-format
+msgid "Liste, bir kitap en az %(min_readers)s kişinin kütüphanesine eklenince dolar."
+msgstr "The list fills up once a book is in at least %(min_readers)s people's libraries."
+
+msgid "İçeriğe geç"
+msgstr "Skip to content"
+
+msgid "Ana menü (geniş ekran)"
+msgstr "Main menu (wide screen)"
+
+msgid "Bildirimler"
+msgstr "Notifications"
+
+msgid "okunmamış"
+msgstr "unread"
+
+msgid "İşlem tamamlanamadı. Bağlantını kontrol edip tekrar dene."
+msgstr "That didn't go through. Check your connection and try again."
+
+msgid "Ana menü"
+msgstr "Main menu"
+
+msgid "Yazar bilinmiyor"
+msgstr "Unknown author"
+
+#, python-format
+msgid "%(total)s sayfa"
+msgstr "%(total)s pages"
+
+msgid "Google Books'ta gör"
+msgstr "View on Google Books"
+
+msgid "Open Library'de gör"
+msgstr "View on Open Library"
+
+#, python-format
+msgid "%(source)s sonuçları"
+msgstr "%(source)s results"
+
+#, python-format
+msgid "Kitap bilgileri: %(source)s"
+msgstr "Book data: %(source)s"
+
+msgid "Sonuç bulunamadı."
+msgstr "No results."
+
+msgid "Aradığın kitap yok mu?"
+msgstr "Can't find your book?"
+
+msgid "Elle ekle"
+msgstr "Add it manually"
+
+msgid "Aranıyor…"
+msgstr "Searching…"
+
+msgid "Kitap ekle"
+msgstr "Add a book"
+
+msgid "Ara, barkodunu okut ya da bilgilerini kendin gir."
+msgstr "Search, scan the barcode, or enter the details yourself."
+
+msgid "Arama"
+msgstr "Search"
+
+msgid "Barkod / QR"
+msgstr "Barcode / QR"
+
+msgid "Kütüphaneme ekle"
+msgstr "Add to my library"
+
+msgid "Kod okundu, kitap aranıyor…"
+msgstr "Code read, searching for the book…"
+
+msgid "Tarayıcı barkod okuyamadı."
+msgstr "The browser couldn't read the barcode."
+
+msgid "Kamera açılıyor…"
+msgstr "Opening the camera…"
+
+msgid "Barkodu veya QR kodu kameraya göster."
+msgstr "Show the barcode or QR code to the camera."
+
+msgid "Kamera izni verilmedi."
+msgstr "Camera permission was not granted."
+
+msgid "Kamera açılamadı."
+msgstr "The camera couldn't be opened."
+
+msgid "Fotoğraf okunuyor…"
+msgstr "Reading the photo…"
+
+msgid "Fotoğrafta kod bulunamadı. Daha yakından ve net çek."
+msgstr "No code found in the photo. Take a closer, sharper one."
+
+msgid "Barkod fotoğrafı yükleyebilir, ISBN ile arayabilir veya elle ekleyebilirsin."
+msgstr "You can upload a barcode photo, search by ISBN or add the book manually."
+
+msgid "Kitabın arkasındaki barkodu veya ISBN içeren bir QR kodu okut."
+msgstr "Scan the barcode on the back of the book, or a QR code containing its ISBN."
+
+msgid "Kamerayla tara"
+msgstr "Scan with camera"
+
+msgid "Taramayı durdur"
+msgstr "Stop scanning"
+
+msgid "Kamera yerine barkod fotoğrafı"
+msgstr "Barcode photo instead of camera"
+
+msgid "Kitap ara"
+msgstr "Search books"
+
+msgid "Diğer ekleme yolları"
+msgstr "Other ways to add"
+
+msgid "Ortak kitap"
+msgstr "Club book"
+
+#, python-format
+msgid "Hedef: %(date)s"
+msgstr "Target: %(date)s"
+
+msgid "Okuduğum sayfayı gir"
+msgstr "Enter my page"
+
+msgid "Okumaya başla"
+msgstr "Start reading"
+
+msgid "Yalnızca bu kitaptaki yüzden panoda görünür."
+msgstr "Only your percentage in this book appears on the board."
+
+msgid "Henüz ortak kitap seçilmedi."
+msgstr "No club book chosen yet."
+
+msgid "Ortak kitabı değiştir"
+msgstr "Change club book"
+
+msgid "Ortak kitap seç"
+msgstr "Choose a club book"
+
+msgid "Listede yoksa önce"
+msgstr "If it isn't listed, first use"
+
+msgid "ile kütüphanene ekle."
+msgstr "to add it to your library."
+
+msgid "İlerleme panosu"
+msgstr "Progress board"
+
+msgid "Toplantı"
+msgstr "Meeting"
+
+msgid "Planlanmış toplantı yok."
+msgstr "No meeting planned."
+
+msgid "Toplantıyı değiştir"
+msgstr "Change meeting"
+
+msgid "Toplantı belirle"
+msgstr "Schedule a meeting"
+
+msgid "Kitap önerileri"
+msgstr "Book suggestions"
+
+#, python-format
+msgid "%(by)s önerdi"
+msgstr "Suggested by %(by)s"
+
+#, python-format
+msgid "Ortalama %(average)s · %(votes)s oy"
+msgstr "Average %(average)s · %(votes)s votes"
+
+msgid "Henüz oy yok"
+msgstr "No votes yet"
+
+msgid "Puanın:"
+msgstr "Your score:"
+
+msgid "Ortak kitap yap"
+msgstr "Make it the club book"
+
+msgid "Kaldır"
+msgstr "Remove"
+
+msgid "Henüz öneri yok."
+msgstr "No suggestions yet."
+
+msgid "Kitap öner"
+msgstr "Suggest a book"
+
+msgid "Öner"
+msgstr "Suggest"
+
+msgid "Üyeler"
+msgstr "Members"
+
+msgid "Yönetici yap"
+msgstr "Make admin"
+
+msgid "Çıkar"
+msgstr "Remove"
+
+msgid "Davet et"
+msgstr "Invite"
+
+msgid "Davet gönder"
+msgstr "Send invitation"
+
+msgid "Davet bağlantısı oluştur"
+msgstr "Create invite link"
+
+#, python-format
+msgid "%(username)s davet edildi"
+msgstr "%(username)s was invited"
+
+msgid "Davet bağlantısı"
+msgstr "Invite link"
+
+#, python-format
+msgid "%(date)s tarihine kadar geçerli"
+msgstr "Valid until %(date)s"
+
+msgid "Davetler"
+msgstr "Invitations"
+
+#, python-format
+msgid "%(by)s seni <strong>%(club)s</strong> kulübüne davet etti."
+msgstr "%(by)s invited you to <strong>%(club)s</strong>."
+
+msgid "Katıl"
+msgstr "Join"
+
+msgid "Reddet"
+msgstr "Decline"
+
+#, python-format
+msgid "Ortak kitap: %(title)s"
+msgstr "Club book: %(title)s"
+
+msgid "Henüz ortak kitap yok"
+msgstr "No club book yet"
+
+msgid "Henüz bir kulübün yok. Aşağıdan kurabilir veya bir davetle katılabilirsin."
+msgstr "You're not in a club yet. Create one below or join with an invitation."
+
+msgid "Kulüp kur"
+msgstr "Create a club"
+
+msgid "Kur"
+msgstr "Create"
+
+msgid "Katılırsan üyeler adını, avatarını ve ortak kitaptaki okuma yüzdeni görür."
+msgstr "If you join, members see your name, avatar and reading percentage in the club book."
+
+msgid "Kulübe katıl"
+msgstr "Join the club"
+
+msgid "Bu davet bağlantısı artık geçerli değil. Kulübün yöneticisinden yeni bir bağlantı iste."
+msgstr "This invite link is no longer valid. Ask the club admin for a new one."
+
+msgid "Kulüplerime git"
+msgstr "Go to my clubs"
+
+#, python-format
+msgid "%(current)s / %(total)s sayfa"
+msgstr "Page %(current)s of %(total)s"
+
+msgid "Okuma ilerlemesi"
+msgstr "Reading progress"
+
+#, python-format
+msgid "%(current)s. sayfadasın. Yüzdeyi görmek için <a class=\"link\" href=\"%(detail_url)s#sayfa-sayisi\">toplam sayfa sayısını gir</a>."
+msgstr "You're on page %(current)s. To see the percentage, <a class=\"link\" href=\"%(detail_url)s#sayfa-sayisi\">enter the total page count</a>."
+
+msgid "Bulunduğun sayfa"
+msgstr "Current page"
+
+msgid "Kaydediliyor…"
+msgstr "Saving…"
+
+msgid "Son sayfaya ulaştın. Bitirdin mi?"
+msgstr "You've reached the last page. Did you finish?"
+
+msgid "Evet, bitirdim"
+msgstr "Yes, finished"
+
+msgid "İlerleme"
+msgstr "Progress"
+
+msgid "Ne zaman okudun?"
+msgstr "When did you read it?"
+
+msgid "Ay"
+msgstr "Month"
+
+msgid "Belirtme"
+msgstr "Not specified"
+
+msgid "Yıl"
+msgstr "Year"
+
+msgid "Tarihi kaydet"
+msgstr "Save date"
+
+msgid "Puanın"
+msgstr "Your rating"
+
+#, python-format
+msgid "%(star)s yıldız ver"
+msgstr "Rate %(star)s stars"
+
+msgid "Puanı kaldır"
+msgstr "Remove rating"
+
+msgid "Yorumun"
+msgstr "Your review"
+
+msgid "Yorum"
+msgstr "Review"
+
+msgid "Bu kitap sana ne düşündürdü?"
+msgstr "What did this book make you think?"
+
+msgid "Görünürlük"
+msgstr "Visibility"
+
+msgid "Yorumu kaydet"
+msgstr "Save review"
+
+msgid "Bu yorum yönetici tarafından gizlendi; diğer okurlar göremez."
+msgstr "This review was hidden by an administrator; other readers can't see it."
+
+msgid "Herkese açık yorumlar, görünen adınla bu kitabı kütüphanesine ekleyen diğer okurlara gösterilir."
+msgstr "Public reviews are shown, with your display name, to other readers who have this book in their library."
+
+msgid "Herkese açık yorumlar"
+msgstr "Public reviews"
+
+msgid "Henüz herkese açık yorum yok."
+msgstr "No public reviews yet."
+
+msgid "Kitap bilgileri"
+msgstr "Book details"
+
+msgid "Sayfa"
+msgstr "Pages"
+
+msgid "Bilinmiyor"
+msgstr "Unknown"
+
+msgid "Başlama"
+msgstr "Started"
+
+#, python-format
+msgid "%(source)s sayfası"
+msgstr "%(source)s page"
+
+msgid "Baskının sayfa sayısı"
+msgstr "Page count of your edition"
+
+msgid "Kütüphaneden kaldır"
+msgstr "Remove from library"
+
+#, python-format
+msgid "Merhaba, %(name)s"
+msgstr "Hello, %(name)s"
+
+msgid "Şu an okuduklarım"
+msgstr "Currently reading"
+
+msgid "Şu an okuduğun bir kitap yok."
+msgstr "You aren't reading anything right now."
+
+msgid "Yaklaşan toplantı"
+msgstr "Upcoming meeting"
+
+msgid "Kulübümde okunan"
+msgstr "What my clubs are reading"
+
+msgid "Ne okusam?"
+msgstr "What should I read?"
+
+msgid "Keşfet'te öneri al"
+msgstr "Get ideas in Discover"
+
+msgid "Okuma yılına göz at"
+msgstr "Look at your reading year"
+
+msgid "Raflar"
+msgstr "Shelves"
+
+msgid "Kütüphanede ara"
+msgstr "Search your library"
+
+msgid "Ad, yazar veya ISBN ara"
+msgstr "Search title, author or ISBN"
+
+msgid "Uygula"
+msgstr "Apply"
+
+msgid "Tüm türler"
+msgstr "All genres"
+
+msgid "Sıralama"
+msgstr "Sort"
+
+msgid "Yükleniyor…"
+msgstr "Loading…"
+
+#, python-format
+msgid "Puanın: %(rating)s / 5"
+msgstr "Your rating: %(rating)s / 5"
+
+msgid "Aramana uyan kitap yok."
+msgstr "No books match your search."
+
+msgid "Bu raf boş."
+msgstr "This shelf is empty."
+
+msgid "Kitabı kaldır"
+msgstr "Remove book"
+
+#, python-format
+msgid "<strong>%(title)s</strong> için puanın, yorumun, ilerleme geçmişin ve raf kaydın silinir."
+msgstr "Your rating, review, progress history and shelf entry for <strong>%(title)s</strong> will be deleted."
+
+msgid "Evet, kaldır"
+msgstr "Yes, remove"
+
+msgid "Tümünü okundu işaretle"
+msgstr "Mark all as read"
+
+msgid "Okundu"
+msgstr "Read"
+
+msgid "Okunmadı"
+msgstr "Unread"
+
+msgid "Aç"
+msgstr "Open"
+
+msgid "Bildirimin yok."
+msgstr "You have no notifications."
+
+msgid "İstatistik"
+msgstr "Statistics"
+
+msgid "Göster"
+msgstr "Show"
+
+#, python-format
+msgid "Okuma tarihi girilmemiş %(count)s kitap yıllık sayılara katılmadı. Tarihi kitabın sayfasından girebilirsin."
+msgstr "%(count)s books without a reading date are not in the yearly figures. You can add the date on the book's page."
+
+msgid "Biten kitap"
+msgstr "Books finished"
+
+msgid "Okunan sayfa"
+msgstr "Pages read"
+
+msgid "Ortalama puan"
+msgstr "Average rating"
+
+msgid "Ortalama uzunluk"
+msgstr "Average length"
+
+msgid "Tamamlama oranı"
+msgstr "Completion rate"
+
+msgid "tüm zamanlar"
+msgstr "all time"
+
+msgid "Güncel okuma serisi"
+msgstr "Current reading streak"
+
+msgid "gün"
+msgstr "days"
+
+#, python-format
+msgid "Sayfa sayısı bilinmeyen %(count)s kitap sayfa toplamına katılmadı."
+msgstr "%(count)s books with no page count are not in the page total."
+
+#, python-format
+msgid "%(done)s / %(goal)s kitap"
+msgstr "%(done)s / %(goal)s books"
+
+msgid "Henüz hedefin yok."
+msgstr "You have no goal yet."
+
+msgid "Profilden belirle"
+msgstr "Set one in your profile"
+
+msgid "Aylık biten kitap"
+msgstr "Books finished per month"
+
+msgid "Aylara göre biten kitap grafiği; sayılar ekran okuyucular için listelenir"
+msgstr "Chart of books finished per month; the numbers are listed for screen readers"
+
+#, python-format
+msgid "Ayı bilinmeyen: %(count)s kitap."
+msgstr "Month unknown: %(count)s books."
+
+msgid "Türler"
+msgstr "Genres"
+
+msgid "Puan dağılımı"
+msgstr "Rating distribution"
+
+msgid "yıldız"
+msgstr "stars"
+
+msgid "En çok okunan yazarlar"
+msgstr "Most read authors"
+
+#, python-format
+msgid "%(count)s kitap"
+msgstr "%(count)s books"
+
+msgid "Rozetlerimi gör"
+msgstr "See my badges"

@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Kitap ekle{% endblock %}
+{% block title %}{% translate "Kitap ekle" %}{% endblock %}
 {% block content %}
 <header>
-  <h1 class="page-title">Kitap ekle</h1>
-  <p class="muted mt-1">Ara, barkodunu okut ya da bilgilerini kendin gir.</p>
+  <h1 class="page-title">{% translate "Kitap ekle" %}</h1>
+  <p class="muted mt-1">{% translate "Ara, barkodunu okut ya da bilgilerini kendin gir." %}</p>
 </header>
 <div x-data="{ tab: '{{ tab }}' }" class="space-y-4">
   <div class="grid grid-cols-3 gap-1 rounded-2xl bg-stone-200/70 p-1">
-    <button type="button" @click="tab = 'search'" :class="tab === 'search' && 'bg-white !text-emerald-900 shadow-sm'" :aria-pressed="tab === 'search'" class="flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-stone-600">Arama</button>
-    <button type="button" @click="tab = 'scan'" :class="tab === 'scan' && 'bg-white !text-emerald-900 shadow-sm'" :aria-pressed="tab === 'scan'" class="flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-stone-600">Barkod / QR</button>
-    <button type="button" @click="tab = 'manual'" :class="tab === 'manual' && 'bg-white !text-emerald-900 shadow-sm'" :aria-pressed="tab === 'manual'" class="flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-stone-600">Elle giriş</button>
+    <button type="button" @click="tab = 'search'" :class="tab === 'search' && 'bg-surface !text-brand-strong shadow-sm'" :aria-pressed="tab === 'search'" class="flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-stone-600">{% translate "Arama" %}</button>
+    <button type="button" @click="tab = 'scan'" :class="tab === 'scan' && 'bg-surface !text-brand-strong shadow-sm'" :aria-pressed="tab === 'scan'" class="flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-stone-600">{% translate "Barkod / QR" %}</button>
+    <button type="button" @click="tab = 'manual'" :class="tab === 'manual' && 'bg-surface !text-brand-strong shadow-sm'" :aria-pressed="tab === 'manual'" class="flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-stone-600">{% translate "Elle giriş" %}</button>
   </div>
 
   <form method="post" action="{% url 'add_book' %}" enctype="multipart/form-data" class="card space-y-4" x-show="tab === 'manual'" {% if tab != "manual" %}x-cloak{% endif %} novalidate>
@@ -23,7 +23,7 @@
     {% include "_field.html" with field=form.isbn %}
     {% include "_field.html" with field=form.cover %}
     <fieldset>
-      <legend class="text-sm font-medium text-stone-700">Tür</legend>
+      <legend class="text-sm font-medium text-stone-700">{% translate "Tür" %}</legend>
       <div class="mt-1.5 grid grid-cols-2 gap-2">
         {% for box in form.genres %}<label class="choice">{{ box.tag }} {{ box.choice_label }}</label>{% endfor %}
       </div>
@@ -32,15 +32,15 @@
     {% include "_field.html" with field=form.published_year %}
     {% include "_field.html" with field=form.language %}
     {% include "_field.html" with field=form.description %}
-    <button class="btn w-full">Kütüphaneme ekle</button>
+    <button class="btn w-full">{% translate "Kütüphaneme ekle" %}</button>
   </form>
 
-  <section id="scanner" class="card space-y-3" x-show="tab === 'scan'" {% if tab != "scan" %}x-cloak{% endif %} data-wasm="{% static 'vendor/zxing_reader-3.1.9.wasm' %}">
-    <p class="muted">Kitabın arkasındaki barkodu veya ISBN içeren bir QR kodu okut.</p>
-    <video class="w-full rounded-lg bg-stone-800" playsinline muted hidden></video>
-    <button type="button" class="btn w-full" data-start>{% include "_icon.html" with name="camera" %} Kamerayla tara</button>
-    <button type="button" class="btn-secondary w-full" data-stop hidden>Taramayı durdur</button>
-    <label>Kamera yerine barkod fotoğrafı
+  <section id="scanner" class="card space-y-3" x-show="tab === 'scan'" {% if tab != "scan" %}x-cloak{% endif %} data-wasm="{% static 'vendor/zxing_reader-3.1.9.wasm' %}" data-msg-no-book="{% translate 'Bu kodda kitap bilgisi yok.' %}" data-msg-found="{% translate 'Kod okundu, kitap aranıyor…' %}" data-msg-unreadable="{% translate 'Tarayıcı barkod okuyamadı.' %}" data-msg-opening="{% translate 'Kamera açılıyor…' %}" data-msg-aim="{% translate 'Barkodu veya QR kodu kameraya göster.' %}" data-msg-denied="{% translate 'Kamera izni verilmedi.' %}" data-msg-failed="{% translate 'Kamera açılamadı.' %}" data-msg-reading="{% translate 'Fotoğraf okunuyor…' %}" data-msg-empty="{% translate 'Fotoğrafta kod bulunamadı. Daha yakından ve net çek.' %}" data-msg-photo-failed="{% translate 'Fotoğraf okunamadı.' %}" data-msg-other="{% translate 'Barkod fotoğrafı yükleyebilir, ISBN ile arayabilir veya elle ekleyebilirsin.' %}">
+    <p class="muted">{% translate "Kitabın arkasındaki barkodu veya ISBN içeren bir QR kodu okut." %}</p>
+    <video class="w-full rounded-lg bg-[#292524]" playsinline muted hidden></video>
+    <button type="button" class="btn w-full" data-start>{% include "_icon.html" with name="camera" %} {% translate "Kamerayla tara" %}</button>
+    <button type="button" class="btn-secondary w-full" data-stop hidden>{% translate "Taramayı durdur" %}</button>
+    <label>{% translate "Kamera yerine barkod fotoğrafı" %}
       <input type="file" accept="image/*">
     </label>
     <p class="muted" data-status role="status" aria-live="polite"></p>

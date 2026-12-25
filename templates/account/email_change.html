@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{% translate "E-posta adresi" %}{% endblock %}
+{% block content %}
+<h1 class="page-title">{% translate "E-posta adresi" %}</h1>
+<section class="card space-y-1">
+  <h2 class="section-title">{% translate "Şu anki adresin" %}</h2>
+  <p class="break-all">{{ user.email|default:_("Kayıtlı adres yok.") }}</p>
+</section>
+
+{% if new_emailaddress and new_emailaddress.email != user.email %}
+<section class="card space-y-3">
+  <h2 class="section-title">{% translate "Onay bekleyen adres" %}</h2>
+  <p class="break-all">{{ new_emailaddress.email }}</p>
+  <p class="muted">{% translate "Bu adrese gönderdiğimiz bağlantıyı açana kadar eski adresin geçerli kalır. Gelmediyse spam klasörüne bak." %}</p>
+  <form method="post" action="{% url 'account_email' %}" class="flex flex-wrap gap-2">
+    {% csrf_token %}
+    <input type="hidden" name="email" value="{{ new_emailaddress.email }}">
+    <button name="action_send" value="1" class="btn-secondary btn-sm">{% translate "Tekrar gönder" %}</button>
+    <button name="action_remove" value="1" class="btn-danger btn-sm">{% translate "Vazgeç" %}</button>
+  </form>
+</section>
+{% endif %}
+
+{% if EMAIL_ENABLED %}
+<form method="post" action="{% url 'account_email' %}" class="card no-placeholder space-y-4">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% include "_field.html" with field=form.email label=_("Yeni e-posta adresi") %}
+  <button name="action_add" value="1" class="btn w-full">{% translate "Onay bağlantısı gönder" %}</button>
+  <a class="btn-secondary w-full" href="{% url 'profile' %}">{% translate "Profile dön" %}</a>
+</form>
+{% else %}
+<p class="empty">{% translate "E-posta gönderimi kurulmadığı için adres şu an değiştirilemiyor." %}</p>
+{% endif %}
+{% endblock %}

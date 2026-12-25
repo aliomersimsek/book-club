@@ -1,0 +1,1 @@
+{% translate "Yeni e-posta adresini onayla" %}

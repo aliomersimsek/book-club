@@ -2,6 +2,8 @@ from django.contrib import messages
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.dates import MONTHS
+from django.utils.translation import gettext, gettext_lazy
 from django.views.decorators.http import require_POST
 
 from apps.assistant import services as discovery
@@ -16,11 +18,7 @@ from config.images import ImageError, reencode
 from . import forms, services
 from .models import UserBook
 
-MONTHS = [
-    "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
-    "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
-]
-INVALID_INPUT = "Girdiğin değer geçersiz."
+INVALID_INPUT = gettext_lazy("Girdiğin değer geçersiz.")
 COVER_SIZE = 800
 
 
@@ -31,12 +29,16 @@ def _own_book(request, pk):
 
 
 def home(request):
-    return render(request, "library/home.html", {
-        "reading": services.shelf(request.user, UserBook.Status.READING),
-        "club_readings": clubs.readings_for(request.user),
-        "meeting_cards": meetings.cards_for(request.user),
-        "most_added": discovery.most_added()[:3],
-    })
+    return render(
+        request,
+        "library/home.html",
+        {
+            "reading": services.shelf(request.user, UserBook.Status.READING),
+            "club_readings": clubs.readings_for(request.user),
+            "meeting_cards": meetings.cards_for(request.user),
+            "most_added": discovery.most_added()[:3],
+        },
+    )
 
 
 def library(request):
@@ -47,29 +49,35 @@ def library(request):
     genre = request.GET.get("genre", "")
     sort = request.GET.get("sort", "added")
     counts = services.shelf_counts(request.user)
-    return render(request, "library/library.html", {
-        "tabs": [(value, label, counts[value]) for value, label in UserBook.Status.choices],
-        "status": status,
-        "books": services.shelf(request.user, status, query, genre, sort),
-        "query": query,
-        "genre": genre,
-        "sort": sort,
-        "genres": Genre.objects.all(),
-        "sorts": services.SORTS.items(),
-    })
+    return render(
+        request,
+        "library/library.html",
+        {
+            "tabs": [(value, label, counts[value]) for value, label in UserBook.Status.choices],
+            "status": status,
+            "books": services.shelf(request.user, status, query, genre, sort),
+            "query": query,
+            "genre": genre,
+            "sort": sort,
+            "genres": Genre.objects.all(),
+            "sorts": services.SORTS.items(),
+        },
+    )
 
 
 def _added(request, user_book, created):
     if created:
-        messages.success(request, "Kitap kütüphanene eklendi.")
+        messages.success(request, gettext("Kitap kütüphanene eklendi."))
         if user_book.status == UserBook.Status.FINISHED:
             messages.info(
                 request,
-                "Ne zaman okuduğunu aşağıdan girebilirsin; girene kadar yıllık "
-                "istatistiğe eklenmez.",
+                gettext(
+                    "Ne zaman okuduğunu aşağıdan girebilirsin; "
+                    "girene kadar yıllık istatistiğe eklenmez."
+                ),
             )
     else:
-        messages.info(request, "Bu kitap zaten kütüphanende. Mevcut kaydın açıldı.")
+        messages.info(request, gettext("Bu kitap zaten kütüphanende. Mevcut kaydın açıldı."))
     return redirect("book_detail", pk=user_book.pk)
 
 
@@ -104,19 +112,26 @@ def add_book(request):
                 cover=cover,
             )
             return _added(request, user_book, created)
-    return render(request, "catalog/add.html", {
-        "form": form,
-        "search_form": SearchForm(),
-        "tab": "manual" if request.method == "POST" or isbn
-        else "scan" if request.GET.get("tab") == "scan" else "search",
-    })
+    return render(
+        request,
+        "catalog/add.html",
+        {
+            "form": form,
+            "search_form": SearchForm(),
+            "tab": "manual"
+            if request.method == "POST" or isbn
+            else "scan"
+            if request.GET.get("tab") == "scan"
+            else "search",
+        },
+    )
 
 
 @require_POST
 def scan_code(request):
     isbn = extract_isbn(request.POST.get("code", "")[:500])
     if not isbn:
-        messages.info(request, "Bu kodda kitap bilgisi yok.")
+        messages.info(request, gettext("Bu kodda kitap bilgisi yok."))
         return redirect(f"{reverse('add_book')}?tab=scan")
     return redirect(f"{reverse('search_books')}?q={isbn}")
 
@@ -132,7 +147,7 @@ def search(request):
         except catalog.SearchLimit as error:
             context["limit_error"] = str(error)
     elif form.is_bound:
-        context["limit_error"] = "Aramak için en az 2 karakter yaz."
+        context["limit_error"] = gettext("Aramak için en az 2 karakter yaz.")
     partial = request.headers.get("HX-Request")
     return render(request, "catalog/_results.html" if partial else "catalog/search.html", context)
 
@@ -157,7 +172,7 @@ def pick_book(request):
         return _added(request, *services.shelve(request.user, book, status))
     data = catalog.cached_result(source, source_id)
     if data is None:
-        messages.error(request, "Arama sonucunun süresi doldu. Lütfen tekrar ara.")
+        messages.error(request, gettext("Arama sonucunun süresi doldu. Lütfen tekrar ara."))
         return redirect("add_book")
     return _added(request, *services.add_external(request.user, data, status))
 
@@ -167,7 +182,9 @@ def remove_book(request, pk):
     if request.method == "POST":
         title = user_book.book.title
         services.remove_book(user_book)
-        messages.success(request, f"“{title}” kütüphanenden kaldırıldı.")
+        messages.success(
+            request, gettext("“%(title)s” kütüphanenden kaldırıldı.") % {"title": title}
+        )
         return redirect("library")
     return render(request, "library/remove.html", {"item": user_book})
 
@@ -178,14 +195,18 @@ def _progress_context(user_book, error="", reached_end=False):
 
 def book_detail(request, pk):
     user_book = _own_book(request, pk)
-    return render(request, "library/detail.html", {
-        **_progress_context(user_book, reached_end=request.GET.get("bitti") == "1"),
-        "statuses": UserBook.Status.choices,
-        "visibilities": UserBook.Visibility.choices,
-        "months": list(enumerate(MONTHS, start=1)),
-        "stars": range(1, 6),
-        "reviews": services.public_reviews(user_book),
-    })
+    return render(
+        request,
+        "library/detail.html",
+        {
+            **_progress_context(user_book, reached_end=request.GET.get("bitti") == "1"),
+            "statuses": UserBook.Status.choices,
+            "visibilities": UserBook.Visibility.choices,
+            "months": list(MONTHS.items()),
+            "stars": range(1, 6),
+            "reviews": services.public_reviews(user_book),
+        },
+    )
 
 
 @require_POST
@@ -232,7 +253,10 @@ def update_status(request, pk):
     user_book = _own_book(request, pk)
     try:
         services.change_status(user_book, request.POST.get("status", ""))
-        messages.success(request, f"Raf güncellendi: {user_book.get_status_display()}.")
+        messages.success(
+            request,
+            gettext("Raf güncellendi: %(shelf)s.") % {"shelf": user_book.get_status_display()},
+        )
     except services.LibraryError as exc:
         messages.error(request, str(exc))
     return redirect("book_detail", pk=pk)
@@ -241,36 +265,44 @@ def update_status(request, pk):
 @require_POST
 def update_page_count(request, pk):
     return _update(
-        request, pk, forms.PageCountForm,
+        request,
+        pk,
+        forms.PageCountForm,
         lambda item, data: services.set_page_count(item, data["page_count"]),
-        "Sayfa sayısı kaydedildi.",
+        gettext("Sayfa sayısı kaydedildi."),
     )
 
 
 @require_POST
 def update_rating(request, pk):
     return _update(
-        request, pk, forms.RatingForm,
+        request,
+        pk,
+        forms.RatingForm,
         lambda item, data: services.set_rating(item, data["rating"]),
-        "Puanın kaydedildi.",
+        gettext("Puanın kaydedildi."),
     )
 
 
 @require_POST
 def update_review(request, pk):
     return _update(
-        request, pk, forms.ReviewForm,
+        request,
+        pk,
+        forms.ReviewForm,
         lambda item, data: services.set_review(item, data["review"], data["review_visibility"]),
-        "Yorumun kaydedildi.",
+        gettext("Yorumun kaydedildi."),
     )
 
 
 @require_POST
 def update_finished_date(request, pk):
     return _update(
-        request, pk, forms.FinishedDateForm,
+        request,
+        pk,
+        forms.FinishedDateForm,
         lambda item, data: services.set_finished_date(
             item, data["finished_year"], data["finished_month"]
         ),
-        "Okuma tarihi kaydedildi.",
+        gettext("Okuma tarihi kaydedildi."),
     )

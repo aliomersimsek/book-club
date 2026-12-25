@@ -6,6 +6,9 @@ from django.db import transaction
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.formats import date_format
+from django.utils.functional import lazy
+from django.utils.text import format_lazy
+from django.utils.translation import gettext, gettext_lazy
 
 from apps.library.models import UserBook
 from apps.notifications import services as notifications
@@ -47,7 +50,7 @@ def _tell_members(meeting, title, event):
             kind="meeting",
             dedupe_key=f"meeting:{meeting.pk}:{event}",
             title=title,
-            body=f"{club.name}: {_when(meeting.starts_at)}",
+            body=format_lazy("{}: {}", club.name, lazy(_when, str)(meeting.starts_at)),
             url=reverse("club_detail", args=[club.pk]),
         )
 
@@ -56,7 +59,7 @@ def _tell_members(meeting, title, event):
 def save(club, starts_at, location_or_link="", note=""):
     """Create the club's upcoming meeting, or change the one it already has."""
     if starts_at <= timezone.now():
-        raise ClubError("Toplantı zamanı ileride olmalı.")
+        raise ClubError(gettext("Toplantı zamanı ileride olmalı."))
     values = {
         "starts_at": starts_at, "location_or_link": location_or_link, "note": note,
         "club_reading": active_reading(club),
@@ -67,7 +70,7 @@ def save(club, starts_at, location_or_link="", note=""):
             status=Status.DONE, updated_at=timezone.now()
         )
         meeting = Meeting.objects.create(club=club, **values)
-        _tell_members(meeting, "Yeni toplantı", "new")
+        _tell_members(meeting, gettext_lazy("Yeni toplantı"), "new")
         return meeting
     changed = any(getattr(meeting, name) != value for name, value in values.items()
                   if name != "club_reading")
@@ -75,7 +78,7 @@ def save(club, starts_at, location_or_link="", note=""):
         setattr(meeting, name, value)
     meeting.save()
     if changed:
-        _tell_members(meeting, "Toplantı güncellendi", meeting.updated_at.timestamp())
+        _tell_members(meeting, gettext_lazy("Toplantı güncellendi"), meeting.updated_at.timestamp())
     return meeting
 
 
@@ -83,7 +86,7 @@ def save(club, starts_at, location_or_link="", note=""):
 def cancel(meeting):
     meeting.status = Status.CANCELLED
     meeting.save(update_fields=["status", "updated_at"])
-    _tell_members(meeting, "Toplantı iptal edildi", "cancelled")
+    _tell_members(meeting, gettext_lazy("Toplantı iptal edildi"), "cancelled")
 
 
 def _member_records(club_ids, user):
@@ -123,7 +126,7 @@ def motivation(meeting, user, found=None):
     else:
         pool = phrases.READING
     # Changes daily, and members of one club do not all see the same line.
-    return pool[(timezone.localdate().toordinal() + user.pk) % len(pool)]
+    return gettext(pool[(timezone.localdate().toordinal() + user.pk) % len(pool)])
 
 
 def daily_target(meeting, user, found=None):
@@ -132,20 +135,20 @@ def daily_target(meeting, user, found=None):
     if reading is None:
         return ""
     if record is None or record.status == UserBook.Status.WANT:
-        return "Ortak kitapta “Okumaya başla” dersen günlük hedefin burada görünür."
+        return gettext("Ortak kitapta “Okumaya başla” dersen günlük hedefin burada görünür.")
     if record.status == UserBook.Status.ABANDONED:
         return ""
     total = record.total_pages
     if _finished(record):
-        return "Kitabı bitirdin, tebrikler!"
+        return gettext("Kitabı bitirdin, tebrikler!")
     if not total:
-        return "Günlük hedef için kitabının sayfa sayısını gir."
+        return gettext("Günlük hedef için kitabının sayfa sayısını gir.")
     remaining = total - record.current_page
     days = days_left(meeting)
     if days <= 0:
-        return f"Toplantı bugün; kalan {remaining} sayfa."
+        return gettext("Toplantı bugün; kalan %(remaining)s sayfa.") % {"remaining": remaining}
     per_day = -(-remaining // days)
-    return f"Günde {per_day} sayfayla toplantıya yetişirsin."
+    return gettext("Günde %(per_day)s sayfayla toplantıya yetişirsin.") % {"per_day": per_day}
 
 
 def card(meeting, user, found=None):
@@ -153,7 +156,8 @@ def card(meeting, user, found=None):
     days = days_left(meeting)
     return {
         "meeting": meeting,
-        "countdown": "Bugün" if days == 0 else "Yarın" if days == 1 else f"{days} gün kaldı",
+        "countdown": gettext("Bugün") if days == 0 else gettext("Yarın") if days == 1
+        else gettext("%(days)s gün kaldı") % {"days": days},
         "target": daily_target(meeting, user, found),
         "motivation": motivation(meeting, user, found),
     }

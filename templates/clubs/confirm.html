@@ -7,7 +7,7 @@
   <p class="text-sm">{{ text }}</p>
   <form method="post" class="grid grid-cols-2 gap-2">
     {% csrf_token %}
-    <a class="btn-secondary" href="{% url 'club_detail' club.pk %}">Vazgeç</a>
+    <a class="btn-secondary" href="{% url 'club_detail' club.pk %}">{% translate "Vazgeç" %}</a>
     <button class="btn">{{ button }}</button>
   </form>
 </section>

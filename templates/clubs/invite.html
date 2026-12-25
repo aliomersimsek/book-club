@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Kulüp daveti{% endblock %}
+{% block title %}{% translate "Kulüp daveti" %}{% endblock %}
 {% block content %}
-<h1 class="page-title">Kulüp daveti</h1>
+<h1 class="page-title">{% translate "Kulüp daveti" %}</h1>
 {% if invitation %}
 <section class="card space-y-4 text-center">
   <span class="monogram mx-auto !size-16 !text-2xl" aria-hidden="true">{{ invitation.club.name|first|upper }}</span>
@@ -9,11 +9,11 @@
     <p class="section-title break-words">{{ invitation.club.name }}</p>
     <p class="muted break-words">{{ invitation.club.description }}</p>
   </div>
-  <p class="text-sm">Katılırsan üyeler adını, avatarını ve ortak kitaptaki okuma yüzdeni görür.</p>
-  <form method="post">{% csrf_token %}<button class="btn w-full">Kulübe katıl</button></form>
+  <p class="text-sm">{% translate "Katılırsan üyeler adını, avatarını ve ortak kitaptaki okuma yüzdeni görür." %}</p>
+  <form method="post">{% csrf_token %}<button class="btn w-full">{% translate "Kulübe katıl" %}</button></form>
 </section>
 {% else %}
-<p class="empty">Bu davet bağlantısı artık geçerli değil. Kulübün yöneticisinden yeni bir bağlantı iste.</p>
+<p class="empty">{% translate "Bu davet bağlantısı artık geçerli değil. Kulübün yöneticisinden yeni bir bağlantı iste." %}</p>
 {% endif %}
-<p class="text-center text-sm"><a class="link" href="{% url 'clubs' %}">Kulüplerime git</a></p>
+<p class="text-center text-sm"><a class="link" href="{% url 'clubs' %}">{% translate "Kulüplerime git" %}</a></p>
 {% endblock %}

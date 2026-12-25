@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.utils.translation import gettext_lazy
 
 from apps.catalog import services as catalog
 from apps.catalog.external import SourceError
@@ -7,7 +8,7 @@ from apps.library.models import UserBook
 from . import services
 from .forms import FilterForm
 
-MODES = {"read": "Okuduklarıma göre", "library": "Kütüphaneme göre"}
+MODES = {"read": gettext_lazy("Okuduklarıma göre"), "library": gettext_lazy("Kütüphaneme göre")}
 
 
 def _search_outside(user, context, filters, genre_name):

@@ -7,6 +7,8 @@ from django.db import IntegrityError, transaction
 from django.db.models import Avg, Count, F
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.text import format_lazy
+from django.utils.translation import gettext, gettext_lazy
 
 from apps.accounts.models import User
 from apps.library import services as library
@@ -57,14 +59,14 @@ def _drop_member(club, user):
 @transaction.atomic
 def leave(club, user):
     if club.owner_id == user.pk:
-        raise ClubError("Ayrılmadan önce yöneticiliği devret veya kulübü sil.")
+        raise ClubError(gettext("Ayrılmadan önce yöneticiliği devret veya kulübü sil."))
     _drop_member(club, user)
 
 
 @transaction.atomic
 def remove_member(club, user):
     if club.owner_id == user.pk:
-        raise ClubError("Kulübün yöneticisi çıkarılamaz.")
+        raise ClubError(gettext("Kulübün yöneticisi çıkarılamaz."))
     _drop_member(club, user)
     # Otherwise the removed member could walk straight back in with a link they kept.
     club.invitations.filter(invited_user__isnull=True, status=Invitation.Status.PENDING).update(
@@ -76,7 +78,7 @@ def remove_member(club, user):
 def transfer_ownership(club, new_owner):
     member = club.memberships.filter(user=new_owner).first()
     if member is None or new_owner.pk == club.owner_id:
-        raise ClubError("Yöneticilik yalnızca başka bir üyeye devredilebilir.")
+        raise ClubError(gettext("Yöneticilik yalnızca başka bir üyeye devredilebilir."))
     club.memberships.filter(user=club.owner_id).update(role=Role.MEMBER)
     member.role = Role.OWNER
     member.save(update_fields=["role", "updated_at"])
@@ -118,18 +120,22 @@ def create_link(club, by):
 def invite_user(club, by, username):
     user = User.objects.filter(username__iexact=username.strip(), is_active=True).first()
     if user is None:
-        raise ClubError("Bu kullanıcı adıyla biri bulunamadı.")
+        raise ClubError(gettext("Bu kullanıcı adıyla biri bulunamadı."))
     if club.memberships.filter(user=user).exists():
-        raise ClubError("Bu kişi zaten üye.")
+        raise ClubError(gettext("Bu kişi zaten üye."))
     if open_invitations().filter(club=club, invited_user=user).exists():
-        raise ClubError("Bu kişiye zaten davet gönderildi.")
+        raise ClubError(gettext("Bu kişiye zaten davet gönderildi."))
     invitation = _invitation(club, by, user)
     notifications.notify(
         user,
         kind="invitation",
         dedupe_key=f"invitation:{invitation.pk}",
-        title="Kulüp daveti",
-        body=f"{display_name(by)} seni {club.name} kulübüne davet etti.",
+        title=gettext_lazy("Kulüp daveti"),
+        body=format_lazy(
+            gettext_lazy("{name} seni {club} kulübüne davet etti."),
+            name=display_name(by),
+            club=club.name,
+        ),
         url=reverse("clubs"),
     )
     return invitation
@@ -200,7 +206,7 @@ def set_book(club, book, target_date=None):
             member.user,
             kind="club_book",
             dedupe_key=f"reading:{reading.pk}",
-            title="Yeni ortak kitap",
+            title=gettext_lazy("Yeni ortak kitap"),
             body=f"{club.name}: {book.title}",
             url=reverse("club_detail", args=[club.pk]),
         )
@@ -235,11 +241,11 @@ def progress_board(club, reading):
     for member in club.memberships.select_related("user__profile").order_by("created_at", "pk"):
         participant = participants.get(member.user_id)
         record = participant.user_book if participant else None
-        percent, state = None, "Henüz başlamadı"
+        percent, state = None, gettext("Henüz başlamadı")
         if record and record.status == UserBook.Status.ABANDONED:
-            state = "Yarım bıraktı"
+            state = gettext("Yarım bıraktı")
         elif record and record.status != UserBook.Status.WANT:
-            percent, state = record.percent, "Okuyor"
+            percent, state = record.percent, gettext("Okuyor")
         rows.append({
             "user": member.user,
             "name": display_name(member.user),
@@ -255,19 +261,19 @@ def progress_board(club, reading):
 def suggest(club, user, book, note=""):
     reading = active_reading(club)
     if reading and reading.book_id == book.pk:
-        raise ClubError("Bu kitap zaten kulübün ortak kitabı.")
+        raise ClubError(gettext("Bu kitap zaten kulübün ortak kitabı."))
     try:
         with transaction.atomic():
             return Suggestion.objects.create(club=club, book=book, suggested_by=user, note=note)
     except IntegrityError as error:
-        raise ClubError("Bu kitap zaten önerilmiş.") from error
+        raise ClubError(gettext("Bu kitap zaten önerilmiş.")) from error
 
 
 def rate(suggestion, user, score):
     if suggestion.suggested_by_id == user.pk:
-        raise ClubError("Kendi önerine puan veremezsin.")
+        raise ClubError(gettext("Kendi önerine puan veremezsin."))
     if suggestion.status != Suggestion.Status.OPEN or score not in range(1, 6):
-        raise ClubError("Bu öneriye puan verilemiyor.")
+        raise ClubError(gettext("Bu öneriye puan verilemiyor."))
     SuggestionRating.objects.update_or_create(
         suggestion=suggestion, user=user, defaults={"score": score}
     )

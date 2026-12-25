@@ -2,23 +2,23 @@
   {% if item.percent is not None %}
   <div class="space-y-1.5">
     <p class="flex items-baseline justify-between gap-2 text-sm">
-      <span class="font-serif text-lg font-bold text-emerald-900">%{{ item.percent }}</span>
-      {% if item.total_pages %}<span class="text-stone-500 tabular-nums">{{ item.current_page }} / {{ item.total_pages }} sayfa</span>{% endif %}
+      <span class="font-serif text-lg font-bold text-brand-strong">{{ item.percent|percent }}</span>
+      {% if item.total_pages %}<span class="text-stone-500 tabular-nums">{% blocktranslate with current=item.current_page total=item.total_pages %}{{ current }} / {{ total }} sayfa{% endblocktranslate %}</span>{% endif %}
     </p>
-    <div class="bar" role="progressbar" aria-label="Okuma ilerlemesi" aria-valuenow="{{ item.percent }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ item.percent }}%"></span></div>
+    <div class="bar" role="progressbar" aria-label="{% translate "Okuma ilerlemesi" %}" aria-valuenow="{{ item.percent }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ item.percent }}%"></span></div>
   </div>
   {% else %}
-  <p class="muted">{{ item.current_page }}. sayfadasın. Yüzdeyi görmek için <a class="link" href="{% url 'book_detail' item.pk %}#sayfa-sayisi">toplam sayfa sayısını gir</a>.</p>
+  <p class="muted">{% url 'book_detail' item.pk as detail_url %}{% blocktranslate with current=item.current_page %}{{ current }}. sayfadasın. Yüzdeyi görmek için <a class="link" href="{{ detail_url }}#sayfa-sayisi">toplam sayfa sayısını gir</a>.{% endblocktranslate %}</p>
   {% endif %}
 
   {% if item.status == "reading" %}
   <form method="post" action="{% url 'update_progress' item.pk %}" hx-post="{% url 'update_progress' item.pk %}" hx-target="#progress-{{ item.pk }}" hx-swap="outerHTML" hx-disabled-elt="find button" class="flex flex-wrap items-end gap-2" novalidate>
     {% csrf_token %}
-    <label class="min-w-0 flex-1">Bulunduğun sayfa
+    <label class="min-w-0 flex-1">{% translate "Bulunduğun sayfa" %}
       <input type="number" name="page" min="0" {% if item.total_pages %}max="{{ item.total_pages }}"{% endif %} inputmode="numeric" value="{{ item.current_page }}">
     </label>
-    <button class="btn">Kaydet</button>
-    <span class="muted hidden w-full [.htmx-request_&]:block" aria-live="polite">Kaydediliyor…</span>
+    <button class="btn">{% translate "Kaydet" %}</button>
+    <span class="muted hidden w-full [.htmx-request_&]:block" aria-live="polite">{% translate "Kaydediliyor…" %}</span>
   </form>
   {% endif %}
 
@@ -27,9 +27,9 @@
   {% if reached_end and item.status == "reading" %}
   <form method="post" action="{% url 'update_status' item.pk %}" class="alert alert-success flex flex-wrap items-center justify-between gap-2">
     {% csrf_token %}
-    <p class="font-semibold">Son sayfaya ulaştın. Bitirdin mi?</p>
+    <p class="font-semibold">{% translate "Son sayfaya ulaştın. Bitirdin mi?" %}</p>
     <input type="hidden" name="status" value="finished">
-    <button class="btn btn-sm">Evet, bitirdim</button>
+    <button class="btn btn-sm">{% translate "Evet, bitirdim" %}</button>
   </form>
   {% endif %}
 </div>

@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Kütüphane{% endblock %}
+{% block title %}{% translate "Kütüphane" %}{% endblock %}
 {% block content %}
-<h1 class="page-title">Kütüphane</h1>
+<h1 class="page-title">{% translate "Kütüphane" %}</h1>
 <div id="shelf" class="space-y-4">
-  <nav aria-label="Raflar">
+  <nav aria-label="{% translate "Raflar" %}">
     <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
       {% for value, label, count in tabs %}
-      <li><a href="?tab={{ value }}" class="flex h-full flex-col rounded-2xl border px-3.5 py-2.5 transition {% if value == status %}border-emerald-800 bg-emerald-800 text-white shadow-md{% else %}border-stone-200 bg-white text-stone-700 hover:border-emerald-700/40{% endif %}" {% if value == status %}aria-current="true"{% endif %}><span class="font-serif text-xl leading-tight font-bold tabular-nums">{{ count }}</span><span class="text-xs font-semibold">{{ label }}</span></a></li>
+      <li><a href="?tab={{ value }}" class="flex h-full flex-col rounded-2xl border px-3.5 py-2.5 transition {% if value == status %}border-emerald-800 bg-emerald-800 text-white shadow-md{% else %}border-stone-200 bg-surface text-stone-700 hover:border-emerald-700/40{% endif %}" {% if value == status %}aria-current="true"{% endif %}><span class="font-serif text-xl leading-tight font-bold tabular-nums">{{ count }}</span><span class="text-xs font-semibold">{{ label }}</span></a></li>
       {% endfor %}
     </ul>
   </nav>
@@ -15,18 +15,18 @@
         hx-get="{% url 'library' %}" hx-target="#shelf" hx-select="#shelf" hx-swap="outerHTML" hx-push-url="true" hx-indicator="#shelf-loading" hx-trigger="submit, change">
     <input type="hidden" name="tab" value="{{ status }}">
     <div class="col-span-2 flex items-end gap-2">
-      <label class="min-w-0 flex-1"><span class="sr-only">Kütüphanede ara</span>
-        <input type="search" name="q" value="{{ query }}" placeholder="Ad, yazar veya ISBN ara" class="!mt-0">
+      <label class="min-w-0 flex-1"><span class="sr-only">{% translate "Kütüphanede ara" %}</span>
+        <input type="search" name="q" value="{{ query }}" placeholder="{% translate "Ad, yazar veya ISBN ara" %}" class="!mt-0">
       </label>
-      <button class="btn-secondary !px-3.5">{% include "_icon.html" with name="search" %}<span class="sr-only">Uygula</span></button>
+      <button class="btn-secondary !px-3.5">{% include "_icon.html" with name="search" %}<span class="sr-only">{% translate "Uygula" %}</span></button>
     </div>
-    <label><span class="sr-only">Tür</span>
-      <select name="genre" class="!mt-0"><option value="">Tüm türler</option>{% for g in genres %}<option value="{{ g.slug }}" {% if g.slug == genre %}selected{% endif %}>{{ g.name_tr }}</option>{% endfor %}</select>
+    <label><span class="sr-only">{% translate "Tür" %}</span>
+      <select name="genre" class="!mt-0"><option value="">{% translate "Tüm türler" %}</option>{% for g in genres %}<option value="{{ g.slug }}" {% if g.slug == genre %}selected{% endif %}>{{ g }}</option>{% endfor %}</select>
     </label>
-    <label><span class="sr-only">Sıralama</span>
+    <label><span class="sr-only">{% translate "Sıralama" %}</span>
       <select name="sort" class="!mt-0">{% for value, label in sorts %}<option value="{{ value }}" {% if value == sort %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
     </label>
-    <p id="shelf-loading" class="htmx-indicator muted col-span-2 -mt-1 text-center" aria-live="polite">Yükleniyor…</p>
+    <p id="shelf-loading" class="htmx-indicator muted col-span-2 -mt-1 text-center" aria-live="polite">{% translate "Yükleniyor…" %}</p>
   </form>
 
   <ul class="!mt-0 space-y-3">
@@ -37,15 +37,15 @@
         <a class="book-title after:absolute after:inset-0" href="{% url 'book_detail' item.pk %}">{{ item.book.title }}</a>
         <p class="muted break-words">{{ item.book.author_names }}</p>
         <div class="mt-auto space-y-1.5 pt-2">
-          {% if item.can_rate and item.rating %}<p class="text-sm leading-none tracking-widest text-amber-500"><span class="sr-only">Puanın: {{ item.rating }} / 5</span><span aria-hidden="true">{% for i in "12345" %}{% if forloop.counter <= item.rating %}★{% else %}<span class="text-stone-300">★</span>{% endif %}{% endfor %}</span></p>{% endif %}
+          {% if item.can_rate and item.rating %}<p class="text-sm leading-none tracking-widest text-amber-500"><span class="sr-only">{% blocktranslate with rating=item.rating %}Puanın: {{ rating }} / 5{% endblocktranslate %}</span><span aria-hidden="true">{% for i in "12345" %}{% if forloop.counter <= item.rating %}★{% else %}<span class="text-[#d6d3d1]">★</span>{% endif %}{% endfor %}</span></p>{% endif %}
           {% if item.status == "reading" or item.status == "finished" %}{% if item.percent is not None %}
-          <div class="flex items-center gap-2"><div class="bar flex-1" aria-hidden="true"><span style="width: {{ item.percent }}%"></span></div><p class="w-10 shrink-0 text-right text-xs font-semibold text-stone-600 tabular-nums">%{{ item.percent }}</p></div>
+          <div class="flex items-center gap-2"><div class="bar flex-1" aria-hidden="true"><span style="width: {{ item.percent }}%"></span></div><p class="w-10 shrink-0 text-right text-xs font-semibold text-stone-600 tabular-nums">{{ item.percent|percent }}</p></div>
           {% endif %}{% endif %}
         </div>
       </div>
     </li>
     {% empty %}
-    <li class="empty space-y-4">{% if query or genre %}<p>Aramana uyan kitap yok.</p>{% else %}<p>Bu raf boş.</p><a class="btn" href="{% url 'add_book' %}">{% include "_icon.html" with name="plus" %} Kitap ekle</a>{% endif %}</li>
+    <li class="empty space-y-4">{% if query or genre %}<p>{% translate "Aramana uyan kitap yok." %}</p>{% else %}<p>{% translate "Bu raf boş." %}</p><a class="btn" href="{% url 'add_book' %}">{% include "_icon.html" with name="plus" %} {% translate "Kitap ekle" %}</a>{% endif %}</li>
     {% endfor %}
   </ul>
 </div>

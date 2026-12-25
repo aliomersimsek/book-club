@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Ana sayfa{% endblock %}
+{% block title %}{% translate "Ana sayfa" %}{% endblock %}
 {% block content %}
 <header>
   <p class="eyebrow">{% now "j F, l" %}</p>
-  <h1 class="page-title mt-1">Merhaba, {{ user.profile.display_name|default:user.username }}</h1>
+  <h1 class="page-title mt-1">{% blocktranslate with name=user.profile.display_name|default:user.username %}Merhaba, {{ name }}{% endblocktranslate %}</h1>
 </header>
 
 <section class="space-y-3">
-  <h2 class="section-title">Şu an okuduklarım</h2>
+  <h2 class="section-title">{% translate "Şu an okuduklarım" %}</h2>
   {% for item in reading %}
   <article class="card space-y-4">
     <div class="flex gap-4">
@@ -21,8 +21,8 @@
   </article>
   {% empty %}
   <div class="empty space-y-4">
-    <p>Şu an okuduğun bir kitap yok.</p>
-    <a class="btn" href="{% url 'add_book' %}">{% include "_icon.html" with name="plus" %} Kitap ekle</a>
+    <p>{% translate "Şu an okuduğun bir kitap yok." %}</p>
+    <a class="btn" href="{% url 'add_book' %}">{% include "_icon.html" with name="plus" %} {% translate "Kitap ekle" %}</a>
   </div>
   {% endfor %}
 </section>
@@ -30,7 +30,7 @@
 {% for card in meeting_cards %}
 <section class="card space-y-3 !border-emerald-200 !bg-emerald-50/60">
   <div class="flex items-center justify-between gap-3">
-    <h2 class="eyebrow !font-sans">Yaklaşan toplantı</h2>
+    <h2 class="eyebrow !font-sans">{% translate "Yaklaşan toplantı" %}</h2>
     <a class="link min-w-0 truncate text-sm" href="{% url 'club_detail' card.meeting.club_id %}">{{ card.meeting.club.name }}</a>
   </div>
   {% include "clubs/_meeting.html" %}
@@ -39,13 +39,13 @@
 
 {% if club_readings %}
 <section class="card">
-  <h2 class="section-title">Kulübümde okunan</h2>
+  <h2 class="section-title">{% translate "Kulübümde okunan" %}</h2>
   <ul class="rows mt-1">
     {% for reading in club_readings %}
     <li><a class="row group" href="{% url 'club_detail' reading.club_id %}">
       <span class="monogram" aria-hidden="true">{{ reading.club.name|first|upper }}</span>
       <span class="min-w-0 flex-1"><span class="book-title block truncate">{{ reading.book.title }}</span><span class="muted block truncate">{{ reading.club.name }}</span></span>
-      {% include "_icon.html" with name="chevron" class="size-4 text-stone-400 group-hover:text-emerald-800" %}
+      {% include "_icon.html" with name="chevron" class="size-4 text-stone-400 group-hover:text-brand" %}
     </a></li>
     {% endfor %}
   </ul>
@@ -54,23 +54,23 @@
 
 <div class="grid grid-cols-2 gap-3">
   <a class="card card-link space-y-2" href="{% url 'discover' %}">
-    <span class="flex size-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-900">{% include "_icon.html" with name="compass" %}</span>
-    <span class="block font-serif font-semibold">Ne okusam?</span>
-    <span class="muted block">Keşfet'te öneri al</span>
+    <span class="flex size-10 items-center justify-center rounded-xl bg-emerald-100 text-brand-strong">{% include "_icon.html" with name="compass" %}</span>
+    <span class="block font-serif font-semibold">{% translate "Ne okusam?" %}</span>
+    <span class="muted block">{% translate "Keşfet'te öneri al" %}</span>
   </a>
   <a class="card card-link space-y-2" href="{% url 'stats' %}">
-    <span class="flex size-10 items-center justify-center rounded-xl bg-amber-100 text-amber-900">{% include "_icon.html" with name="chart" %}</span>
-    <span class="block font-serif font-semibold">İstatistiklerim</span>
-    <span class="muted block">Okuma yılına göz at</span>
+    <span class="flex size-10 items-center justify-center rounded-xl bg-amber-100 text-gold-strong">{% include "_icon.html" with name="chart" %}</span>
+    <span class="block font-serif font-semibold">{% translate "İstatistiklerim" %}</span>
+    <span class="muted block">{% translate "Okuma yılına göz at" %}</span>
   </a>
 </div>
 
 {% if most_added %}
 <section class="card">
-  <h2 class="section-title">En çok eklenenler</h2>
+  <h2 class="section-title">{% translate "En çok eklenenler" %}</h2>
   <ol class="rows mt-1">
     {% for book in most_added %}
-    <li class="row"><span class="w-6 shrink-0 text-center font-serif text-xl font-bold text-emerald-800/60">{{ forloop.counter }}</span><span class="min-w-0"><span class="book-title block">{{ book.title }}</span><span class="muted block break-words">{{ book.author_names }}</span></span></li>
+    <li class="row"><span class="w-6 shrink-0 text-center font-serif text-xl font-bold text-brand/60">{{ forloop.counter }}</span><span class="min-w-0"><span class="book-title block">{{ book.title }}</span><span class="muted block break-words">{{ book.author_names }}</span></span></li>
     {% endfor %}
   </ol>
 </section>

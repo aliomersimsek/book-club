@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Kitap ara{% endblock %}
+{% block title %}{% translate "Kitap ara" %}{% endblock %}
 {% block content %}
-<h1 class="page-title">Kitap ara</h1>
+<h1 class="page-title">{% translate "Kitap ara" %}</h1>
 {% include "catalog/_search_form.html" %}
-<a class="btn-ghost w-full" href="{% url 'add_book' %}">Diğer ekleme yolları</a>
+<a class="btn-ghost w-full" href="{% url 'add_book' %}">{% translate "Diğer ekleme yolları" %}</a>
 {% endblock %}

@@ -1,20 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Giriş{% endblock %}
+{% block title %}{% translate "Giriş" %}{% endblock %}
 {% block width %}max-w-sm{% endblock %}
 {% block content %}
-{% include "_auth_header.html" with title="Giriş yap" text="Okuma serüvenine kaldığın yerden devam et." %}
+{% include "_auth_header.html" with title=_("Giriş yap") text=_("Okuma serüvenine kaldığın yerden devam et.") %}
 <form method="post" action="{% url 'account_login' %}" class="card no-placeholder space-y-4">
   {% csrf_token %}
   {{ form.non_field_errors }}
-  {% include "_field.html" with field=form.login label="Kullanıcı adı veya e-posta" %}
+  {% include "_field.html" with field=form.login label=_("Kullanıcı adı veya e-posta") %}
   {% include "_field.html" with field=form.password hide_help=True %}
   <div class="flex items-center justify-between gap-3 text-sm">
-    {% if form.remember %}<label class="flex min-h-10 items-center gap-2">{{ form.remember }} Beni hatırla</label>{% endif %}
-    <a class="link" href="{% url 'account_reset_password' %}">Şifremi unuttum</a>
+    {% if form.remember %}<label class="flex min-h-10 items-center gap-2">{{ form.remember }} {% translate "Beni hatırla" %}</label>{% endif %}
+    <a class="link" href="{% url 'account_reset_password' %}">{% translate "Şifremi unuttum" %}</a>
   </div>
   {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
-  <button class="btn w-full">Giriş yap</button>
+  <button class="btn w-full">{% translate "Giriş yap" %}</button>
 </form>
-<p class="text-center text-sm">Hesabın yok mu? <a class="link" href="{% url 'account_signup' %}">Kayıt ol</a></p>
-<p class="text-center text-xs"><a class="link" href="{% url 'privacy' %}">Gizlilik</a></p>
+<p class="text-center text-sm">{% translate "Hesabın yok mu?" %} <a class="link" href="{% url 'account_signup' %}">{% translate "Kayıt ol" %}</a></p>
+<p class="text-center text-xs"><a class="link" href="{% url 'privacy' %}">{% translate "Gizlilik" %}</a></p>
+{% include "_language.html" %}
 {% endblock %}

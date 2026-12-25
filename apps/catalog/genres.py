@@ -1,24 +1,26 @@
+from django.utils.translation import gettext_noop
+
 GENRES = [
-    ("roman", "Roman"),
-    ("oyku", "Öykü"),
-    ("bilim-kurgu", "Bilim Kurgu"),
-    ("fantastik", "Fantastik"),
-    ("polisiye", "Polisiye"),
-    ("gerilim", "Gerilim"),
-    ("korku", "Korku"),
-    ("klasik", "Klasik"),
-    ("tarih", "Tarih"),
-    ("biyografi", "Biyografi"),
-    ("psikoloji", "Psikoloji"),
-    ("felsefe", "Felsefe"),
-    ("kisisel-gelisim", "Kişisel Gelişim"),
-    ("siir", "Şiir"),
-    ("cocuk", "Çocuk"),
-    ("genclik", "Gençlik"),
-    ("bilim", "Bilim"),
-    ("toplum-siyaset", "Toplum ve Siyaset"),
-    ("is-ekonomi", "İş ve Ekonomi"),
-    ("diger", "Diğer"),
+    ("roman", gettext_noop("Roman")),
+    ("oyku", gettext_noop("Öykü")),
+    ("bilim-kurgu", gettext_noop("Bilim Kurgu")),
+    ("fantastik", gettext_noop("Fantastik")),
+    ("polisiye", gettext_noop("Polisiye")),
+    ("gerilim", gettext_noop("Gerilim")),
+    ("korku", gettext_noop("Korku")),
+    ("klasik", gettext_noop("Klasik")),
+    ("tarih", gettext_noop("Tarih")),
+    ("biyografi", gettext_noop("Biyografi")),
+    ("psikoloji", gettext_noop("Psikoloji")),
+    ("felsefe", gettext_noop("Felsefe")),
+    ("kisisel-gelisim", gettext_noop("Kişisel Gelişim")),
+    ("siir", gettext_noop("Şiir")),
+    ("cocuk", gettext_noop("Çocuk")),
+    ("genclik", gettext_noop("Gençlik")),
+    ("bilim", gettext_noop("Bilim")),
+    ("toplum-siyaset", gettext_noop("Toplum ve Siyaset")),
+    ("is-ekonomi", gettext_noop("İş ve Ekonomi")),
+    ("diger", gettext_noop("Diğer")),
 ]
 
 
@@ -61,7 +63,9 @@ def map_categories(categories):
             text = text.replace(phrase, " ")
             if slug not in found:
                 found.append(slug)
-    fiction = "fiction" in text.replace("nonfiction", " ").replace("non-fiction", " ")
+    fiction = "fiction" in text.replace("nonfiction", " ").replace(
+        "non-fiction", " "
+    )
     if fiction and not {"bilim-kurgu", "fantastik", "polisiye", "oyku"} & set(found):
         found.insert(0, "roman")
     # Novels often carry loose subjects such as "science"; do not call them popular science.

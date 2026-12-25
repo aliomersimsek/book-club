@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% translate "E-posta onayı" %}{% endblock %}
+{% block width %}max-w-sm{% endblock %}
+{% block content %}
+{% include "_auth_header.html" with title=_("E-posta onayı") %}
+{% if can_confirm %}
+<form method="post" action="{% url 'account_confirm_email' confirmation.key %}" class="card space-y-4">
+  {% csrf_token %}
+  <p class="break-all text-center">{% blocktranslate %}<strong>{{ email }}</strong> adresini hesabına bağlamak için onayla.{% endblocktranslate %}</p>
+  <button class="btn w-full">{% translate "Adresi onayla" %}</button>
+</form>
+{% else %}
+<p class="empty">{% translate "Bu bağlantı geçersiz, süresi dolmuş veya daha önce kullanılmış." %}</p>
+<a class="btn w-full" href="{% url 'home' %}">{% translate "Devam et" %}</a>
+{% endif %}
+{% endblock %}

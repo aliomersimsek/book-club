@@ -55,3 +55,7 @@
 | 2026-12-25 | Gizlilik sayfasında varsayılan olarak "Marginalia yöneticisi" ve `marginalia@takastudios.com` yazar; `PRIVACY_CONTROLLER`, `PRIVACY_CONTACT` bunları değiştirir. | Kullanıcı adının ve kişisel adresinin görünmesini istemiyor. |
 | 2026-12-25 | `security.W005` ve `W021` susturuldu. | `vercel.app` alt alan adları ve ön yükleme listesi bize ait değil. |
 | 2026-12-25 | Yedek `dumpdata` ile JSON (`backup` komutu); hata izleme Vercel logları. PWA yalnızca ana ekrana eklenir, çevrimdışı çalışmaz. | Ücretli hizmet istenmiyor; Supabase ücretsiz planda otomatik yedek yok. |
+| 2026-12-25 | E-posta değişikliği parola doğrulaması ister; yeni adres bağlantısı açılana kadar eski adres geçerli kalır. Başka hesaptaki adres reddedilir. | Açık kalmış oturumla hesap ele geçirilmesin, yazım hatası hesabı adressiz bırakmasın. |
+| 2026-12-25 | İngilizce seçeneği Django gettext ile; çeviri anahtarı Türkçe metin, derlenmiş `django.mo` depoda. Tarayıcı dili yok sayılır, varsayılan Türkçe. | Türkçe görünüm aynen kalsın; yayın ortamında derleme gerekmesin. |
+| 2026-12-25 | Dil çerezde ve profilde (bildirim alıcının dilinde yazılır); tema yalnızca cihazda (`localStorage`). | Bildirimi başkasının isteği üretir; tema için migration gerekmez. |
+| 2026-12-25 | Ana ekrana ekleme anlatımı yalnızca kayıttan sonraki ilk oturumda bir kez gösterilir. | Kullanıcı isteği; yükleme butonu istemedi. |

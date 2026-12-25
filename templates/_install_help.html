@@ -1,0 +1,20 @@
+<dialog id="install-help" open aria-labelledby="install-help-title" class="card fixed inset-x-4 top-1/2 z-40 m-auto max-h-[85vh] max-w-sm -translate-y-1/2 space-y-4 overflow-y-auto text-stone-900 shadow-xl backdrop:bg-black/50">
+  <h2 id="install-help-title" class="section-title">{% blocktranslate %}{{ APP_NAME }} telefonunda uygulama gibi dursun{% endblocktranslate %}</h2>
+  <div data-platform="ios">
+    <p class="font-semibold">iPhone / iPad</p>
+    <ol class="muted list-decimal space-y-1 pl-5">
+      <li>{% blocktranslate %}Tarayıcıdaki <strong>Paylaş</strong> simgesine dokun.{% endblocktranslate %}</li>
+      <li>{% blocktranslate %}<strong>Ana Ekrana Ekle</strong> seçeneğini bul.{% endblocktranslate %}</li>
+      <li>{% blocktranslate %}<strong>Ekle</strong>'ye dokun.{% endblocktranslate %}</li>
+    </ol>
+  </div>
+  <div data-platform="android">
+    <p class="font-semibold">Android</p>
+    <ol class="muted list-decimal space-y-1 pl-5">
+      <li>{% blocktranslate %}Tarayıcının <strong>⋮</strong> menüsünü aç.{% endblocktranslate %}</li>
+      <li>{% blocktranslate %}<strong>Ana ekrana ekle</strong> veya <strong>Uygulamayı yükle</strong> seçeneğine dokun.{% endblocktranslate %}</li>
+      <li>{% translate "Onayla." %}</li>
+    </ol>
+  </div>
+  <form method="dialog"><button class="btn w-full">{% translate "Anladım" %}</button></form>
+</dialog>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Parolanı doğrula" %}{% endblock %}
+{% block width %}max-w-sm{% endblock %}
+{% block content %}
+<h1 class="page-title">{% translate "Parolanı doğrula" %}</h1>
+<p class="muted">{% translate "Güvenliğin için devam etmeden önce parolanı yaz." %}</p>
+<form method="post" action="{% url 'account_reauthenticate' %}" class="card no-placeholder space-y-4">
+  {% csrf_token %}
+  {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+  {{ form.non_field_errors }}
+  {% include "_field.html" with field=form.password label=_("Parola") hide_help=True %}
+  <button class="btn w-full">{% translate "Doğrula" %}</button>
+  <a class="btn-secondary w-full" href="{% url 'profile' %}">{% translate "Vazgeç" %}</a>
+</form>
+{% endblock %}

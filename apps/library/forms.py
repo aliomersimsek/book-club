@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy
 
 from .models import UserBook
 
@@ -8,8 +9,8 @@ class PageForm(forms.Form):
         min_value=0,
         max_value=100000,
         error_messages={
-            "required": "Sayfa numarasını yaz.",
-            "invalid": "Sayfa numarası tam sayı olmalı.",
+            "required": gettext_lazy("Sayfa numarasını yaz."),
+            "invalid": gettext_lazy("Sayfa numarası tam sayı olmalı."),
         },
     )
 

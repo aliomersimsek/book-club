@@ -16,11 +16,12 @@ if (scanner) {
   const photo = scanner.querySelector("input[type=file]");
   const status = scanner.querySelector("[data-status]");
   const form = scanner.querySelector("form");
-  const OTHER_WAYS = "Barkod fotoğrafı yükleyebilir, ISBN ile arayabilir veya elle ekleyebilirsin.";
+  // Texts come from the page so they follow the chosen language.
+  const text = scanner.dataset;
   let stream = null;
 
-  const say = (text) => {
-    status.textContent = text;
+  const say = (message) => {
+    status.textContent = message;
   };
 
   const stop = () => {
@@ -38,11 +39,11 @@ if (scanner) {
       codes.find((code) => code.format === "ean_13" && /^97[89]/.test(code.rawValue)) ||
       codes.find((code) => code.format === "qr_code");
     if (!found) {
-      if (codes.length) say("Bu kodda kitap bilgisi yok.");
+      if (codes.length) say(text.msgNoBook);
       return false;
     }
     stop();
-    say("Kod okundu, kitap aranıyor…");
+    say(text.msgFound);
     form.elements.code.value = found.rawValue.slice(0, 500);
     form.requestSubmit();
     return true;
@@ -56,7 +57,7 @@ if (scanner) {
         if (video.readyState >= 2 && use(await detector.detect(video))) return;
       } catch {
         stop();
-        return say(`Tarayıcı barkod okuyamadı. ${OTHER_WAYS}`);
+        return say(`${text.msgUnreadable} ${text.msgOther}`);
       }
       await new Promise((resolve) => setTimeout(resolve, 200));
     }
@@ -64,7 +65,7 @@ if (scanner) {
 
   startButton.addEventListener("click", async () => {
     startButton.disabled = true;
-    say("Kamera açılıyor…");
+    say(text.msgOpening);
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: { ideal: "environment" } },
@@ -75,12 +76,12 @@ if (scanner) {
       stopButton.hidden = false;
       startButton.hidden = true;
       await video.play();
-      say("Barkodu veya QR kodu kameraya göster.");
+      say(text.msgAim);
       watch(stream);
     } catch (error) {
       stop();
-      const reason = error.name === "NotAllowedError" ? "Kamera izni verilmedi." : "Kamera açılamadı.";
-      say(`${reason} ${OTHER_WAYS}`);
+      const reason = error.name === "NotAllowedError" ? text.msgDenied : text.msgFailed;
+      say(`${reason} ${text.msgOther}`);
     } finally {
       startButton.disabled = false;
     }
@@ -95,12 +96,12 @@ if (scanner) {
     const file = photo.files[0];
     if (!file) return;
     stop();
-    say("Fotoğraf okunuyor…");
+    say(text.msgReading);
     try {
       const codes = await detector.detect(file);
-      if (!use(codes) && !codes.length) say("Fotoğrafta kod bulunamadı. Daha yakından ve net çek.");
+      if (!use(codes) && !codes.length) say(text.msgEmpty);
     } catch {
-      say(`Fotoğraf okunamadı. ${OTHER_WAYS}`);
+      say(`${text.msgPhotoFailed} ${text.msgOther}`);
     }
     photo.value = "";
   });

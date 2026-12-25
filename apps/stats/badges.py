@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from django.db.models import Count
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.text import format_lazy
+from django.utils.translation import gettext_lazy
 
 from apps.accounts.models import Profile
 from apps.clubs.models import Club, ReadingParticipant
@@ -25,20 +27,66 @@ class Badge:
 
 
 BADGES = [
-    Badge("first_book", "İlk Sayfa", "1 kitap bitir", "books", 1),
-    Badge("books_10", "Kitap Kurdu I", "10 kitap bitir", "books", 10),
-    Badge("books_50", "Kitap Kurdu II", "50 kitap bitir", "books", 50),
-    Badge("books_100", "Kitap Kurdu III", "100 kitap bitir", "books", 100),
-    Badge("pages_1000", "Sayfa Avcısı I", "Toplam 1.000 sayfa", "pages", 1000),
-    Badge("pages_10000", "Sayfa Avcısı II", "Toplam 10.000 sayfa", "pages", 10000),
-    Badge("streak_7", "Seri Okur I", "7 gün üst üste ilerleme gir", "streak", 7),
-    Badge("streak_30", "Seri Okur II", "30 gün üst üste ilerleme gir", "streak", 30),
-    Badge("genres_5", "Kaşif", "5 farklı türde kitap bitir", "genres", 5),
-    Badge("long_book", "Maratoncu", "500+ sayfalık kitap bitir", "long", 1),
-    Badge("reviews_10", "Eleştirmen", "10 kitaba yorum yaz", "reviews", 10),
-    Badge("goal_reached", "Hedef Tamam", "Yıllık hedefe ulaş", "goal", 1),
-    Badge("club_founder", "Kurucu", "Kulüp kur ve en az 1 üye katılsın", "founder", 1),
-    Badge("club_finisher", "Takım Oyuncusu", "3 kulüp kitabını bitir", "club_books", 3),
+    Badge("first_book", gettext_lazy("İlk Sayfa"), gettext_lazy("1 kitap bitir"), "books", 1),
+    Badge("books_10", gettext_lazy("Kitap Kurdu I"), gettext_lazy("10 kitap bitir"), "books", 10),
+    Badge("books_50", gettext_lazy("Kitap Kurdu II"), gettext_lazy("50 kitap bitir"), "books", 50),
+    Badge(
+        "books_100", gettext_lazy("Kitap Kurdu III"), gettext_lazy("100 kitap bitir"), "books", 100
+    ),
+    Badge(
+        "pages_1000",
+        gettext_lazy("Sayfa Avcısı I"),
+        gettext_lazy("Toplam 1.000 sayfa"),
+        "pages",
+        1000,
+    ),
+    Badge(
+        "pages_10000",
+        gettext_lazy("Sayfa Avcısı II"),
+        gettext_lazy("Toplam 10.000 sayfa"),
+        "pages",
+        10000,
+    ),
+    Badge(
+        "streak_7",
+        gettext_lazy("Seri Okur I"),
+        gettext_lazy("7 gün üst üste ilerleme gir"),
+        "streak",
+        7,
+    ),
+    Badge(
+        "streak_30",
+        gettext_lazy("Seri Okur II"),
+        gettext_lazy("30 gün üst üste ilerleme gir"),
+        "streak",
+        30,
+    ),
+    Badge(
+        "genres_5", gettext_lazy("Kaşif"), gettext_lazy("5 farklı türde kitap bitir"), "genres", 5
+    ),
+    Badge(
+        "long_book", gettext_lazy("Maratoncu"), gettext_lazy("500+ sayfalık kitap bitir"), "long", 1
+    ),
+    Badge(
+        "reviews_10", gettext_lazy("Eleştirmen"), gettext_lazy("10 kitaba yorum yaz"), "reviews", 10
+    ),
+    Badge(
+        "goal_reached", gettext_lazy("Hedef Tamam"), gettext_lazy("Yıllık hedefe ulaş"), "goal", 1
+    ),
+    Badge(
+        "club_founder",
+        gettext_lazy("Kurucu"),
+        gettext_lazy("Kulüp kur ve en az 1 üye katılsın"),
+        "founder",
+        1,
+    ),
+    Badge(
+        "club_finisher",
+        gettext_lazy("Takım Oyuncusu"),
+        gettext_lazy("3 kulüp kitabını bitir"),
+        "club_books",
+        3,
+    ),
 ]
 
 
@@ -46,8 +94,7 @@ def measures(user):
     finished = list(services.finished_books(user))
     pages = [item.total_pages or 0 for item in finished]
     genres = {
-        genre.slug for item in finished for genre in item.book.genres.all()
-        if genre.slug != "diger"
+        genre.slug for item in finished for genre in item.book.genres.all() if genre.slug != "diger"
     }
     goal = Profile.objects.filter(user=user).values_list("yearly_goal", flat=True).first()
     this_year = timezone.localdate().year
@@ -62,7 +109,9 @@ def measures(user):
         "goal": int(bool(goal) and read_this_year >= goal),
         "founder": int(
             Club.objects.filter(owner=user)
-            .annotate(size=Count("memberships")).filter(size__gte=2).exists()
+            .annotate(size=Count("memberships"))
+            .filter(size__gte=2)
+            .exists()
         ),
         "club_books": ReadingParticipant.objects.filter(
             user=user, user_book__status=UserBook.Status.FINISHED
@@ -91,8 +140,8 @@ def award(user, notify=True):
                 user,
                 kind="badge",
                 dedupe_key=f"badge:{badge.code}",
-                title="Yeni rozet",
-                body=f"“{badge.name}” rozetini kazandın.",
+                title=gettext_lazy("Yeni rozet"),
+                body=format_lazy(gettext_lazy("“{badge}” rozetini kazandın."), badge=badge.name),
                 url=reverse("profile"),
             )
     return given

@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.utils.translation import gettext, gettext_lazy
 
 from config.models import TimeStampedModel
 
@@ -25,7 +26,7 @@ class Genre(TimeStampedModel):
         ordering = ["name_tr"]
 
     def __str__(self):
-        return self.name_tr
+        return gettext(self.name_tr)
 
 
 class BookQuerySet(models.QuerySet):
@@ -38,7 +39,7 @@ class Book(TimeStampedModel):
     class Source(models.TextChoices):
         GOOGLE = "google", "Google Books"
         OPEN_LIBRARY = "openlibrary", "Open Library"
-        MANUAL = "manual", "Elle giriş"
+        MANUAL = "manual", gettext_lazy("Elle giriş")
 
     title = models.CharField(max_length=300)
     subtitle = models.CharField(max_length=300, blank=True)

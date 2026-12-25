@@ -14,7 +14,7 @@ Faz durumu: `docs/ILERLEME.md`. Alınan kararlar: `docs/KARARLAR.md`.
 5. **Gizli anahtar isteme ve yazma.** Anahtarları kullanıcı `.env.local` dosyasına ve Vercel paneline kendisi girer. Koda, loga, teste veya commit'e anahtar koyma.
 6. **Güncel dokümana bak.** Vercel, Supabase, django-allauth ve Claude API ayarlarını hafızadan yazma; resmî dokümandan doğrula.
 7. **Geri alınamaz işlemden önce sor:** üretim veritabanında migration, veri silme, üretime deploy.
-8. **Dil:** Arayüz ve hata mesajları Türkçe; kod, değişken ve commit mesajları İngilizce.
+8. **Dil:** Arayüz ve hata mesajları varsayılan olarak Türkçe, İngilizce seçenek; kod, değişken ve commit mesajları İngilizce. Yeni metin `{% translate %}` / `gettext` ile yazılır, çevirisi `locale/en` içine eklenir.
 
 ## Komutlar
 
@@ -27,6 +27,8 @@ uv run python manage.py seed_demo
 uv run python manage.py runserver
 uv run pytest
 uv run ruff check .
+uv run python manage.py makemessages -l en --no-location --no-wrap -i '.venv/*' -i '.tools/*' -i 'static/*' -i 'templates/_privacy_*'
+uv run python manage.py compilemessages -l en -i .venv   # django.mo da commit edilir
 TEST_DATABASE_URL=postgresql://... uv run pytest            # Postgres üzerinde test
 DB_TARGET=migration uv run python manage.py migrate          # ÜRETİM; önce kullanıcıya sor
 # Şablonlarda yeni Tailwind sınıfı kullanınca (CLI .tools/ altında, bkz. README):

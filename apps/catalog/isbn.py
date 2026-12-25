@@ -1,5 +1,7 @@
 import re
 
+from django.utils.translation import gettext
+
 
 def clean(value):
     return "".join(ch for ch in (value or "").upper() if ch.isdigit() or ch == "X")
@@ -27,7 +29,7 @@ def to_isbn13(value):
         body = "978" + code[:9]
         total = sum(int(d) * (1 if i % 2 == 0 else 3) for i, d in enumerate(body))
         return body + str((10 - total % 10) % 10), code
-    raise ValueError("Geçersiz ISBN.")
+    raise ValueError(gettext("Geçersiz ISBN."))
 
 
 def extract_isbn(text):

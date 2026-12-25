@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext, gettext_lazy
 
 from config.images import PhotoField
 
@@ -8,31 +9,41 @@ from .services import split_authors
 
 
 class ManualBookForm(forms.Form):
-    title = forms.CharField(label="Kitap adı", max_length=300)
+    title = forms.CharField(label=gettext_lazy("Kitap adı"), max_length=300)
     authors = forms.CharField(
-        label="Yazar", max_length=500, help_text="Birden fazla yazarı virgülle ayır."
+        label=gettext_lazy("Yazar"),
+        max_length=500,
+        help_text=gettext_lazy("Birden fazla yazarı virgülle ayır."),
     )
     isbn = forms.CharField(label="ISBN", max_length=20, required=False)
     page_count = forms.IntegerField(
-        label="Sayfa sayısı", min_value=1, max_value=20000, required=False
+        label=gettext_lazy("Sayfa sayısı"), min_value=1, max_value=20000, required=False
     )
     genres = forms.ModelMultipleChoiceField(
-        label="Tür", queryset=Genre.objects.all(), required=False,
+        label=gettext_lazy("Tür"),
+        queryset=Genre.objects.all(),
+        required=False,
         widget=forms.CheckboxSelectMultiple,
     )
-    publisher = forms.CharField(label="Yayınevi", max_length=200, required=False)
+    publisher = forms.CharField(label=gettext_lazy("Yayınevi"), max_length=200, required=False)
     published_year = forms.IntegerField(
-        label="Basım yılı", min_value=1, max_value=2100, required=False
+        label=gettext_lazy("Basım yılı"), min_value=1, max_value=2100, required=False
     )
     language = forms.ChoiceField(
-        label="Dil", required=False,
-        choices=[("", "Belirtilmedi"), ("tr", "Türkçe"), ("en", "İngilizce"), ("other", "Diğer")],
+        label=gettext_lazy("Dil"),
+        required=False,
+        choices=[
+            ("", gettext_lazy("Belirtilmedi")),
+            ("tr", gettext_lazy("Türkçe")),
+            ("en", gettext_lazy("İngilizce")),
+            ("other", gettext_lazy("Diğer")),
+        ],
     )
     description = forms.CharField(
-        label="Açıklama", required=False, widget=forms.Textarea(attrs={"rows": 3})
+        label=gettext_lazy("Açıklama"), required=False, widget=forms.Textarea(attrs={"rows": 3})
     )
-    cover = PhotoField(label="Kapak fotoğrafı", required=False)
-    status = forms.ChoiceField(label="Raf")
+    cover = PhotoField(label=gettext_lazy("Kapak fotoğrafı"), required=False)
+    status = forms.ChoiceField(label=gettext_lazy("Raf"))
 
     def __init__(self, *args, status_choices, **kwargs):
         super().__init__(*args, **kwargs)
@@ -41,9 +52,9 @@ class ManualBookForm(forms.Form):
     def clean_authors(self):
         names = split_authors(self.cleaned_data["authors"])
         if not names:
-            raise forms.ValidationError("En az bir yazar gir.")
+            raise forms.ValidationError(gettext("En az bir yazar gir."))
         if any(len(name) > 200 for name in names):
-            raise forms.ValidationError("Yazar adı çok uzun.")
+            raise forms.ValidationError(gettext("Yazar adı çok uzun."))
         return names
 
     def clean(self):
@@ -59,10 +70,15 @@ class ManualBookForm(forms.Form):
 
 
 class SearchForm(forms.Form):
-    q = forms.CharField(label="Ad, yazar veya ISBN", min_length=2, max_length=120)
+    q = forms.CharField(label=gettext_lazy("Ad, yazar veya ISBN"), min_length=2, max_length=120)
     lang = forms.ChoiceField(
-        label="Dil", required=False,
-        choices=[("", "Tümü"), ("tr", "Türkçe"), ("en", "İngilizce")],
+        label=gettext_lazy("Dil"),
+        required=False,
+        choices=[
+            ("", gettext_lazy("Tümü")),
+            ("tr", gettext_lazy("Türkçe")),
+            ("en", gettext_lazy("İngilizce")),
+        ],
     )
 
 

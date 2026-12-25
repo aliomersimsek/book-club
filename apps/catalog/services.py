@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 
 from django.core.cache import cache
 from django.db import IntegrityError, transaction
+from django.utils.translation import gettext
 
 from . import google_books, open_library
 from .external import SourceError
@@ -123,7 +124,7 @@ def check_search_limit(user):
         count = cache.get(key, 0) + 1
         cache.set(key, count, seconds)
         if count > limit:
-            raise SearchLimit("Çok fazla arama yaptın. Biraz sonra tekrar dene.")
+            raise SearchLimit(gettext("Çok fazla arama yaptın. Biraz sonra tekrar dene."))
 
 
 def _result_key(source, source_id):

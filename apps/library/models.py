@@ -2,6 +2,7 @@ from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Q
+from django.utils.translation import gettext_lazy
 
 from apps.catalog.models import Book
 from config.models import TimeStampedModel
@@ -9,14 +10,14 @@ from config.models import TimeStampedModel
 
 class UserBook(TimeStampedModel):
     class Status(models.TextChoices):
-        READING = "reading", "Okuyor olduklarım"
-        FINISHED = "finished", "Okuduklarım"
-        WANT = "want", "Okumak istediklerim"
-        ABANDONED = "abandoned", "Yarım kalanlar"
+        READING = "reading", gettext_lazy("Okuyor olduklarım")
+        FINISHED = "finished", gettext_lazy("Okuduklarım")
+        WANT = "want", gettext_lazy("Okumak istediklerim")
+        ABANDONED = "abandoned", gettext_lazy("Yarım kalanlar")
 
     class Visibility(models.TextChoices):
-        PRIVATE = "private", "Özel"
-        PUBLIC = "public", "Herkese açık"
+        PRIVATE = "private", gettext_lazy("Özel")
+        PUBLIC = "public", gettext_lazy("Herkese açık")
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="user_books"

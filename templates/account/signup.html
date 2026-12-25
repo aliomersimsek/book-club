@@ -1,18 +1,19 @@
 {% extends "base.html" %}
-{% block title %}Kayıt{% endblock %}
+{% block title %}{% translate "Kayıt" %}{% endblock %}
 {% block width %}max-w-sm{% endblock %}
 {% block content %}
-{% include "_auth_header.html" with title="Kayıt ol" text="Kütüphaneni kur, arkadaşlarınla birlikte oku." %}
+{% include "_auth_header.html" with title=_("Kayıt ol") text=_("Kütüphaneni kur, arkadaşlarınla birlikte oku.") %}
 <form method="post" action="{% url 'account_signup' %}" class="card no-placeholder space-y-4">
   {% csrf_token %}
   {{ form.non_field_errors }}
   {% for field in form.visible_fields %}
-    {% if field.name == "password2" %}{% include "_field.html" with label="Parola (tekrar)" %}{% else %}{% include "_field.html" %}{% endif %}
+    {% if field.name == "password2" %}{% include "_field.html" with label=_("Parola (tekrar)") %}{% else %}{% include "_field.html" %}{% endif %}
   {% endfor %}
   {% for field in form.hidden_fields %}{{ field }}{% endfor %}
   {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
-  <button class="btn w-full">Hesap oluştur</button>
-  <p class="help text-center">Kayıt olmadan önce <a class="link" href="{% url 'privacy' %}">gizlilik metnini</a> oku.</p>
+  <button class="btn w-full">{% translate "Hesap oluştur" %}</button>
+  <p class="help text-center">{% url 'privacy' as privacy_url %}{% blocktranslate %}Kayıt olmadan önce <a class="link" href="{{ privacy_url }}">gizlilik metnini</a> oku.{% endblocktranslate %}</p>
 </form>
-<p class="text-center text-sm">Zaten hesabın var mı? <a class="link" href="{% url 'account_login' %}">Giriş yap</a></p>
+<p class="text-center text-sm">{% translate "Zaten hesabın var mı?" %} <a class="link" href="{% url 'account_login' %}">{% translate "Giriş yap" %}</a></p>
+{% include "_language.html" %}
 {% endblock %}

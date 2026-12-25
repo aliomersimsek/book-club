@@ -3,7 +3,7 @@
   {% for error in results.errors %}<p role="alert" class="alert alert-warning">{{ error }}</p>{% endfor %}
 
   {% if results.local %}
-  <h2 class="section-title pt-2">Katalogda</h2>
+  <h2 class="section-title pt-2">{% translate "Katalogda" %}</h2>
   <ul class="space-y-3">
     {% for book in results.local %}
     {% include "catalog/_result.html" with source="local" source_id=book.pk authors=book.author_names cover=book.cover info_url="" %}
@@ -12,7 +12,7 @@
   {% endif %}
 
   {% if results.external %}
-  <h2 class="section-title pt-2">{{ results.source_name }} sonuçları</h2>
+  <h2 class="section-title pt-2">{% blocktranslate with source=results.source_name %}{{ source }} sonuçları{% endblocktranslate %}</h2>
   <ul class="space-y-3">
     {% for book in results.external %}
     {% include "catalog/_result.html" with source=book.source source_id=book.source_id authors=book.authors|join:", " cover=book.cover_url info_url=book.info_url %}
@@ -21,9 +21,9 @@
   {% if results.source_name == "Google Books" %}
   <p><img src="{% static 'img/google-poweredby.png' %}" width="62" height="30" alt="powered by Google"></p>
   {% endif %}
-  <p class="muted">Kitap bilgileri: {{ results.source_name }}</p>
+  <p class="muted">{% blocktranslate with source=results.source_name %}Kitap bilgileri: {{ source }}{% endblocktranslate %}</p>
   {% endif %}
 
-  {% if not results.local and not results.external %}<p class="empty">Sonuç bulunamadı.</p>{% endif %}
-  <p class="text-sm">Aradığın kitap yok mu? <a class="link" href="{% url 'add_book' %}?isbn={{ results.isbn }}">Elle ekle</a></p>
+  {% if not results.local and not results.external %}<p class="empty">{% translate "Sonuç bulunamadı." %}</p>{% endif %}
+  <p class="text-sm">{% translate "Aradığın kitap yok mu?" %} <a class="link" href="{% url 'add_book' %}?isbn={{ results.isbn }}">{% translate "Elle ekle" %}</a></p>
 {% endif %}

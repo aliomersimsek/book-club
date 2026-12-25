@@ -1,6 +1,7 @@
 import uuid
 
 from django.db import transaction
+from django.utils.translation import gettext
 
 from apps.catalog.models import Book
 from apps.catalog.services import delete_unused_own_books, hand_over_own_books
@@ -33,8 +34,10 @@ def delete_account(user):
     """Erase the user's personal data. Catalog books others rely on are kept."""
     if user.owned_clubs.exists():
         raise AccountError(
-            "Yöneticisi olduğun bir kulüp var. Yöneticiliği devretmeden veya kulübü silmeden "
-            "hesabını silemezsin."
+            gettext(
+                "Yöneticisi olduğun bir kulüp var. Yöneticiliği devretmeden veya kulübü silmeden "
+                "hesabını silemezsin."
+            )
         )
     profile = getattr(user, "profile", None)
     avatar = profile.avatar.name if profile else ""

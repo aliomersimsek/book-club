@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Bildirimler{% endblock %}
+{% block title %}{% translate "Bildirimler" %}{% endblock %}
 {% block content %}
 <header class="flex flex-wrap items-center justify-between gap-2">
-  <h1 class="page-title">Bildirimler</h1>
+  <h1 class="page-title">{% translate "Bildirimler" %}</h1>
   {% if unread_notifications %}
   <form method="post" action="{% url 'read_all_notifications' %}">
-    {% csrf_token %}<button class="btn-ghost btn-sm">{% include "_icon.html" with name="check" class="size-4" %} Tümünü okundu işaretle</button>
+    {% csrf_token %}<button class="btn-ghost btn-sm">{% include "_icon.html" with name="check" class="size-4" %} {% translate "Tümünü okundu işaretle" %}</button>
   </form>
   {% endif %}
 </header>
@@ -17,15 +17,15 @@
       <p class="text-sm font-semibold break-words">{{ item.title }}</p>
       {% if item.body %}<p class="text-sm break-words text-stone-700">{{ item.body }}</p>{% endif %}
       <div class="flex items-center justify-between gap-2">
-        <p class="text-xs text-stone-500">{{ item.created_at|date:"j E, H:i" }} · {% if item.read_at %}Okundu{% else %}Okunmadı{% endif %}</p>
+        <p class="text-xs text-stone-500">{{ item.created_at|date:"j E, H:i" }} · {% if item.read_at %}{% translate "Okundu" %}{% else %}{% translate "Okunmadı" %}{% endif %}</p>
         <form method="post" action="{% url 'open_notification' item.pk %}">
-          {% csrf_token %}<button class="btn-secondary btn-sm">Aç</button>
+          {% csrf_token %}<button class="btn-secondary btn-sm">{% translate "Aç" %}</button>
         </form>
       </div>
     </div>
   </li>
   {% empty %}
-  <li class="empty"><span class="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-stone-100 text-stone-500">{% include "_icon.html" with name="bell" class="size-6" %}</span>Bildirimin yok.</li>
+  <li class="empty"><span class="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-stone-100 text-stone-500">{% include "_icon.html" with name="bell" class="size-6" %}</span>{% translate "Bildirimin yok." %}</li>
   {% endfor %}
 </ul>
 {% endblock %}

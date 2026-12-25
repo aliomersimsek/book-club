@@ -6,6 +6,8 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 
+from django.utils.translation import gettext
+
 logger = logging.getLogger(__name__)
 
 TIMEOUT_SECONDS = 8
@@ -45,7 +47,7 @@ def get_json(url, *, source_name, headers=None):
         logger.warning("%s answered HTTP %s", source_name, error.code)
     except (OSError, ValueError) as error:
         logger.warning("%s request failed: %s", source_name, type(error).__name__)
-    raise SourceError(f"{source_name} şu an yanıt vermiyor.")
+    raise SourceError(gettext("%(source)s şu an yanıt vermiyor.") % {"source": source_name})
 
 
 def year_from(value):

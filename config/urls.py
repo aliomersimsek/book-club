@@ -5,11 +5,13 @@ from django.contrib import admin
 from django.urls import include, path
 
 from config import views
+from config.language import set_language
 
 # Sign in through allauth, so the admin gets the same rate limits as everyone else.
 admin.site.login = secure_admin_login(admin.site.login)
 
 urlpatterns = [
+    path("dil/", set_language, name="set_language"),
     path("yonetim/", admin.site.urls),
     path("gizlilik/", views.privacy, name="privacy"),
     path("manifest.webmanifest", views.manifest, name="manifest"),

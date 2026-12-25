@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Hesabı sil{% endblock %}
+{% block title %}{% translate "Hesabı sil" %}{% endblock %}
 {% block content %}
-<h1 class="page-title">Hesabı sil</h1>
-<p class="alert alert-error">Hesabın, kütüphanen, puanların, yorumların, ilerleme geçmişin ve profil fotoğrafın kalıcı olarak silinir. <strong>Bu işlem geri alınamaz.</strong></p>
+<h1 class="page-title">{% translate "Hesabı sil" %}</h1>
+<p class="alert alert-error">{% translate "Hesabın, kütüphanen, puanların, yorumların, ilerleme geçmişin ve profil fotoğrafın kalıcı olarak silinir." %} <strong>{% translate "Bu işlem geri alınamaz." %}</strong></p>
 <form method="post" class="card space-y-4">
   {% csrf_token %}
   {% include "_field.html" with field=form.password %}
-  <button class="btn w-full !border-red-700 !bg-red-700 hover:!bg-red-800">Hesabımı kalıcı olarak sil</button>
-  <a class="btn-secondary w-full" href="{% url 'profile' %}">Vazgeç</a>
+  <button class="btn w-full !border-red-700 !bg-red-700 hover:!bg-red-800">{% translate "Hesabımı kalıcı olarak sil" %}</button>
+  <a class="btn-secondary w-full" href="{% url 'profile' %}">{% translate "Vazgeç" %}</a>
 </form>
 {% endblock %}

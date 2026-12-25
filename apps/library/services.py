@@ -5,6 +5,7 @@ import uuid
 from django.db import transaction
 from django.db.models import Count, F
 from django.utils import timezone
+from django.utils.translation import gettext, gettext_lazy
 
 from apps.catalog import services as catalog
 from apps.catalog.models import Book
@@ -16,10 +17,10 @@ from .models import ProgressLog, UserBook
 Status = UserBook.Status
 
 SORTS = {
-    "added": "Eklenme",
-    "rating": "Puan",
-    "read": "Okuma tarihi",
-    "title": "Ad",
+    "added": gettext_lazy("Eklenme"),
+    "rating": gettext_lazy("Puan"),
+    "read": gettext_lazy("Okuma tarihi"),
+    "title": gettext_lazy("Ad"),
 }
 
 
@@ -60,7 +61,7 @@ def _apply_status(user_book, status, dated=True):
 @transaction.atomic
 def change_status(user_book, status):
     if status not in Status.values:
-        raise LibraryError("Geçersiz raf.")
+        raise LibraryError(gettext("Geçersiz raf."))
     if status == user_book.status:
         return user_book
     if status == Status.READING and user_book.status == Status.FINISHED:
@@ -73,8 +74,7 @@ def change_status(user_book, status):
 
 
 @transaction.atomic
-def add_book(user, *, status, title, author_names, isbn13=None, genres=(), cover=None,
-             **fields):
+def add_book(user, *, status, title, author_names, isbn13=None, genres=(), cover=None, **fields):
     """Return (user_book, created); an already shelved book is returned untouched."""
     shelved = find_shelved(user, title, author_names, isbn13)
     if shelved:
@@ -114,7 +114,7 @@ def shelve(user, book, status):
     )
     if created and status != Status.WANT:
         if status not in Status.values:
-            raise LibraryError("Geçersiz raf.")
+            raise LibraryError(gettext("Geçersiz raf."))
         # A book shelved straight as read was finished at an unknown time, not today.
         _apply_status(user_book, status, dated=False)
         user_book.save()
@@ -143,7 +143,8 @@ def public_reviews(user_book):
     """Other readers' public reviews of the same book. Private ones are never returned."""
     return (
         UserBook.objects.filter(
-            book=user_book.book_id, review_visibility=UserBook.Visibility.PUBLIC,
+            book=user_book.book_id,
+            review_visibility=UserBook.Visibility.PUBLIC,
             review_hidden=False,
         )
         .exclude(user=user_book.user_id)
@@ -157,12 +158,14 @@ def public_reviews(user_book):
 def set_page(user_book, page):
     """Record the current page. Return True when the last page has been reached."""
     if user_book.status != Status.READING:
-        raise LibraryError("Sayfa yalnızca okuduğun kitaplar için güncellenir.")
+        raise LibraryError(gettext("Sayfa yalnızca okuduğun kitaplar için güncellenir."))
     if page < 0:
-        raise LibraryError("Sayfa numarası negatif olamaz.")
+        raise LibraryError(gettext("Sayfa numarası negatif olamaz."))
     total = user_book.total_pages
     if total and page > total:
-        raise LibraryError(f"Bu kitap {total} sayfa; daha büyük bir sayfa giremezsin.")
+        raise LibraryError(
+            gettext("Bu kitap %(total)s sayfa; daha büyük bir sayfa giremezsin.") % {"total": total}
+        )
     _log(user_book, user_book.current_page, page)
     user_book.current_page = page
     user_book.save()
@@ -173,12 +176,15 @@ def set_page(user_book, page):
 def set_page_count(user_book, count):
     """Set the page count of the reader's own edition; None falls back to the book's."""
     if count is not None and count < 1:
-        raise LibraryError("Sayfa sayısı en az 1 olmalı.")
+        raise LibraryError(gettext("Sayfa sayısı en az 1 olmalı."))
     total = count or user_book.book.page_count
     if user_book.status == Status.FINISHED and total:
         user_book.current_page = total
     elif total and user_book.current_page > total:
-        raise LibraryError(f"Kaldığın sayfa ({user_book.current_page}) bu sayıdan büyük.")
+        raise LibraryError(
+            gettext("Kaldığın sayfa (%(page)s) bu sayıdan büyük.")
+            % {"page": user_book.current_page}
+        )
     user_book.page_count_override = count
     user_book.save()
     badges.award(user_book.user)
@@ -186,16 +192,18 @@ def set_page_count(user_book, count):
 
 def set_rating(user_book, rating):
     if not user_book.can_rate:
-        raise LibraryError("Yalnızca bitirdiğin veya yarım bıraktığın kitaplara puan verebilirsin.")
+        raise LibraryError(
+            gettext("Yalnızca bitirdiğin veya yarım bıraktığın kitaplara puan verebilirsin.")
+        )
     if rating is not None and rating not in range(1, 6):
-        raise LibraryError("Puan 1 ile 5 arasında olmalı.")
+        raise LibraryError(gettext("Puan 1 ile 5 arasında olmalı."))
     user_book.rating = rating
     user_book.save()
 
 
 def set_review(user_book, review, visibility):
     if visibility not in UserBook.Visibility.values:
-        raise LibraryError("Geçersiz görünürlük seçimi.")
+        raise LibraryError(gettext("Geçersiz görünürlük seçimi."))
     user_book.review = review.strip()
     user_book.review_visibility = visibility
     user_book.save()
@@ -204,16 +212,16 @@ def set_review(user_book, review, visibility):
 
 def set_finished_date(user_book, year, month):
     if user_book.status != Status.FINISHED:
-        raise LibraryError("Okuma tarihi yalnızca okuduğun kitaplar için girilir.")
+        raise LibraryError(gettext("Okuma tarihi yalnızca okuduğun kitaplar için girilir."))
     today = timezone.localdate()
     if month and not year:
-        raise LibraryError("Ay seçtiysen yılı da gir.")
+        raise LibraryError(gettext("Ay seçtiysen yılı da gir."))
     if month and month not in range(1, 13):
-        raise LibraryError("Geçersiz ay.")
+        raise LibraryError(gettext("Geçersiz ay."))
     if year and year < 1900:
-        raise LibraryError("Yıl 1900 veya sonrası olmalı.")
+        raise LibraryError(gettext("Yıl 1900 veya sonrası olmalı."))
     if year and (year, month or 1) > (today.year, today.month):
-        raise LibraryError("Gelecek bir tarih giremezsin.")
+        raise LibraryError(gettext("Gelecek bir tarih giremezsin."))
     user_book.finished_year, user_book.finished_month = year, month
     user_book.save()
     badges.award(user_book.user)

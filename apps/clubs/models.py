@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.utils.translation import gettext_lazy
 
 from apps.catalog.models import Book
 from config.models import TimeStampedModel
@@ -19,8 +20,8 @@ class Club(TimeStampedModel):
 
 class Membership(TimeStampedModel):
     class Role(models.TextChoices):
-        OWNER = "owner", "Yönetici"
-        MEMBER = "member", "Üye"
+        OWNER = "owner", gettext_lazy("Yönetici")
+        MEMBER = "member", gettext_lazy("Üye")
 
     club = models.ForeignKey(Club, on_delete=models.CASCADE, related_name="memberships")
     user = models.ForeignKey(
@@ -39,8 +40,8 @@ class Membership(TimeStampedModel):
 
 class ClubReading(TimeStampedModel):
     class Status(models.TextChoices):
-        ACTIVE = "active", "Sürüyor"
-        COMPLETED = "completed", "Tamamlandı"
+        ACTIVE = "active", gettext_lazy("Sürüyor")
+        COMPLETED = "completed", gettext_lazy("Tamamlandı")
 
     club = models.ForeignKey(Club, on_delete=models.CASCADE, related_name="readings")
     book = models.ForeignKey(Book, on_delete=models.PROTECT)
@@ -63,10 +64,10 @@ class Invitation(TimeStampedModel):
     """Either for one user, or (no invited_user) a link anyone holding it may use."""
 
     class Status(models.TextChoices):
-        PENDING = "pending", "Bekliyor"
-        ACCEPTED = "accepted", "Kabul edildi"
-        DECLINED = "declined", "Reddedildi"
-        CANCELLED = "cancelled", "İptal edildi"
+        PENDING = "pending", gettext_lazy("Bekliyor")
+        ACCEPTED = "accepted", gettext_lazy("Kabul edildi")
+        DECLINED = "declined", gettext_lazy("Reddedildi")
+        CANCELLED = "cancelled", gettext_lazy("İptal edildi")
 
     club = models.ForeignKey(Club, on_delete=models.CASCADE, related_name="invitations")
     invited_by = models.ForeignKey(
@@ -104,9 +105,9 @@ class ReadingParticipant(TimeStampedModel):
 
 class Suggestion(TimeStampedModel):
     class Status(models.TextChoices):
-        OPEN = "open", "Açık"
-        SELECTED = "selected", "Seçildi"
-        ARCHIVED = "archived", "Arşivlendi"
+        OPEN = "open", gettext_lazy("Açık")
+        SELECTED = "selected", gettext_lazy("Seçildi")
+        ARCHIVED = "archived", gettext_lazy("Arşivlendi")
 
     club = models.ForeignKey(Club, on_delete=models.CASCADE, related_name="suggestions")
     book = models.ForeignKey(Book, on_delete=models.PROTECT)
@@ -144,9 +145,9 @@ class SuggestionRating(TimeStampedModel):
 
 class Meeting(TimeStampedModel):
     class Status(models.TextChoices):
-        PLANNED = "planned", "Planlandı"
-        CANCELLED = "cancelled", "İptal edildi"
-        DONE = "done", "Yapıldı"
+        PLANNED = "planned", gettext_lazy("Planlandı")
+        CANCELLED = "cancelled", gettext_lazy("İptal edildi")
+        DONE = "done", gettext_lazy("Yapıldı")
 
     club = models.ForeignKey(Club, on_delete=models.CASCADE, related_name="meetings")
     club_reading = models.ForeignKey(
