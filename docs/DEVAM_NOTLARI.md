@@ -1,6 +1,6 @@
 # Devam notları (2026-12-24 oturumu)
 
-Sıradaki iş: **Faz 2'yi yayında denemek ve onaylamak**.
+Sıradaki iş: **Faz 2'nin kalanları, ardından Faz 3 planı**.
 Faz durumu: [ILERLEME.md](ILERLEME.md) · Kararlar: [KARARLAR.md](KARARLAR.md)
 
 ## Yapılanlar
@@ -32,6 +32,6 @@ Faz durumu: [ILERLEME.md](ILERLEME.md) · Kararlar: [KARARLAR.md](KARARLAR.md)
 Plan onaylandı ve yerelde uygulandı; ayrıntı ve doğrulama [ILERLEME.md](ILERLEME.md) içinde.
 
 Kalanlar:
-- Yayında giriş yapıp arama, ekleme, silme ve kapak yükleme denemesi (kullanıcı).
+- Yayında silme ve kapak yükleme denemesi (ayrıca bildirilmedi).
 - `GOOGLE_BOOKS_API_KEY` girilince canlı Google Books denemesi.
 - Google logosu (indirmeden önce sorulacak).

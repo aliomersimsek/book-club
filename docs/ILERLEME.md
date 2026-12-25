@@ -6,7 +6,7 @@
 |---|---|---|
 | 0 | Prototip (yerel) | Uygulandı; kullanıcı incelemesi ve onayı bekliyor |
 | 1 | Altyapı ve giriş | Google hariç tamamlandı ve yayında doğrulandı |
-| 2 | Katalog ve kütüphane | Yayında; Google Books canlı denemesi ve giriş yapılmış yayın testi bekliyor |
+| 2 | Katalog ve kütüphane | Yayında, kullanıcı denedi; Google Books canlı denemesi bekliyor |
 | 3 | Barkod, QR, kapak fotoğrafı | Başlamadı |
 | 4 | Yapay zekâ asistanı | Başlamadı |
 | 5 | Kitap kulübü | Başlamadı |
@@ -40,7 +40,7 @@ Durum (2026-12-24): yayın https://book-club-seven-chi.vercel.app. 69 test (SQLi
 
 Doğrulama (2026-12-25): 95 test SQLite ve Postgres 17 üzerinde geçti, `ruff` temiz. Tarayıcıda 360 px genişlikte Open Library araması (ad ve ISBN), ekleme ve onaylı kaldırma denendi. Doğrulanmadı: Google Books canlı yanıtı, dil filtresinin canlı sonucu, tarayıcıdan kapak yükleme (testte geçiyor), gerçek telefon.
 
-Yayın (2026-12-25): `catalog.0003` üretime uygulandı, deploy başarılı; `/healthz/`, giriş ve statik dosyalar 200. Yayında giriş yaparak arama ve ekleme denenmedi.
+Yayın (2026-12-25): `catalog.0003` üretime uygulandı, deploy başarılı; `/healthz/`, giriş ve statik dosyalar 200. Kullanıcı yayında denedi ve çalıştığını bildirdi; kitap silme ve kapak yüklemenin yayında denendiği ayrıca belirtilmedi.
 
 ### Faz 3
 - [ ] Gerçek kitap barkodu Android Chrome ve iOS Safari'de okunuyor (cihaz testini kullanıcı yapar).
