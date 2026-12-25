@@ -71,3 +71,11 @@ Vercel'de farklı olanlar: `DJANGO_DEBUG` boş, `DJANGO_SECRET_KEY` yeni üretil
 3. **API restrictions > Restrict key**: yalnızca Books API. **Application restrictions: None** (istek sunucudan gider).
 4. Değeri `GOOGLE_BOOKS_API_KEY` olarak yaz.
 
+## Faz 8: gizlilik sayfası
+
+Vercel'de (Production) ekle, sonra yeniden deploy et:
+
+- `PRIVACY_CONTROLLER`: veri sorumlusunun adı.
+- `PRIVACY_CONTACT`: başvuruların gönderileceği adres. Sayfada herkese görünür.
+
+Boş bırakılırsa sayfada "henüz girilmedi" yazar.

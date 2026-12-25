@@ -12,7 +12,7 @@
 | 5 | Kitap kulübü | Yayında, kullanıcı denedi |
 | 6 | Toplantı ve geri sayım | Yayında, kullanıcı denedi |
 | 7 | İstatistik ve rozet | Yayında, kullanıcı denedi |
-| 8 | Yayına hazırlık | Başlamadı |
+| 8 | Yayına hazırlık | Yerelde uygulandı; yayın onayı bekliyor |
 
 ## Kabul kriterleri
 
@@ -84,6 +84,8 @@ Doğrulama (2026-12-25): 152 test SQLite ve Postgres 17'de geçti, `ruff` temiz.
 Doğrulama (2026-12-25): 162 test SQLite ve Postgres 17'de geçti, `ruff` temiz. Tarayıcıda 360 px genişlikte istatistik, grafik ve profil rozetleri denendi. Üretim migration'ı, deploy ve `backfill_badges` yapıldı. Kullanıcı yayında istatistik ve rozetlerin çalıştığını bildirdi (2026-12-25).
 
 ### Faz 8
-- [ ] `manage.py check --deploy` uyarıları giderildi veya gerekçelendirildi.
-- [ ] Tüm testler Postgres üzerinde geçiyor.
+- [x] `manage.py check --deploy` uyarıları giderildi veya gerekçelendirildi (W005, W021 gerekçeli susturuldu).
+- [x] Tüm testler Postgres üzerinde geçiyor (170 test, Postgres 17).
 - [ ] İki gerçek hesapla uçtan uca kulüp senaryosu yayında tamamlandı.
+
+Yapılanlar (2026-12-25): yönetici paneli ve yorum gizleme, gizlilik sayfası, ana ekrana ekleme, erişim testleri, ana sayfa ve kulüp listesinde sorgu tekrarı giderildi, `backup` komutu. Üretimde yalnızca okuma ile bakıldı: demo hesap yok, 30 tablonun hepsinde RLS açık. Doğrulanmadı: yayın ve üretim migration'ı (`library.0002`, `admin`), gizlilik metninin onayı ve iletişim bilgisi, yayında hız sınırı ve hesap silme, gerçek telefonda ana ekrana ekleme.

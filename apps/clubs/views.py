@@ -43,8 +43,9 @@ def index(request):
         messages.success(request, "Kulüp kuruldu.")
         return _back(club)
     clubs = list(Club.objects.filter(memberships__user=request.user).order_by("name", "pk"))
+    readings = {reading.club_id: reading for reading in services.readings_for(request.user)}
     for club in clubs:
-        club.reading = services.active_reading(club)
+        club.reading = readings.get(club.pk)
     invitations = (
         services.open_invitations()
         .filter(invited_user=request.user)

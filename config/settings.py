@@ -48,6 +48,7 @@ APP_NAME = env("APP_NAME", "Marginalia")
 SITE_URL = env("SITE_URL", "http://localhost:8000")
 
 INSTALLED_APPS = [
+    "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -148,6 +149,14 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 GOOGLE_BOOKS_API_KEY = env("GOOGLE_BOOKS_API_KEY")
+
+# Shown on the privacy page; set on the host so that no personal detail lives in the code.
+PRIVACY_CONTROLLER = env("PRIVACY_CONTROLLER")
+PRIVACY_CONTACT = env("PRIVACY_CONTACT")
+
+# The site is served from a shared domain (vercel.app): its subdomains and the browser preload
+# list are not ours to opt in.
+SILENCED_SYSTEM_CHECKS = ["security.W005", "security.W021"]
 
 # Uploads: Supabase Storage (S3 protocol) when remote, the local media folder otherwise.
 MEDIA_URL = "/media/"

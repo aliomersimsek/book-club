@@ -32,6 +32,8 @@ class UserBook(TimeStampedModel):
     review_visibility = models.CharField(
         max_length=7, choices=Visibility, default=Visibility.PRIVATE
     )
+    # Set from the admin to withhold a public review from other readers.
+    review_hidden = models.BooleanField("Yorum gizlendi", default=False)
     started_on = models.DateField(null=True, blank=True)
     finished_year = models.PositiveIntegerField(null=True, blank=True)
     finished_month = models.PositiveSmallIntegerField(null=True, blank=True)

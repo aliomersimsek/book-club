@@ -11,7 +11,7 @@ from apps.library.models import UserBook
 from apps.notifications import services as notifications
 
 from . import phrases
-from .models import Meeting
+from .models import ClubReading, Meeting, ReadingParticipant
 from .services import ClubError, active_reading
 
 Status = Meeting.Status
@@ -86,13 +86,22 @@ def cancel(meeting):
     _tell_members(meeting, "Toplantı iptal edildi", "cancelled")
 
 
+def _member_records(club_ids, user):
+    """{club id: (common book reading, the member's copy of it once started)}, in two queries."""
+    readings = ClubReading.objects.filter(
+        club_id__in=club_ids, status=ClubReading.Status.ACTIVE
+    )
+    mine = {
+        item.club_reading_id: item.user_book
+        for item in ReadingParticipant.objects.filter(
+            club_reading__in=readings, user=user
+        ).select_related("user_book__book")
+    }
+    return {reading.club_id: (reading, mine.get(reading.pk)) for reading in readings}
+
+
 def _member_record(club, user):
-    """The member's copy of the common book, once they have started it."""
-    reading = active_reading(club)
-    if reading is None:
-        return None, None
-    participant = reading.participants.select_related("user_book__book").filter(user=user).first()
-    return reading, participant.user_book if participant else None
+    return _member_records([club.pk], user).get(club.pk, (None, None))
 
 
 def _finished(record):
@@ -102,9 +111,9 @@ def _finished(record):
     )
 
 
-def motivation(meeting, user):
+def motivation(meeting, user, found=None):
     """One line a day, matching where this member is; silent for a book they put down."""
-    reading, record = _member_record(meeting.club, user)
+    reading, record = found or _member_record(meeting.club, user)
     if reading is None or (record and record.status == UserBook.Status.ABANDONED):
         return ""
     if record is None or record.status == UserBook.Status.WANT:
@@ -117,9 +126,9 @@ def motivation(meeting, user):
     return pool[(timezone.localdate().toordinal() + user.pk) % len(pool)]
 
 
-def daily_target(meeting, user):
+def daily_target(meeting, user, found=None):
     """A short, encouraging line about this member's own progress; never a reproach."""
-    reading, record = _member_record(meeting.club, user)
+    reading, record = found or _member_record(meeting.club, user)
     if reading is None:
         return ""
     if record is None or record.status == UserBook.Status.WANT:
@@ -139,17 +148,24 @@ def daily_target(meeting, user):
     return f"Günde {per_day} sayfayla toplantıya yetişirsin."
 
 
-def card(meeting, user):
+def card(meeting, user, found=None):
+    found = found or _member_record(meeting.club, user)
     days = days_left(meeting)
     return {
         "meeting": meeting,
         "countdown": "Bugün" if days == 0 else "Yarın" if days == 1 else f"{days} gün kaldı",
-        "target": daily_target(meeting, user),
-        "motivation": motivation(meeting, user),
+        "target": daily_target(meeting, user, found),
+        "motivation": motivation(meeting, user, found),
     }
 
 
 def cards_for(user):
     """Upcoming meetings of every club the user belongs to, soonest first."""
-    found = _planned().filter(club__memberships__user=user).select_related("club")
-    return [card(meeting, user) for meeting in found.order_by("starts_at", "pk")]
+    meetings = list(
+        _planned().filter(club__memberships__user=user).select_related("club")
+        .order_by("starts_at", "pk")
+    )
+    records = _member_records([meeting.club_id for meeting in meetings], user)
+    return [
+        card(meeting, user, records.get(meeting.club_id, (None, None))) for meeting in meetings
+    ]

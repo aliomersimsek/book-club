@@ -74,6 +74,7 @@
       </label>
       <button class="btn">Yorumu kaydet</button>
     </div>
+    {% if item.review_hidden %}<p class="alert alert-warning">Bu yorum yönetici tarafından gizlendi; diğer okurlar göremez.</p>{% endif %}
     <p class="help">Herkese açık yorumlar, görünen adınla bu kitabı kütüphanesine ekleyen diğer okurlara gösterilir.</p>
   </form>
 </section>

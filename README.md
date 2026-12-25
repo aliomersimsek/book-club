@@ -92,3 +92,29 @@ dosyasını `.tools/` altına indirip çalıştır (Apple Silicon örneği):
 
 Gereksinimler: [docs/PROJE_PLANI.md](docs/PROJE_PLANI.md) · İlerleme:
 [docs/ILERLEME.md](docs/ILERLEME.md) · Kararlar: [docs/KARARLAR.md](docs/KARARLAR.md)
+
+## Yönetici paneli
+
+Adres: `/yonetim/`. Yalnızca yetkili hesaplar girer. Herkese açık yorumlar buradan gizlenir.
+Yetkili hesap oluşturmak (kullanıcı adını ve parolayı sen belirlersin):
+
+```bash
+DB_TARGET=migration uv run python manage.py createsuperuser
+```
+
+## Yedek
+
+Supabase ücretsiz planında otomatik yedek yoktur. Düzenli olarak elle al:
+
+```bash
+DB_TARGET=migration uv run python manage.py backup
+```
+
+Dosya `backups/` klasörüne yazılır (git'e girmez). E-posta adresleri ve parola özetleri içerir;
+güvenli bir yerde sakla. Yüklenen fotoğraflar (Supabase Storage) bu dosyada yoktur.
+Geri yükleme: boş bir veritabanında `migrate`, ardından `loaddata <dosya>`. Dolu veritabanına
+yükleme kayıtların üzerine yazar.
+
+## Hata izleme
+
+Ücretli bir hizmet yok. Sunucu hataları Vercel paneli > proje > Logs ekranında görünür.

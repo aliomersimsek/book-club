@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Gizlilik{% endblock %}
+{% block content %}
+<header>
+  <h1 class="page-title">Gizlilik ve KVKK aydınlatma metni</h1>
+  <p class="muted mt-1">Son güncelleme: 25 Aralık 2026</p>
+</header>
+
+<section class="card space-y-2">
+  <h2 class="section-title">Veri sorumlusu</h2>
+  <p>{{ controller|default:"[Veri sorumlusunun adı henüz girilmedi]" }}</p>
+  <p>İletişim: {{ contact|default:"[İletişim adresi henüz girilmedi]" }}</p>
+</section>
+
+<section class="card space-y-2">
+  <h2 class="section-title">Hangi verileri işliyoruz?</h2>
+  <ul class="list-disc space-y-1 pl-5">
+    <li>Hesap: kullanıcı adı, e-posta adresi ve parolanın geri döndürülemeyen özeti.</li>
+    <li>Profil: görünen ad, profil fotoğrafı, yıllık okuma hedefi.</li>
+    <li>Kütüphane: kitapların, okuma ilerlemen, puanların, yorumların ve eklediğin kapak fotoğrafları.</li>
+    <li>Kulüpler: üyelikler, davetler, kitap önerileri, puanlar, toplantılar ve bildirimler.</li>
+    <li>Güvenlik: deneme sayısını sınırlamak için IP adresi kısa süreliğine tutulur; barındırma hizmeti istek kayıtları tutar.</li>
+  </ul>
+  <p>Bu verileri yalnızca uygulamayı çalıştırmak ve hesabını korumak için işleriz (KVKK md. 5/2: sözleşmenin ifası ve meşru menfaat). Reklam veya izleme yapılmaz. Yalnızca oturum ve güvenlik (CSRF) çerezleri kullanılır.</p>
+</section>
+
+<section class="card space-y-2">
+  <h2 class="section-title">Kimler neyi görür?</h2>
+  <ul class="list-disc space-y-1 pl-5">
+    <li>Kütüphanen ve özel yorumların yalnızca sana görünür.</li>
+    <li>“Herkese açık” yaptığın yorum, görünen adınla, aynı kitabı ekleyen okurlara gösterilir.</li>
+    <li>Kulüp üyeleri adını, profil fotoğrafını ve katıldığın ortak kitaptaki yüzdeni görür.</li>
+    <li>Hizmetin yöneticisi, veritabanını işlettiği için kayıtlara teknik olarak erişebilir; herkese açık yorumları gizleyebilir.</li>
+  </ul>
+</section>
+
+<section class="card space-y-2">
+  <h2 class="section-title">Verilerin aktarıldığı hizmetler</h2>
+  <ul class="list-disc space-y-1 pl-5">
+    <li><strong>Vercel:</strong> uygulamanın barındırılması (sunucu bölgesi Frankfurt).</li>
+    <li><strong>Supabase:</strong> veritabanı ve yüklenen dosyalar.</li>
+    <li><strong>Google Books ve Open Library:</strong> arama yaptığında yazdığın kitap adı, yazar veya ISBN; filtre ve öneri için tür ve yazar adları gönderilir. Hesap bilgilerin gönderilmez.</li>
+    <li>Kapak görselleri tarayıcın tarafından doğrudan bu hizmetlerden yüklenir; IP adresini görebilirler.</li>
+    <li>Parola sıfırlama e-postası gönderilirken e-posta adresin e-posta sağlayıcısına iletilir.</li>
+  </ul>
+  <p>Bu hizmetlerin sunucuları yurt dışındadır; yukarıdaki veriler yurt dışına aktarılır.</p>
+  <p>Barkod ve QR okuma tarayıcında yapılır; kamera görüntüsü sunucuya gönderilmez.</p>
+</section>
+
+<section class="card space-y-2">
+  <h2 class="section-title">Saklama ve silme</h2>
+  <p>Verilerin, hesabın açık olduğu sürece saklanır. <strong>Profil → Hesabı sil</strong> ile hesabın, kütüphanen, puanların, yorumların, ilerleme geçmişin ve profil fotoğrafın silinir. Bir kulübün yöneticisiysen önce yöneticiliği devretmen veya kulübü silmen gerekir.</p>
+  <p>Ortak katalogdaki kitap bilgileri kalır. Elle eklediğin bir kitabı başkaları da kullanıyorsa kayıt onlara devredilir. Alınmış veritabanı yedeklerindeki kopyalar, yedek silinene kadar durur.</p>
+</section>
+
+<section class="card space-y-2">
+  <h2 class="section-title">Hakların</h2>
+  <p>KVKK’nın 11. maddesi uyarınca verilerinin işlenip işlenmediğini öğrenebilir, bilgi isteyebilir, düzeltilmesini veya silinmesini isteyebilir, aktarıldığı kişileri öğrenebilir, işlemeye itiraz edebilir ve zarara uğradıysan giderilmesini isteyebilirsin. Başvurunu yukarıdaki iletişim adresine gönder.</p>
+</section>
+{% endblock %}

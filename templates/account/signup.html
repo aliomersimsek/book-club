@@ -12,6 +12,7 @@
   {% for field in form.hidden_fields %}{{ field }}{% endfor %}
   {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
   <button class="btn w-full">Hesap oluştur</button>
+  <p class="help text-center">Kayıt olmadan önce <a class="link" href="{% url 'privacy' %}">gizlilik metnini</a> oku.</p>
 </form>
 <p class="text-center text-sm">Zaten hesabın var mı? <a class="link" href="{% url 'account_login' %}">Giriş yap</a></p>
 {% endblock %}

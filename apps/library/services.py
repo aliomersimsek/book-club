@@ -143,7 +143,8 @@ def public_reviews(user_book):
     """Other readers' public reviews of the same book. Private ones are never returned."""
     return (
         UserBook.objects.filter(
-            book=user_book.book_id, review_visibility=UserBook.Visibility.PUBLIC
+            book=user_book.book_id, review_visibility=UserBook.Visibility.PUBLIC,
+            review_hidden=False,
         )
         .exclude(user=user_book.user_id)
         .exclude(review="")
