@@ -91,7 +91,7 @@ def delete_unused_own_books(user_books_qs):
 # --- search and import ------------------------------------------------------
 
 
-def _check_limit(user):
+def check_search_limit(user):
     for seconds, limit in ((60, SEARCHES_PER_MINUTE), (60 * 60 * 24, SEARCHES_PER_DAY)):
         key = f"book-search:{user.pk}:{seconds}:{int(time.time() // seconds)}"
         # Not cache.incr(): the database backend would reset the expiry to its default.
@@ -105,7 +105,7 @@ def _result_key(source, source_id):
     return f"book-result:{hashlib.sha256(f'{source}:{source_id}'.encode()).hexdigest()}"
 
 
-def _ask(client, query, isbn, language):
+def cached_search(client, query, isbn="", language=""):
     """Search one source, reusing a recent identical answer."""
     raw = json.dumps([client.NAME, normalize(query), isbn, language])
     key = f"book-search-cache:{hashlib.sha256(raw.encode()).hexdigest()}"
@@ -136,12 +136,12 @@ def search_books(user, query, language=""):
     results = SearchResults(isbn=isbn, local=_local_search(user, query, isbn, language))
     if isbn and results.local:
         return results
-    _check_limit(user)
+    check_search_limit(user)
     known_isbns = {book.isbn13 for book in results.local if book.isbn13}
     known_ids = {(book.source, book.source_id) for book in results.local if book.source_id}
     for client in (google_books, open_library):
         try:
-            books = _ask(client, query, isbn, language)
+            books = cached_search(client, query, isbn, language)
         except SourceError as error:
             results.errors.append(str(error))
             continue

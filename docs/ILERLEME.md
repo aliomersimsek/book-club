@@ -8,7 +8,7 @@
 | 1 | Altyapı ve giriş | Google hariç tamamlandı ve yayında doğrulandı |
 | 2 | Katalog ve kütüphane | Yayında, kullanıcı denedi; Google Books canlı denemesi bekliyor |
 | 3 | Barkod ve QR | Yayında, kullanıcı telefonda denedi |
-| 4 | Yapay zekâ asistanı | Başlamadı |
+| 4 | Keşfet (yapay zekâsız) | Yerelde uygulandı; yayın bekliyor |
 | 5 | Kitap kulübü | Başlamadı |
 | 6 | Toplantı ve hatırlatma | Başlamadı |
 | 7 | İstatistik ve rozet | Başlamadı |
@@ -51,13 +51,12 @@ Doğrulama (2026-12-25): 111 test (SQLite) geçti, `ruff` temiz; veritabanı de�
 Yayın (2026-12-25): deploy başarılı. Kullanıcı yayında telefonda barkodun okunduğunu bildirdi; hangi telefon ve tarayıcıyla denediği belirtilmediği için Android Chrome ve iOS Safari kriteri işaretlenmedi.
 
 ### Faz 4
-Ücretli Claude API gerektirir; kullanıcı ücretli bir şey istemediği için yapılıp yapılmayacağı karar bekliyor.
+- [x] "Bilim kurgu, Türkçe, en çok 300 sayfa" filtresi yalnızca uyan kitapları döndürüyor.
+- [x] Öneriler kütüphanedeki kitapları içermiyor. (Farklı adlı çeviriler tanınmaz.)
+- [x] Open Library yanıt vermezse sayfa açılıyor, katalogdan gelenler görünüyor.
+- [x] En çok eklenenlerde kişisel bilgi ve elle eklenen kitap görünmüyor.
 
-- [ ] Kota dolunca anlaşılır mesaj çıkıyor.
-- [ ] "300 sayfadan kısa, Türkçe bilim kurgu öner" isteği filtreye uygun ve katalogda bulunan kitaplar döndürüyor.
-- [ ] Popüler listede kaynak ve tarih görünüyor.
-- [ ] Öneriler kütüphanedeki kitapları içermiyor.
-- [ ] `AI_ENABLED=false` iken uygulama çalışıyor.
+Doğrulama (2026-12-25): 122 test (SQLite) geçti, `ruff` temiz; veritabanı değişikliği yok. Tarayıcıda 360 px genişlikte filtre ve gerçek Open Library ile öneri denendi. Doğrulanmadı: yayın, gerçek telefon.
 
 ### Faz 5
 - [ ] Davet bağlantısı süre dolunca veya iptal edilince çalışmıyor.

@@ -4,7 +4,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
-from apps.assistant.sample_data import POPULAR, RECOMMENDATIONS
+from apps.assistant import services as discovery
 from apps.catalog import services as catalog
 from apps.catalog.forms import ManualBookForm, PickForm, SearchForm
 from apps.catalog.isbn import extract_isbn
@@ -33,8 +33,7 @@ def home(request):
     return render(request, "library/home.html", {
         "reading": services.shelf(request.user, UserBook.Status.READING),
         "meeting": MEETING,
-        "recommendations": RECOMMENDATIONS[:2],
-        "popular": POPULAR[:3],
+        "most_added": discovery.most_added()[:3],
     })
 
 

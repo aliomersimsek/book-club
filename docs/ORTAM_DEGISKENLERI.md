@@ -86,4 +86,3 @@ Vercel'de farklı olanlar: `DJANGO_DEBUG` boş, `DJANGO_SECRET_KEY` yeni üretil
 3. **API restrictions > Restrict key**: yalnızca Books API. **Application restrictions: None** (istek sunucudan gider).
 4. Değeri `GOOGLE_BOOKS_API_KEY` olarak yaz.
 
-`ANTHROPIC_API_KEY` ve diğer yapay zekâ değişkenleri Faz 4'te (ücretli; henüz gerekmiyor).

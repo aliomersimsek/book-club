@@ -38,7 +38,7 @@
       <li><a href="{% url 'library' %}" class="block py-4 {% if page == 'library' or page == 'book_detail' %}text-emerald-800 font-bold{% else %}text-stone-600{% endif %}" {% if page == 'library' %}aria-current="page"{% endif %}>Kütüphane</a></li>
       <li><a href="{% url 'add_book' %}" class="block py-4 {% if page == 'add_book' %}text-emerald-800 font-bold{% else %}text-stone-600{% endif %}" {% if page == 'add_book' %}aria-current="page"{% endif %}>Ekle</a></li>
       <li><a href="{% url 'clubs' %}" class="block py-4 {% if page == 'clubs' or page == 'club_detail' %}text-emerald-800 font-bold{% else %}text-stone-600{% endif %}" {% if page == 'clubs' %}aria-current="page"{% endif %}>Kulüpler</a></li>
-      <li><a href="{% url 'assistant' %}" class="block py-4 {% if page == 'assistant' %}text-emerald-800 font-bold{% else %}text-stone-600{% endif %}" {% if page == 'assistant' %}aria-current="page"{% endif %}>Asistan</a></li>
+      <li><a href="{% url 'discover' %}" class="block py-4 {% if page == 'discover' %}text-emerald-800 font-bold{% else %}text-stone-600{% endif %}" {% if page == 'discover' %}aria-current="page"{% endif %}>Keşfet</a></li>
     </ul>
   </nav>
   {% endwith %}

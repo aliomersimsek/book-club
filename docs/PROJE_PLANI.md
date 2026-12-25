@@ -2,7 +2,7 @@
 
 Bu dosya projenin tek gereksinim kaynağıdır. Claude Code bunu proje kökünde okur ve işi faz faz yürütür. "Kitaplık" geçici addır; ad tek bir ayardan (`APP_NAME`) gelsin.
 
-**İçindekiler:** 1 Çalışma kuralları · 2 Ürün özeti · 3 Teknoloji · 4 Mimari · 5 Veri modeli · 6 Özellikler · 7 Yapay zekâ · 8 Ekranlar · 9 Güvenlik · 10 Fazlar · 11 Ortam değişkenleri · 12 Kullanıcının yapacakları · 13 Kapsam dışı
+**İçindekiler:** 1 Çalışma kuralları · 2 Ürün özeti · 3 Teknoloji · 4 Mimari · 5 Veri modeli · 6 Özellikler · 7 Keşfet · 8 Ekranlar · 9 Güvenlik · 10 Fazlar · 11 Ortam değişkenleri · 12 Kullanıcının yapacakları · 13 Kapsam dışı
 
 ---
 
@@ -26,14 +26,14 @@ Bu dosya projenin tek gereksinim kaynağıdır. Claude Code bunu proje kökünde
 
 ## 2. Ürün özeti
 
-Kullanıcıların okudukları kitapları takip ettiği, yapay zekâdan öneri aldığı ve arkadaşlarıyla kitap kulübü yürüttüğü, mobil öncelikli bir web uygulaması.
+Kullanıcıların okudukları kitapları takip ettiği, kendine kitap önerisi aldığı ve arkadaşlarıyla kitap kulübü yürüttüğü, mobil öncelikli bir web uygulaması.
 
 | Modül | Kullanıcının yapabildiği |
 |---|---|
 | Hesap | Kullanıcı adı + şifre veya Google ile giriş |
 | Kütüphane | Dört sekmede kitap takibi, puan, yorum, okuma tarihi, sayfa ilerlemesi |
 | Hızlı ekleme | Barkod/QR tarama, arama, elle giriş |
-| Yapay zekâ asistanı | Güncel popüler kitaplar, filtreli arama, kişisel öneri |
+| Keşfet | Katalogda filtre, basit öneri, en çok eklenenler |
 | Kitap kulübü | Davet, ortak kitap, üye ilerlemesi, öneri ve puanlama |
 | Toplantı | Tarih belirleme, yaklaşınca hatırlatma ve motivasyon mesajı |
 | İstatistik ve rozet | Okuma istatistikleri, otomatik kazanılan rozetler |
@@ -50,7 +50,6 @@ Kullanıcıların okudukları kitapları takip ettiği, yapay zekâdan öneri al
 | Dosya | Supabase Storage (S3 uyumlu) + `django-storages` | Elle eklenen kapaklar ve avatarlar |
 | Kimlik | `django-allauth` | Supabase Auth **kullanılmıyor**; iki ayrı kullanıcı tablosu oluşmasın |
 | Kitap verisi | Google Books API, yedek: Open Library | Google Books anahtarı gerekir |
-| Yapay zekâ | Claude API, resmî `anthropic` Python SDK | Yalnızca sunucudan çağrılır |
 | Barkod | Tarayıcıda çalışan, bakımı süren bir ZXing tabanlı kütüphane | iOS Safari desteği şart; yalnızca `BarcodeDetector` API'sine güvenme |
 | Grafik | Chart.js | |
 | Test / kalite | pytest-django, ruff | Dış servisler testte taklit edilir |
@@ -76,7 +75,7 @@ kitaplik/
 │   ├── accounts/      # profil, allauth uyarlamaları
 │   ├── catalog/       # Book, Author, Genre, dış kaynak istemcileri
 │   ├── library/       # UserBook, ilerleme, yorum, puan
-│   ├── assistant/     # Claude servis katmanı, sohbet, öneri, kota
+│   ├── assistant/     # Keşfet: filtre, öneri, en çok eklenenler
 │   ├── clubs/         # kulüp, davet, ortak okuma, öneri, toplantı
 │   ├── notifications/ # uygulama içi bildirim, e-posta, cron uçları
 │   └── stats/         # istatistik, rozet
@@ -89,7 +88,7 @@ kitaplik/
 ### Vercel
 - Vercel `manage.py` dosyasını bulup giriş noktasını ayarlardan okur. Yalnızca `WSGI_APPLICATION` tanımla.
 - `STATIC_ROOT` ayarlıysa `collectstatic` derlemede otomatik çalışır; ayrıca çağırma.
-- `vercel.json` içinde `functions` altında `config/wsgi.py` için `maxDuration: 60` ayarla. Claude çağrılarının zaman aşımı bundan kısa olsun (45 sn).
+- `vercel.json` içinde `functions` altında `config/wsgi.py` için `maxDuration: 60` ayarla.
 - Dosya sistemi kalıcı değildir. Yüklenen dosyayı diske yazma; sürekli çalışan işçi veya bellek içi önbelleğe güvenme.
 - Fotoğrafları tarayıcıda küçült (uzun kenar en fazla 1600 px, JPEG, hedef 1 MB altı). İstek gövdesi sınırlıdır.
 - Fonksiyon bölgesini Supabase projesinin bölgesine yakın seç.
@@ -197,7 +196,7 @@ Aynı kitap zaten kütüphanedeyse yeni kayıt açılmaz; mevcut kayıt gösteri
 - Sahip tarih, saat, yer veya bağlantı belirler; değişiklik ve iptalde üyelere bildirim gider.
 - Hatırlatma 7 gün, 3 gün, 1 gün kala ve toplantı günü gönderilir: uygulama içi bildirim ve (açıksa) e-posta. Ayrıca ana sayfada geri sayım gösterilir.
 - Mesaj üyenin durumuna göre motive eder: kalan sayfa ve günden günlük hedef hesaplanır ("Günde 18 sayfayla toplantıya yetişirsin"). Geride kalanı utandıran dil kullanılmaz; bitiren tebrik edilir.
-- Günlük hedef kodda hesaplanır. Faz 6'da cümleler hazır bir havuzdan (en az 30 Türkçe cümle) seçilir. Claude ile kişiselleştirme isteğe bağlıdır; hata olursa havuza dönülür.
+- Günlük hedef kodda hesaplanır. Faz 6'da cümleler hazır bir havuzdan (en az 30 Türkçe cümle) seçilir.
 - Zamanlama: `vercel.json` içindeki günlük cron, `/cron/daily/` ucunu çağırır (Hobby planda günde bir kez, belirtilen saat dilimi içinde). Vercel cron'u eski özellik sayıp Schedules'a geçiriyor; uygulama sırasında dokümana bak ve kararı yaz. Uç, iş mantığını bir servise bırakır; tetikleyici sonradan değişebilsin.
 - Uç, `Authorization: Bearer <CRON_SECRET>` başlığını doğrular. İki kez çalışsa bile `dedupe_key` sayesinde aynı hatırlatma tekrar gitmez. Bir gün atlanırsa yalnızca en güncel hatırlatma gönderilir. Tarih değişirse hatırlatmalar yeni tarihe göre yeniden hesaplanır.
 
@@ -225,47 +224,27 @@ Rozetler ilgili olaydan sonra kontrol edilir, bir kez kazanılır ve geri alınm
 
 ---
 
-## 7. Yapay zekâ (Claude API)
+## 7. Keşfet (yapay zekâsız)
 
-### Modeller
-Model adları ortam değişkeninden okunur, koda gömülmez.
+Yapay zekâ asistanı, Claude API ve güncel çok satan listeleri projeden çıkarıldı: ücretli servis kullanılmaz.
 
-| İş | Önerilen model | Fiyat (1M token, girdi / çıktı) |
-|---|---|---|
-| Asistan, öneri, popüler liste | `claude-sonnet-5-6` | 2 $ / 10 $ |
-| Motivasyon cümlesi | `claude-haiku-5-5` | 0,10 $ / 0,50 $'dan başlayan |
-
-Web araması ayrıca ücretlidir (1.000 arama yaklaşık 10 $). Fiyatlar Aralık 2026 itibarıyladır; kesin değer için resmî fiyat sayfasına bak.
-
-### Servis katmanı
-Tüm çağrılar `assistant/claude_client.py` üzerinden yapılır: zaman aşımı, sınırlı yeniden deneme, kota kontrolü, kullanım kaydı ve anlaşılır Türkçe hata mesajı burada toplanır. Sonnet 5.6'da düşünme hep açıktır; `max_tokens` değerini buna yer bırakacak şekilde seç, parametreleri dokümandan doğrula. Yapılandırılmış yanıtları şemayla iste ve sunucuda doğrula.
-
-### Asistan
-Claude'a verilecek araçlar:
-- `search_books`: metin, yazar, tür, dil, yıl aralığı, sayfa aralığı.
-- `get_popular_books`: tür ve dil filtresiyle kayıtlı popüler listeler.
-- `get_my_library`: oturumdaki kullanıcının kütüphane özeti. Kullanıcı kimliği sunucudan gelir, modelden **alınmaz**.
-
-Yanıttaki kitaplar kart olarak çıkar; "Kütüphaneme ekle" düğmesini kullanıcı basar, model kendisi ekleme yapmaz. Tek istekte en fazla 4 araç turu olur. Sohbetin yanında yapay zekâsız çalışan klasik filtre formu da bulunur (tür, dil, yazar, yıl, sayfa).
-
-### Popüler kitaplar
-Google Books'ta "güncel popüler" listesi yoktur. Bu yüzden günlük cron, listesi 7 günden eskiyse Claude'un web arama aracıyla güncel çok satan listelerini (Türkiye ve dünya) bulur, kitapları katalogla eşler ve `PopularList` olarak kaydeder. Tüm kullanıcılar aynı kaydı görür; her ziyarette arama yapılmaz. Ekranda kaynak adı, bağlantı ve güncellenme tarihi gösterilir. Yenileme başarısızsa eski liste tarihiyle kalır. Web araması Claude Console'da etkin olmalıdır.
+### Filtre
+Tür, dil, yazar, yıl aralığı ve en çok sayfa ile katalogda arar. Bilgisi eksik kitap, o filtre seçilince listeye girmez.
 
 ### Öneri
-- İki mod: **okuduklarıma göre** (biten kitaplar ve puanlar) ve **kütüphanemdeki türlere göre** (tüm raflar).
-- Modele kısa özet gider: en çok 40 kitap (ad, yazar, tür, puan) ve tür dağılımı. Yorum metni, e-posta ve kullanıcı adı gönderilmez.
-- 5 öneri ve her birine bir cümlelik gerekçe istenir. Kütüphanede olanlar ve "ilgilenmiyorum" denenler elenir.
-- **Her öneri katalogda doğrulanır; bulunamayan kitap gösterilmez.** Böylece uydurma kitap engellenir.
-- Üçten az kitabı olan kullanıcıya önce birkaç tür seçtirilir. Sonuç saklanır; "Yenile" denince yeniden üretilir.
+- İki mod: **okuduklarıma göre** (yüksek puanlanan yazar ve türler) ve **kütüphaneme göre** (tüm rafların tür dağılımı).
+- En fazla 5 kitap, her birine bir cümlelik gerekçe. Kütüphanedekiler gösterilmez.
+- Adaylar katalogdan ve Open Library'den gelir; dışarıya yalnızca yazar veya tür adı gider.
+- Üçten az kitabı olan kullanıcıya önce tür seçtirilir.
 
-### Kota ve kapatma
-Kullanıcı başına günlük sınır (ayarlanabilir): 20 asistan mesajı, 5 öneri yenileme. Ayrıca tüm uygulama için günlük üst sınır bulunur. `AI_ENABLED=false` olunca uygulamanın geri kalanı sorunsuz çalışır.
+### En çok eklenenler
+Ortak katalogdaki, en az 3 kişinin kütüphanesinde olan kitaplar. İsim ve elle eklenen kitap gösterilmez.
 
 ---
 
 ## 8. Ekranlar
 
-Mobil öncelikli (360 px'den başlayarak). Mobilde alt menü: **Ana sayfa, Kütüphane, Ekle, Kulüpler, Asistan**. Profil sağ üsttedir.
+Mobil öncelikli (360 px'den başlayarak). Mobilde alt menü: **Ana sayfa, Kütüphane, Ekle, Kulüpler, Keşfet**. Profil sağ üsttedir.
 
 | Ekran | İçerik |
 |---|---|
@@ -274,7 +253,7 @@ Mobil öncelikli (360 px'den başlayarak). Mobilde alt menü: **Ana sayfa, Küt�
 | Kütüphane | Dört sekme, arama, filtre, sıralama |
 | Kitap detayı | Bilgiler, durum, ilerleme, puan, yorum, okuma ayı/yılı, herkese açık yorumlar |
 | Kitap ekle | Barkod/QR, arama, elle giriş |
-| Keşfet / Asistan | Sohbet, filtre formu, popüler listeler, öneriler |
+| Keşfet | Filtre formu, öneriler, en çok eklenenler |
 | Kulüpler | Kulüp listesi, kulüp kurma, davetler |
 | Kulüp detayı | Ortak kitap, ilerleme panosu, toplantı, öneriler, üyeler |
 | İstatistik | Yıl seçimi, grafikler, hedef |
@@ -288,12 +267,12 @@ Her listede boş durum, yükleniyor ve hata görünümü olsun. Grafikler sayıs
 ## 9. Güvenlik ve gizlilik
 
 - Her sorgu oturumdaki kullanıcıyla veya kulüp üyeliğiyle sınırlanır. Başkasının kaydına erişim 404 döner; bunun için test yazılır.
-- `ANTHROPIC_API_KEY` ve diğer anahtarlar tarayıcıya gitmez, loglanmaz. `.env*` dosyaları (`.env.example` hariç) `.gitignore` içindedir.
+- API anahtarları tarayıcıya gitmez, loglanmaz. `.env*` dosyaları (`.env.example` hariç) `.gitignore` içindedir.
 - Kitap açıklaması, yorum, web sonucu ve fotoğraftaki yazılar modele **veri** olarak verilir; içlerindeki talimatlar uygulanmaz. Model çıktısı HTML olarak güvenilir sayılmaz, kaçışlanır.
 - Yüklemede tür, boyut ve gerçek görüntü içeriği denetlenir; konum bilgisi (EXIF) silinir.
 - Üretimde: `DEBUG=False`, HTTPS, güvenli çerez, CSRF, dar `ALLOWED_HOSTS`, güvenlik başlıkları.
 - Herkese açık yorumlar yönetici panelinden gizlenebilir.
-- Hesap silinince kişisel veriler silinir. Yayından önce gizlilik/KVKK metni hazırlanır; kitap listesi özetinin Claude API'ye gönderildiği belirtilir. Metni kullanıcı veya hukukçusu onaylar.
+- Hesap silinince kişisel veriler silinir. Yayından önce gizlilik/KVKK metni hazırlanır; öneri için yazar ve tür adlarının Open Library'ye gönderildiği belirtilir. Metni kullanıcı veya hukukçusu onaylar.
 
 ---
 
@@ -346,15 +325,14 @@ Her listede boş durum, yükleniyor ve hata görünümü olsun. Grafikler sayıs
 - [ ] Gerçek kitap barkodu Android Chrome ve iOS Safari'de okunuyor (cihaz testini kullanıcı yapar).
 - [ ] Kamera izni yokken diğer yollar kullanılabiliyor.
 
-### Faz 4: Yapay zekâ asistanı
-- Claude servis katmanı, kota, sohbet, araçlar, popüler liste yenileme, iki modlu öneri, kullanım kaydı.
-- [ ] Kota dolunca anlaşılır mesaj çıkıyor.
+### Faz 4: Keşfet
+- Filtre, basit öneri, en çok eklenenler.
 
 **Kabul kriterleri**
-- [ ] "300 sayfadan kısa, Türkçe bilim kurgu öner" isteği filtreye uygun ve katalogda bulunan kitaplar döndürüyor.
-- [ ] Popüler listede kaynak ve tarih görünüyor.
+- [ ] "Bilim kurgu, Türkçe, en çok 300 sayfa" filtresi yalnızca uyan kitapları döndürüyor.
 - [ ] Öneriler kütüphanedeki kitapları içermiyor.
-- [ ] `AI_ENABLED=false` iken uygulama çalışıyor.
+- [ ] Open Library yanıt vermezse sayfa açılıyor, katalogdan gelenler görünüyor.
+- [ ] En çok eklenenlerde kişisel bilgi ve elle eklenen kitap görünmüyor.
 
 ### Faz 5: Kitap kulübü
 - Kulüp, davet, üyelik, ortak kitap, ilerleme panosu, öneri ve puanlama, uygulama içi bildirim.
@@ -407,8 +385,6 @@ Her listede boş durum, yükleniyor ve hata görünümü olsun. Grafikler sayıs
 | `SUPABASE_S3_ENDPOINT`, `SUPABASE_S3_REGION`, `SUPABASE_S3_ACCESS_KEY`, `SUPABASE_S3_SECRET_KEY`, `SUPABASE_BUCKET` | 1 | Dosya depolama |
 | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | 1 | SMTP: şifre sıfırlama, hatırlatma |
 | `GOOGLE_BOOKS_API_KEY` | 2 | Kitap arama |
-| `ANTHROPIC_API_KEY` | 4 | Claude API anahtarı (uygulama sahibinin) |
-| `AI_ENABLED`, `CLAUDE_MODEL_MAIN`, `CLAUDE_MODEL_FAST`, `AI_DAILY_GLOBAL_LIMIT` | 4 | Yapay zekâ ayarları |
 | `CRON_SECRET` | 4 | Günlük görev ucu |
 
 Üretim, önizleme ve yerel ortam ayrı değerler kullansın; önizleme yayını üretim veritabanına bağlanmasın.
@@ -422,7 +398,6 @@ Claude Code ilgili faz başlarken bu adımları hatırlatır ve hazır olmasın�
 - **Faz 1:** Supabase projesi, Vercel hesabı ve GitHub deposu; Google Cloud'da OAuth istemcisi (yerel ve yayın dönüş adresleri); SMTP hizmeti.
 - **Faz 2:** Google Cloud'da Books API'yi açıp anahtar oluşturma.
 - **Faz 3:** Gerçek telefonlarda tarama testi.
-- **Faz 4:** Claude Console'da API anahtarı, aylık harcama sınırı ve web aramasını etkinleştirme.
 - **Faz 8:** Alan adı, gizlilik/KVKK metni onayı. Vercel Hobby planı yalnızca kişisel ve ticari olmayan kullanım içindir; ticari yayında Pro gerekir.
 
 ---

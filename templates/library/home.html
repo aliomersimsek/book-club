@@ -25,19 +25,19 @@
 </section>
 
 <section class="card space-y-2">
-  <div class="flex items-center justify-between gap-2"><h2 class="font-semibold">Sana öneriler</h2>{% include "_sample_badge.html" %}</div>
-  <ul class="space-y-2">
-    {% for book in recommendations %}<li><p class="text-sm font-semibold">{{ book.title }} <span class="muted">· {{ book.author }}</span></p><p class="muted">{{ book.reason }}</p></li>{% endfor %}
-  </ul>
-  <a class="link text-sm" href="{% url 'assistant' %}">Tümünü gör</a>
+  <h2 class="font-semibold">Ne okusam?</h2>
+  <p class="muted">Kütüphanene göre öneri al veya katalogda filtreyle ara.</p>
+  <a class="link text-sm" href="{% url 'discover' %}">Keşfet'e git</a>
 </section>
 
+{% if most_added %}
 <section class="card space-y-2">
-  <div class="flex items-center justify-between gap-2"><h2 class="font-semibold">Popülerler</h2>{% include "_sample_badge.html" %}</div>
+  <h2 class="font-semibold">En çok eklenenler</h2>
   <ol class="space-y-1 text-sm">
-    {% for book in popular %}<li>{{ book.rank }}. {{ book.title }} <span class="muted">· {{ book.author }}</span></li>{% endfor %}
+    {% for book in most_added %}<li>{{ forloop.counter }}. {{ book.title }} <span class="muted">· {{ book.author_names }}</span></li>{% endfor %}
   </ol>
 </section>
+{% endif %}
 
 <p><a class="link" href="{% url 'stats' %}">İstatistiklerim</a></p>
 {% endblock %}

@@ -3,7 +3,8 @@
   <div class="min-w-0 flex-1 space-y-1">
     <p class="text-sm font-semibold break-words">{{ book.title }}</p>
     <p class="muted break-words">{{ authors|default:"Yazar bilinmiyor" }}</p>
-    <p class="muted">{% if book.published_year %}{{ book.published_year }}{% endif %}{% if book.page_count %} · {{ book.page_count }} sayfa{% endif %}{% if book.publisher %} · {{ book.publisher }}{% endif %}</p>
+    <p class="muted">{% if book.published_year %}{{ book.published_year }}{% endif %}{% if book.page_count %}{% if book.published_year %} · {% endif %}{{ book.page_count }} sayfa{% endif %}{% if book.publisher %}{% if book.published_year or book.page_count %} · {% endif %}{{ book.publisher }}{% endif %}</p>
+    {% if reason %}<p class="text-sm">{{ reason }}</p>{% endif %}
     {% if info_url %}<p class="text-sm"><a class="link" href="{{ info_url }}" target="_blank" rel="noopener noreferrer">{% if source == "google" %}Google Books'ta gör{% else %}Open Library'de gör{% endif %}</a></p>{% endif %}
     <form method="post" action="{% url 'pick_book' %}" class="flex items-end gap-2">
       {% csrf_token %}

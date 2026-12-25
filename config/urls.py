@@ -9,7 +9,7 @@ urlpatterns = [
     path("accounts/", include("allauth.urls")),
     path("", include("apps.accounts.urls")),
     path("", include("apps.library.urls")),
-    path("asistan/", include("apps.assistant.urls")),
+    path("kesfet/", include("apps.assistant.urls")),
     path("kulupler/", include("apps.clubs.urls")),
     path("bildirimler/", include("apps.notifications.urls")),
     path("istatistik/", include("apps.stats.urls")),

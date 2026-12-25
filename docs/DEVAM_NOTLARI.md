@@ -39,4 +39,4 @@ Kalanlar:
 
 Barkod ve QR yerelde uygulandı; kapak tanıma projeden çıkarıldı. Yayında; kullanıcı telefonda barkod okuttu (telefon ve tarayıcı belirtilmedi).
 
-Karar bekleyen: Faz 4 (yapay zekâ asistanı) ücretli Claude API istiyor; kullanıcı ücretli bir şey istemiyor.
+Faz 4 yapay zekâsız Keşfet olarak yerelde uygulandı; yayın bekliyor.

@@ -37,7 +37,7 @@ def test_other_users_books_are_not_listed(client, user, other, make_item):
         assert "Gizli Kitap" not in client.get(url).content.decode()
 
 
-@pytest.mark.parametrize("name", ["home", "library", "add_book", "assistant", "clubs",
+@pytest.mark.parametrize("name", ["home", "library", "add_book", "discover", "clubs",
                                   "club_detail", "notifications", "stats", "profile"])
 def test_screens_need_login_and_render(client, user, name):
     response = client.get(reverse(name))

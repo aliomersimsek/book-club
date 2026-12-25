@@ -34,3 +34,6 @@
 | 2026-12-25 | Barkod için `barcode-detector` 3.2.6 ve `zxing-wasm` 3.1.9 (MIT) `static/vendor` altından sunulur; çözümleme tarayıcıda yapılır. | iOS Safari'de `BarcodeDetector` güvenilir değil; dış sunucuya istek gitmez. |
 | 2026-12-25 | Okunan kod sunucuya POST ile gider, yalnızca ISBN ayıklanır. | QR içeriği kişisel olabilir; adres çubuğuna ve loglara yazılmasın. |
 | 2026-12-25 | Bitmiş kitap, sayfa sayısı bilinmese de %100 gösterilir (kütüphane listesinde de). | Kullanıcı isteği. |
+| 2026-12-25 | Yapay zekâ asistanı çıkarıldı; yerine yapay zekâsız Keşfet (filtre, öneri, en çok eklenenler). Adres `/kesfet/`. | Kullanıcı ücretli servis istemiyor; planı onayladı. |
+| 2026-12-25 | Önerilerde Google Books değil Open Library kullanılır. | Google şartları sonuçların süzülmesine izin vermiyor. |
+| 2026-12-25 | En çok eklenenler için alt sınır 3 okur. | Az kullanıcıda kimin ne okuduğu anlaşılmasın. |

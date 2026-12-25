@@ -1,46 +1,66 @@
 {% extends "base.html" %}
-{% block title %}Keşfet ve Asistan{% endblock %}
+{% block title %}Keşfet{% endblock %}
 {% block content %}
-<div class="flex items-center justify-between gap-2"><h1 class="text-2xl font-bold">Asistan</h1>{% include "_sample_badge.html" %}</div>
+<h1 class="text-2xl font-bold">Keşfet</h1>
 
-<section class="card space-y-3">
-  <h2 class="font-semibold">Sohbet</h2>
-  <ul class="space-y-2">
-    {% for message in chat %}
-    <li class="max-w-[85%] rounded-xl px-3 py-2 text-sm {% if message.role == 'user' %}ml-auto bg-emerald-700 text-white{% else %}bg-stone-100{% endif %}">{{ message.content }}</li>
-    {% endfor %}
-  </ul>
-  <div class="rounded-lg border border-stone-200 p-3">
-    <p class="text-sm font-semibold">{{ chat_book.title }}</p>
-    <p class="muted">{{ chat_book.author }} · {{ chat_book.pages }} sayfa</p>
-    <button type="button" class="btn-secondary mt-2" disabled>Kütüphaneme ekle</button>
-  </div>
-  <label class="block">Mesajın<input type="text" disabled placeholder="Sohbet Faz 4'te açılacak"></label>
-</section>
-
-<section class="card grid grid-cols-2 gap-2">
+<form method="get" action="{% url 'discover' %}#sonuclar" class="card grid grid-cols-2 gap-2" novalidate>
   <h2 class="col-span-2 font-semibold">Filtreyle ara</h2>
-  <label>Tür<select>{% for g in genres %}<option>{{ g.name_tr }}</option>{% endfor %}</select></label>
-  <label>Dil<select><option>Türkçe</option><option>İngilizce</option></select></label>
-  <label class="col-span-2">Yazar<input type="text"></label>
-  <label>Yıl (en az)<input type="number"></label>
-  <label>Sayfa (en çok)<input type="number"></label>
-  <button type="button" class="btn col-span-2" disabled>Ara (Faz 4'te)</button>
-</section>
+  <input type="hidden" name="ara" value="1">
+  <div>{{ form.genre.label_tag }}{{ form.genre }}</div>
+  <div>{{ form.language.label_tag }}{{ form.language }}</div>
+  <div class="col-span-2">{{ form.author.label_tag }}{{ form.author }}</div>
+  <div>{{ form.year_from.label_tag }}{{ form.year_from }}{{ form.year_from.errors }}</div>
+  <div>{{ form.year_to.label_tag }}{{ form.year_to }}{{ form.year_to.errors }}</div>
+  <div class="col-span-2">{{ form.max_pages.label_tag }}{{ form.max_pages }}{{ form.max_pages.errors }}</div>
+  <button class="btn col-span-2">Ara</button>
+  <p class="muted col-span-2">Uygulamanın kataloğunda arar.</p>
+</form>
 
-<section class="card space-y-2">
-  <h2 class="font-semibold">Öneriler</h2>
-  <div class="grid grid-cols-2 gap-2"><button type="button" class="btn-secondary" disabled>Okuduklarıma göre</button><button type="button" class="btn-secondary" disabled>Kütüphaneme göre</button></div>
+{% if matches is not None %}
+<section class="space-y-2" id="sonuclar">
+  <h2 class="font-semibold">Sonuçlar</h2>
   <ul class="space-y-2">
-    {% for book in recommendations %}<li><p class="text-sm font-semibold">{{ book.title }} <span class="muted">· {{ book.author }}</span></p><p class="muted">{{ book.reason }}</p></li>{% empty %}<li class="empty">Henüz öneri yok.</li>{% endfor %}
+    {% for book in matches %}
+    {% include "catalog/_result.html" with source="local" source_id=book.pk authors=book.author_names cover=book.cover info_url="" reason="" %}
+    {% empty %}<li class="empty">Katalogda bu filtrelere uyan kitap yok.</li>{% endfor %}
   </ul>
+  <p class="text-sm"><a class="link" href="{% url 'add_book' %}">Aramayı internette sürdür</a></p>
+</section>
+{% endif %}
+
+<section class="card space-y-3" id="oneriler">
+  <h2 class="font-semibold">Öneriler</h2>
+  <form method="get" action="{% url 'discover' %}#oneriler" class="space-y-3">
+    {% if needs_genres %}
+    <fieldset>
+      <legend class="text-sm">Kütüphanende henüz az kitap var. İlgini çeken en fazla üç tür seç.</legend>
+      <div class="mt-1 grid grid-cols-2 gap-1">
+        {% for slug, label in genre_choices %}<label class="flex items-center gap-2"><input type="checkbox" name="tur" value="{{ slug }}" {% if slug in chosen %}checked{% endif %}> {{ label }}</label>{% endfor %}
+      </div>
+    </fieldset>
+    {% endif %}
+    <div class="grid grid-cols-2 gap-2">
+      {% for value, label in modes.items %}<button name="mode" value="{{ value }}" class="{% if value == mode %}btn{% else %}btn-secondary{% endif %}">{{ label }}</button>{% endfor %}
+    </div>
+  </form>
+  {% if ask_genres %}<p role="alert" class="text-sm text-red-700">Önce en az bir tür seç.</p>{% endif %}
+  {% if limit_error %}<p role="alert" class="empty">{{ limit_error }}</p>{% endif %}
+  {% for error in errors %}<p role="alert" class="text-sm text-red-700">{{ error }}</p>{% endfor %}
 </section>
 
+{% if picks is not None %}
+<ul class="space-y-2">
+  {% for pick in picks %}
+  {% include "catalog/_result.html" with book=pick.book source=pick.source source_id=pick.source_id authors=pick.authors cover=pick.cover info_url=pick.info_url reason=pick.reason %}
+  {% empty %}<li class="empty">Şimdilik öneri bulamadım. Okuduğun kitaplara puan verdikçe öneriler iyileşir.</li>{% endfor %}
+</ul>
+{% endif %}
+
 <section class="card space-y-2">
-  <h2 class="font-semibold">Popüler kitaplar</h2>
+  <h2 class="font-semibold">En çok eklenenler</h2>
   <ol class="space-y-1 text-sm">
-    {% for book in popular %}<li>{{ book.rank }}. {{ book.title }} <span class="muted">· {{ book.author }}</span></li>{% empty %}<li class="empty">Liste henüz hazır değil.</li>{% endfor %}
+    {% for book in most_added %}<li>{{ forloop.counter }}. {{ book.title }} <span class="muted">· {{ book.author_names }}</span></li>
+    {% empty %}<li class="empty">Liste, bir kitap en az {{ min_readers }} kişinin kütüphanesine eklenince dolar.</li>{% endfor %}
   </ol>
-  <p class="muted">Kaynak: {{ popular_source.name }} · Güncellenme: {{ popular_source.updated }}</p>
 </section>
 {% endblock %}
