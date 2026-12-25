@@ -21,7 +21,6 @@ Faz durumu: [ILERLEME.md](ILERLEME.md) · Kararlar: [KARARLAR.md](KARARLAR.md)
 ## Açık konular
 
 - **E-posta (SMTP) satırları boş:** şifre sıfırlama yayında çalışmıyor.
-- **`GOOGLE_BOOKS_API_KEY` boş:** Faz 2'de gerçek arama için gerekli (`.env.local` ve Vercel). Rehber: [ORTAM_DEGISKENLERI.md](ORTAM_DEGISKENLERI.md).
 - **Yayında denenmeyenler:** hız sınırı, hesap silme, sayfa ilerlemesi güncelleme.
 - **Ev ağı:** modem (Turkcell SIM) `*.vercel.app` bağlantılarını kesiyordu; sonradan açıldı. Kalıcı çözüm kendi alan adı (planda Faz 8).
 
