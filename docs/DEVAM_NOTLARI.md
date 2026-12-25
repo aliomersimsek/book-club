@@ -38,6 +38,6 @@ Kalanlar:
 
 ## Faz 3 durumu (2026-12-25)
 
-Barkod ve QR yerelde uygulandı; kapak tanıma projeden çıkarıldı. Yayında; gerçek telefon testi bekliyor.
+Barkod ve QR yerelde uygulandı; kapak tanıma projeden çıkarıldı. Yayında; kullanıcı telefonda barkod okuttu (telefon ve tarayıcı belirtilmedi).
 
 Karar bekleyen: Faz 4 (yapay zekâ asistanı) ücretli Claude API istiyor; kullanıcı ücretli bir şey istemiyor.

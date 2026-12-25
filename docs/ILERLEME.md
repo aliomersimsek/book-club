@@ -7,7 +7,7 @@
 | 0 | Prototip (yerel) | Uygulandı; kullanıcı incelemesi ve onayı bekliyor |
 | 1 | Altyapı ve giriş | Google hariç tamamlandı ve yayında doğrulandı |
 | 2 | Katalog ve kütüphane | Yayında, kullanıcı denedi; Google Books canlı denemesi bekliyor |
-| 3 | Barkod ve QR | Yayında; telefon testi bekliyor |
+| 3 | Barkod ve QR | Yayında, kullanıcı telefonda denedi |
 | 4 | Yapay zekâ asistanı | Başlamadı |
 | 5 | Kitap kulübü | Başlamadı |
 | 6 | Toplantı ve hatırlatma | Başlamadı |
@@ -47,6 +47,8 @@ Yayın (2026-12-25): `catalog.0003` üretime uygulandı, deploy başarılı; `/h
 - [x] Kamera izni yokken diğer yollar kullanılabiliyor.
 
 Doğrulama (2026-12-25): 111 test (SQLite) geçti, `ruff` temiz; veritabanı değişikliği yok. Tarayıcıda 360 px genişlikte sahte kamera akışındaki çizilmiş EAN-13 barkod ve yüklenen QR görseli okundu; izin reddi taklit edildiğinde yönlendirme mesajı çıktı. Doğrulanmadı: gerçek kamera, Android Chrome, iOS Safari, yayın.
+
+Yayın (2026-12-25): deploy başarılı. Kullanıcı yayında telefonda barkodun okunduğunu bildirdi; hangi telefon ve tarayıcıyla denediği belirtilmediği için Android Chrome ve iOS Safari kriteri işaretlenmedi.
 
 ### Faz 4
 Ücretli Claude API gerektirir; kullanıcı ücretli bir şey istemediği için yapılıp yapılmayacağı karar bekliyor.
