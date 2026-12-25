@@ -1,4 +1,5 @@
 import pytest
+from django.urls import reverse
 
 from apps.library import services
 from apps.library.models import ProgressLog
@@ -51,3 +52,13 @@ def test_every_change_is_logged_and_last_page_is_reported(user, make_item):
     assert services.set_page(item, 200) is True
     logs = sorted(ProgressLog.objects.values_list("from_page", "to_page"))
     assert logs == [(0, 80), (60, 200), (80, 60)]
+
+
+def test_finished_book_without_page_count_is_complete(client, user, make_item):
+    item = make_item(user, pages=None)
+    services.change_status(item, "finished")
+    assert item.percent == 100
+    client.force_login(user)
+    for url in (reverse("book_detail", args=[item.pk]), reverse("library") + "?tab=finished"):
+        page = client.get(url).content.decode()
+        assert "%100" in page and "toplam sayfa sayısını gir" not in page

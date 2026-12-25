@@ -214,3 +214,11 @@ def test_daily_search_counter_outlives_the_default_cache_timeout(client, user, s
     if expires.tzinfo is None:
         expires = expires.replace(tzinfo=UTC)
     assert expires > datetime.now(UTC) + timedelta(hours=23)
+
+
+def test_google_attribution_appears_only_with_google_results(client, user, sources):
+    sources["google"] = [external()]
+    assert "google-poweredby.png" in find(client, "dune")
+    sources["google"] = []
+    sources["openlibrary"] = [external(source="openlibrary", source_id="/books/OL1M")]
+    assert "google-poweredby.png" not in find(client, "baska kitap")

@@ -54,6 +54,9 @@ class UserBook(TimeStampedModel):
 
     @property
     def percent(self):
+        # A finished book is complete even when its page count is unknown.
+        if self.status == self.Status.FINISHED:
+            return 100
         total = self.total_pages
         if not total:
             return None

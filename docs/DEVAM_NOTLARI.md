@@ -33,8 +33,7 @@ Plan onaylandı ve yerelde uygulandı; ayrıntı ve doğrulama [ILERLEME.md](ILE
 
 Kalanlar:
 - Yayında silme ve kapak yükleme denemesi (ayrıca bildirilmedi).
-- `GOOGLE_BOOKS_API_KEY` girilince canlı Google Books denemesi.
-- Google logosu (indirmeden önce sorulacak).
+- Google Books anahtarı girildi, yerelde doğrulandı; yayında Google sonucu görüldüğü henüz bildirilmedi.
 
 ## Faz 3 durumu (2026-12-25)
 

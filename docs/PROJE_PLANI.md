@@ -172,7 +172,8 @@ Tüm modellerde `created_at` ve `updated_at` vardır. Zamanlar UTC saklanır, `E
 ### 6.3 İlerleme
 - Kullanıcı bulunduğu sayfayı yazar: `yüzde = round(current_page / toplam * 100)`, 0–100 arasında.
 - Toplam sayfa = `page_count_override` varsa o, yoksa `book.page_count`. Baskılar farklı olabildiği için kullanıcı kendi baskısının sayfa sayısını girebilir.
-- Toplam bilinmiyorsa yüzde yerine sayfa sayısı girme isteği gösterilir. Toplamı aşan sayfa reddedilir.
+- `finished` kitaplar, toplam sayfa bilinmese de %100 gösterilir.
+- Toplam bilinmiyorsa (bitmemiş kitapta) yüzde yerine sayfa sayısı girme isteği gösterilir. Toplamı aşan sayfa reddedilir.
 - Her değişiklik `ProgressLog` yazar. Geriye düzeltme serbesttir; istatistikte negatif sayfa sayılmaz.
 - Son sayfaya ulaşılınca "Bitirdin mi?" diye sorulur; onaylanırsa durum `finished` olur.
 

@@ -34,10 +34,10 @@
       <div class="min-w-0 flex-1 space-y-1">
       <a class="link break-words" href="{% url 'book_detail' item.pk %}">{{ item.book.title }}</a>
       <p class="muted">{{ item.book.author_names }}</p>
-      {% if item.status == "reading" and item.percent is not None %}
+      {% if item.status == "reading" or item.status == "finished" %}{% if item.percent is not None %}
       <div class="bar" aria-hidden="true"><span style="width: {{ item.percent }}%"></span></div>
       <p class="text-xs font-medium">%{{ item.percent }}</p>
-      {% endif %}
+      {% endif %}{% endif %}
       {% if item.can_rate and item.rating %}<p class="text-sm">Puanın: {{ item.rating }} / 5</p>{% endif %}
       </div>
     </li>

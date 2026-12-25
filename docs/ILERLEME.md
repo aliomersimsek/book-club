@@ -40,7 +40,7 @@ Durum (2026-12-24): yayın https://book-club-seven-chi.vercel.app. 69 test (SQLi
 
 Doğrulama (2026-12-25): 95 test SQLite ve Postgres 17 üzerinde geçti, `ruff` temiz. Tarayıcıda 360 px genişlikte Open Library araması (ad ve ISBN), ekleme ve onaylı kaldırma denendi. Doğrulanmadı: Google Books canlı yanıtı, dil filtresinin canlı sonucu, tarayıcıdan kapak yükleme (testte geçiyor), gerçek telefon.
 
-Yayın (2026-12-25): `catalog.0003` üretime uygulandı, deploy başarılı; `/healthz/`, giriş ve statik dosyalar 200. Kullanıcı yayında denedi ve çalıştığını bildirdi; kitap silme ve kapak yüklemenin yayında denendiği ayrıca belirtilmedi.
+Yayın (2026-12-25): `catalog.0003` üretime uygulandı, deploy başarılı; `/healthz/`, giriş ve statik dosyalar 200. Google Books anahtarı girildi ve canlı arama yerelde doğrulandı (ad, İngilizce dil filtresi, ISBN). Kullanıcı yayında denedi ve çalıştığını bildirdi; kitap silme ve kapak yüklemenin yayında denendiği ayrıca belirtilmedi.
 
 ### Faz 3
 - [ ] Gerçek kitap barkodu Android Chrome ve iOS Safari'de okunuyor (cihaz testini kullanıcı yapar).

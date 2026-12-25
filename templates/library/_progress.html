@@ -1,7 +1,7 @@
 <div id="progress-{{ item.pk }}" class="space-y-2">
   {% if item.percent is not None %}
   <div class="bar" role="progressbar" aria-label="Okuma ilerlemesi" aria-valuenow="{{ item.percent }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ item.percent }}%"></span></div>
-  <p class="text-sm font-medium">%{{ item.percent }} · {{ item.current_page }} / {{ item.total_pages }} sayfa</p>
+  <p class="text-sm font-medium">%{{ item.percent }}{% if item.total_pages %} · {{ item.current_page }} / {{ item.total_pages }} sayfa{% endif %}</p>
   {% else %}
   <p class="text-sm font-medium">{{ item.current_page }}. sayfadasın. Yüzdeyi görmek için <a class="link" href="{% url 'book_detail' item.pk %}#sayfa-sayisi">toplam sayfa sayısını gir</a>.</p>
   {% endif %}
