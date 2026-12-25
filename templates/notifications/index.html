@@ -1,22 +1,31 @@
 {% extends "base.html" %}
 {% block title %}Bildirimler{% endblock %}
 {% block content %}
-<h1 class="text-2xl font-bold">Bildirimler</h1>
-<ul class="space-y-2">
+<header class="flex flex-wrap items-center justify-between gap-2">
+  <h1 class="page-title">Bildirimler</h1>
+  {% if unread_notifications %}
+  <form method="post" action="{% url 'read_all_notifications' %}">
+    {% csrf_token %}<button class="btn-ghost btn-sm">{% include "_icon.html" with name="check" class="size-4" %} Tümünü okundu işaretle</button>
+  </form>
+  {% endif %}
+</header>
+<ul class="space-y-3">
   {% for item in notifications %}
-  <li class="card space-y-1 {% if not item.read_at %}border-l-4 border-l-emerald-700{% endif %}">
-    <p class="text-sm font-semibold break-words">{{ item.title }}</p>
-    <p class="text-sm break-words">{{ item.body }}</p>
-    <p class="muted">{{ item.created_at|date:"j E, H:i" }} · {% if item.read_at %}Okundu{% else %}Okunmadı{% endif %}</p>
-    <form method="post" action="{% url 'open_notification' item.pk %}">
-      {% csrf_token %}<button class="btn-secondary">Aç</button>
-    </form>
+  <li class="card flex gap-3 {% if not item.read_at %}!border-emerald-300 !bg-emerald-50/70{% endif %}">
+    <span class="flex size-10 shrink-0 items-center justify-center rounded-full {% if item.read_at %}bg-stone-100 text-stone-500{% else %}bg-emerald-800 text-white{% endif %}">{% if item.kind == "badge" %}{% include "_icon.html" with name="medal" %}{% else %}{% include "_icon.html" with name="bell" %}{% endif %}</span>
+    <div class="min-w-0 flex-1 space-y-1">
+      <p class="text-sm font-semibold break-words">{{ item.title }}</p>
+      {% if item.body %}<p class="text-sm break-words text-stone-700">{{ item.body }}</p>{% endif %}
+      <div class="flex items-center justify-between gap-2">
+        <p class="text-xs text-stone-500">{{ item.created_at|date:"j E, H:i" }} · {% if item.read_at %}Okundu{% else %}Okunmadı{% endif %}</p>
+        <form method="post" action="{% url 'open_notification' item.pk %}">
+          {% csrf_token %}<button class="btn-secondary btn-sm">Aç</button>
+        </form>
+      </div>
+    </div>
   </li>
-  {% empty %}<li class="empty">Bildirimin yok.</li>{% endfor %}
+  {% empty %}
+  <li class="empty"><span class="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-stone-100 text-stone-500">{% include "_icon.html" with name="bell" class="size-6" %}</span>Bildirimin yok.</li>
+  {% endfor %}
 </ul>
-{% if unread_notifications %}
-<form method="post" action="{% url 'read_all_notifications' %}">
-  {% csrf_token %}<button class="btn-secondary w-full">Tümünü okundu işaretle</button>
-</form>
-{% endif %}
 {% endblock %}

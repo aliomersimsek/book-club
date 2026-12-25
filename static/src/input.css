@@ -1,36 +1,83 @@
 @import "tailwindcss" source(none);
 @source "../../templates";
 
+/* Headings use a book-like serif that ships with the operating system. */
+@theme {
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, ui-serif, Georgia, serif;
+}
+
 @layer base {
-  body { @apply bg-stone-50 text-stone-900 antialiased; }
-  label { @apply text-sm font-medium text-stone-700; }
-  input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, textarea {
-    @apply mt-1 block w-full min-w-0 rounded-lg border border-stone-400 bg-white px-3 py-2 text-base;
+  body { @apply bg-stone-50 text-[15px] leading-relaxed text-stone-900 antialiased; }
+  h1, h2 { @apply font-serif text-balance; }
+  label { @apply block text-sm font-medium text-stone-700; }
+  input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"]), select, textarea {
+    @apply mt-1.5 block min-h-11 w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-base font-normal text-stone-900 shadow-xs transition placeholder:text-stone-400 hover:border-stone-400 focus:border-emerald-700 focus:ring-4 focus:ring-emerald-700/15 focus:outline-none;
   }
-  input[type="checkbox"], input[type="radio"] { @apply size-4 accent-emerald-700; }
+  select {
+    @apply appearance-none pr-9;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.7rem center / 1rem;
+  }
+  input[type="file"] {
+    @apply mt-1.5 block w-full min-w-0 text-sm font-normal text-stone-600 file:mr-3 file:min-h-10 file:cursor-pointer file:rounded-xl file:border file:border-solid file:border-stone-300 file:bg-white file:px-3.5 file:text-sm file:font-semibold file:text-stone-800 hover:file:bg-stone-100;
+  }
+  input[type="checkbox"], input[type="radio"] { @apply size-[1.125rem] shrink-0 accent-emerald-700; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-emerald-700; }
 }
 
 @layer components {
-  .card { @apply rounded-xl border border-stone-200 bg-white p-4; }
-  .btn { @apply inline-flex cursor-pointer items-center justify-center rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-stone-200 disabled:text-stone-600; }
-  .btn-secondary { @apply inline-flex cursor-pointer items-center justify-center rounded-lg border border-stone-400 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-100 disabled:cursor-not-allowed disabled:text-stone-500; }
-  .link { @apply font-medium text-emerald-800 underline underline-offset-2; }
+  .page-title { @apply text-[1.75rem] leading-tight font-bold tracking-tight text-stone-900; }
+  .section-title { @apply text-lg leading-snug font-semibold text-stone-900; }
+  .book-title { @apply font-serif text-base leading-snug font-semibold break-words text-stone-900; }
+  .eyebrow { @apply text-xs font-semibold tracking-wide text-stone-500 uppercase; }
+
+  .card { @apply rounded-2xl border border-stone-200/80 bg-white p-4 shadow-xs sm:p-5; }
+  .card-link { @apply transition hover:border-emerald-700/40 hover:shadow-md; }
+  .empty { @apply rounded-2xl border border-dashed border-stone-300 bg-white/60 px-6 py-8 text-center text-sm text-stone-600; }
+
+  .btn, .btn-secondary, .btn-danger, .btn-ghost {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 py-2 text-center text-sm leading-tight font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn { @apply border-emerald-800 bg-emerald-800 text-white shadow-xs hover:bg-emerald-900; }
+  .btn-secondary { @apply border-stone-300 bg-white text-stone-800 shadow-xs hover:border-stone-400 hover:bg-stone-50; }
+  .btn-danger { @apply border-red-200 bg-white text-red-700 hover:border-red-300 hover:bg-red-50; }
+  .btn-ghost { @apply border-transparent text-emerald-800 hover:bg-emerald-50; }
+  .btn-sm { @apply min-h-9 rounded-lg px-3 py-1.5; }
+
+  .choice { @apply flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-medium has-checked:border-emerald-700 has-checked:bg-emerald-50; }
+
+  .link { @apply font-semibold text-emerald-800 underline-offset-4 hover:underline; }
   .muted { @apply text-sm text-stone-600; }
-  .empty { @apply rounded-xl border border-dashed border-stone-300 p-6 text-center text-sm text-stone-600; }
-  .bar { @apply h-2 overflow-hidden rounded-full bg-stone-200; }
-  .bar > span { @apply block h-full bg-emerald-600; }
-  .errorlist { @apply mt-1 text-sm text-red-700; }
+  .bar { @apply h-2 overflow-hidden rounded-full bg-stone-200/80; }
+  .bar > span { @apply block h-full rounded-full bg-emerald-700; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700; }
+  .row { @apply flex min-h-12 items-center gap-3 py-2.5; }
+  .rows { @apply divide-y divide-stone-100; }
+  .monogram { @apply flex size-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 font-serif text-base font-bold text-emerald-900; }
+
+  .alert { @apply rounded-xl border px-4 py-3 text-sm font-medium; }
+  .alert-success { @apply border-emerald-200 bg-emerald-50 text-emerald-900; }
+  .alert-warning { @apply border-amber-300 bg-amber-50 text-amber-900; }
+  .alert-error { @apply border-red-200 bg-red-50 text-red-800; }
+
+  .errorlist { @apply mt-1.5 text-sm font-medium text-red-700; }
+  .help { @apply mt-1.5 text-xs leading-relaxed text-stone-500; }
+  .help ul { @apply list-disc space-y-0.5 pl-4; }
+
+  /* allauth sets placeholders that only repeat the label. */
+  .no-placeholder ::placeholder { color: transparent; }
+
+  summary { @apply list-none; }
+  summary::-webkit-details-marker { display: none; }
 }
 
 [x-cloak] { display: none !important; }
 
 /* Pages that keep allauth's own markup. */
 @layer components {
-  .allauth h1 { @apply text-2xl font-bold; }
-  .allauth form { @apply space-y-3; }
-  .allauth a { @apply font-medium text-emerald-800 underline underline-offset-2; }
-  .allauth button { @apply inline-flex cursor-pointer items-center justify-center rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white; }
+  .allauth h1 { @apply font-serif text-[1.75rem] font-bold; }
+  .allauth form { @apply space-y-4; }
+  .allauth a { @apply font-semibold text-emerald-800 underline underline-offset-4; }
+  .allauth button { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl bg-emerald-800 px-4 text-sm font-semibold text-white; }
   .allauth ul { @apply list-disc pl-5 text-sm; }
   .allauth .helptext { @apply block text-sm text-stone-600; }
 }

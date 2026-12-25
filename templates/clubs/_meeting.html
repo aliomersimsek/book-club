@@ -1,8 +1,10 @@
-<p class="text-xl font-bold text-emerald-800">{{ card.countdown }}</p>
-<p class="text-sm">{{ card.meeting.starts_at|date:"j E Y, l H:i" }}</p>
-{% if card.meeting.location_or_link %}
-<p class="text-sm break-all">{% if card.meeting.is_link %}<a class="link" href="{{ card.meeting.location_or_link }}" target="_blank" rel="noopener noreferrer">{{ card.meeting.location_or_link }}</a>{% else %}{{ card.meeting.location_or_link }}{% endif %}</p>
-{% endif %}
+<p class="font-serif text-2xl leading-tight font-bold text-emerald-900">{{ card.countdown }}</p>
+<div class="space-y-1.5 text-sm">
+  <p class="flex items-start gap-2">{% include "_icon.html" with name="calendar" class="mt-0.5 size-4 text-emerald-800" %}<span>{{ card.meeting.starts_at|date:"j E Y, l H:i" }}</span></p>
+  {% if card.meeting.location_or_link %}
+  <p class="flex items-start gap-2">{% include "_icon.html" with name="pin" class="mt-0.5 size-4 text-emerald-800" %}<span class="min-w-0 break-all">{% if card.meeting.is_link %}<a class="link" href="{{ card.meeting.location_or_link }}" target="_blank" rel="noopener noreferrer">{{ card.meeting.location_or_link }}</a>{% else %}{{ card.meeting.location_or_link }}{% endif %}</span></p>
+  {% endif %}
+</div>
 {% if card.meeting.note %}<p class="muted break-words">{{ card.meeting.note }}</p>{% endif %}
-{% if card.target %}<p class="text-sm font-medium">{{ card.target }}</p>{% endif %}
-{% if card.motivation %}<p class="muted italic">{{ card.motivation }}</p>{% endif %}
+{% if card.target %}<p class="rounded-xl bg-white px-3 py-2 text-sm font-medium ring-1 ring-stone-200">{{ card.target }}</p>{% endif %}
+{% if card.motivation %}<p class="muted font-serif italic">{{ card.motivation }}</p>{% endif %}

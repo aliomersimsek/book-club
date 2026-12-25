@@ -50,3 +50,4 @@
 | 2026-12-25 | Doğrudan "Okuduklarım"a eklenen kitabın okuma tarihi boş kalır. Rafı sonradan "Okuduklarım"a taşınanda bugün yazılır. | Kullanıcı seçimi; eski kitaplar bu yılın sayılarını şişirmesin. |
 | 2026-12-25 | Tamamlama oranı ve güncel seri tüm zamanlar için; yıllık hedef yalnızca bu yıl için gösterilir. Seri, dün girilmişse sürer sayılır. | Yarım bırakılanın tarihi ve geçmiş yılların hedefi saklanmıyor. |
 | 2026-12-25 | Seri rozeti en uzun seriye bakar; "Kaşif" sayımına "Diğer" türü girmez. | Geçmiş veriler de sayılsın; "Diğer" ayrı bir tür değil. |
+| 2026-12-25 | Arayüz yenilendi: sistemdeki serif yazı tipiyle başlıklar, ikonlu alt menü (geniş ekranda üst menü), kapağı olmayan kitaba yazılı kapak. Dış yazı tipi veya ikon paketi eklenmedi. | Kullanıcı görsel kalitenin artırılmasını istedi; CDN kullanılmıyor. |

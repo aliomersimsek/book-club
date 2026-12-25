@@ -1,10 +1,10 @@
 {% load static %}{% if limit_error %}<p role="alert" class="empty">{{ limit_error }}</p>{% endif %}
 {% if results %}
-  {% for error in results.errors %}<p role="alert" class="rounded-lg border border-amber-400 bg-amber-50 px-3 py-2 text-sm text-amber-900">{{ error }}</p>{% endfor %}
+  {% for error in results.errors %}<p role="alert" class="alert alert-warning">{{ error }}</p>{% endfor %}
 
   {% if results.local %}
-  <h2 class="font-semibold">Katalogda</h2>
-  <ul class="space-y-2">
+  <h2 class="section-title pt-2">Katalogda</h2>
+  <ul class="space-y-3">
     {% for book in results.local %}
     {% include "catalog/_result.html" with source="local" source_id=book.pk authors=book.author_names cover=book.cover info_url="" %}
     {% endfor %}
@@ -12,8 +12,8 @@
   {% endif %}
 
   {% if results.external %}
-  <h2 class="font-semibold">{{ results.source_name }} sonuçları</h2>
-  <ul class="space-y-2">
+  <h2 class="section-title pt-2">{{ results.source_name }} sonuçları</h2>
+  <ul class="space-y-3">
     {% for book in results.external %}
     {% include "catalog/_result.html" with source=book.source source_id=book.source_id authors=book.authors|join:", " cover=book.cover_url info_url=book.info_url %}
     {% endfor %}

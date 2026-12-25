@@ -1,0 +1,7 @@
+{% with page=request.resolver_match.url_name %}
+<a href="{% url 'home' %}" class="{{ item }} {% if page == 'home' %}{{ on }}{% else %}{{ off }}{% endif %}" {% if page == 'home' %}aria-current="page"{% endif %}>{% include "_icon.html" with name="home" class="size-[1.375rem]" %}<span>Ana sayfa</span></a>
+<a href="{% url 'library' %}" class="{{ item }} {% if page == 'library' or page == 'book_detail' %}{{ on }}{% else %}{{ off }}{% endif %}" {% if page == 'library' %}aria-current="page"{% endif %}>{% include "_icon.html" with name="books" class="size-[1.375rem]" %}<span>Kütüphane</span></a>
+<a href="{% url 'add_book' %}" class="{{ item }} {% if page == 'add_book' %}{{ on }}{% else %}{{ off }}{% endif %}" {% if page == 'add_book' %}aria-current="page"{% endif %}>{% include "_icon.html" with name="plus" class="size-[1.375rem]" %}<span>Ekle</span></a>
+<a href="{% url 'clubs' %}" class="{{ item }} {% if page == 'clubs' or page == 'club_detail' %}{{ on }}{% else %}{{ off }}{% endif %}" {% if page == 'clubs' %}aria-current="page"{% endif %}>{% include "_icon.html" with name="users" class="size-[1.375rem]" %}<span>Kulüpler</span></a>
+<a href="{% url 'discover' %}" class="{{ item }} {% if page == 'discover' %}{{ on }}{% else %}{{ off }}{% endif %}" {% if page == 'discover' %}aria-current="page"{% endif %}>{% include "_icon.html" with name="compass" class="size-[1.375rem]" %}<span>Keşfet</span></a>
+{% endwith %}

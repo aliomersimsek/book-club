@@ -1,6 +1,6 @@
 <div>
-  {{ field.label_tag }}
+  <label for="{{ field.id_for_label }}">{{ label|default:field.label }}</label>
   {{ field }}
-  {% if field.help_text %}<p class="muted mt-1">{{ field.help_text }}</p>{% endif %}
+  {% if field.help_text and not hide_help %}<div class="help">{{ field.help_text }}</div>{% endif %}
   {{ field.errors }}
 </div>

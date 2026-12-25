@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Çıkış yap{% endblock %}
+{% block width %}max-w-sm{% endblock %}
+{% block content %}
+{% include "_auth_header.html" with title="Çıkış yap" text="Çıkış yapmak istediğine emin misin?" %}
+<form method="post" action="{% url 'account_logout' %}" class="card space-y-3">
+  {% csrf_token %}
+  {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+  <button class="btn w-full">Çıkış yap</button>
+  <a class="btn-secondary w-full" href="{% url 'home' %}">Vazgeç</a>
+</form>
+{% endblock %}

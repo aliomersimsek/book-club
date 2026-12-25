@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Kitabı kaldır{% endblock %}
 {% block content %}
-<h1 class="text-2xl font-bold">Kütüphaneden kaldır</h1>
-<p class="text-sm break-words"><strong>{{ item.book.title }}</strong> için puanın, yorumun, ilerleme geçmişin ve raf kaydın silinir. <strong>Bu işlem geri alınamaz.</strong></p>
-<form method="post" action="{% url 'remove_book' item.pk %}">
-  {% csrf_token %}
-  <button class="btn w-full">Evet, kaldır</button>
-</form>
-<p><a class="link" href="{% url 'book_detail' item.pk %}">Vazgeç</a></p>
+<h1 class="page-title">Kütüphaneden kaldır</h1>
+<section class="card space-y-4">
+  <p class="break-words"><strong>{{ item.book.title }}</strong> için puanın, yorumun, ilerleme geçmişin ve raf kaydın silinir. <strong>Bu işlem geri alınamaz.</strong></p>
+  <form method="post" action="{% url 'remove_book' item.pk %}" class="grid grid-cols-2 gap-2">
+    {% csrf_token %}
+    <a class="btn-secondary" href="{% url 'book_detail' item.pk %}">Vazgeç</a>
+    <button class="btn !border-red-700 !bg-red-700 hover:!bg-red-800">Evet, kaldır</button>
+  </form>
+</section>
 {% endblock %}

@@ -1,110 +1,118 @@
 {% extends "base.html" %}
 {% block title %}{{ item.book.title }}{% endblock %}
 {% block content %}
-<header class="flex gap-3">
-  {% include "catalog/_cover.html" with url=item.book.cover %}
-  <div class="min-w-0 space-y-1">
-    <h1 class="text-2xl font-bold break-words">{{ item.book.title }}</h1>
-    <p class="muted break-words">{{ item.book.author_names }}</p>
-    {% if item.book.source_url %}<p class="text-sm"><a class="link" href="{{ item.book.source_url }}" target="_blank" rel="noopener noreferrer">{{ item.book.get_source_display }} sayfası</a></p>{% endif %}
+<a class="btn-ghost btn-sm -mb-2 -ml-3" href="{% url 'library' %}?tab={{ item.status }}">{% include "_icon.html" with name="back" class="size-4" %} Kütüphane</a>
+<header class="flex gap-5">
+  {% include "catalog/_cover.html" with url=item.book.cover title=item.book.title size="h-40 w-27" %}
+  <div class="min-w-0 self-center">
+    <h1 class="page-title break-words">{{ item.book.title }}</h1>
+    <p class="mt-1 text-base break-words text-stone-600">{{ item.book.author_names }}</p>
+    <p class="mt-3 flex flex-wrap gap-1.5">
+      {% for g in item.book.genres.all %}<span class="chip !bg-emerald-100 !text-emerald-900">{{ g.name_tr }}</span>{% endfor %}
+      {% if item.total_pages %}<span class="chip">{{ item.total_pages }} sayfa</span>{% endif %}
+      {% if item.book.published_year %}<span class="chip">{{ item.book.published_year }}</span>{% endif %}
+    </p>
   </div>
 </header>
 
-<section class="card">
-  <dl class="grid grid-cols-2 gap-2 text-sm">
-    <div><dt class="text-stone-600">Sayfa</dt><dd>{{ item.total_pages|default:"Bilinmiyor" }}</dd></div>
-    <div><dt class="text-stone-600">Tür</dt><dd>{% for g in item.book.genres.all %}{{ g.name_tr }}{% if not forloop.last %}, {% endif %}{% empty %}Belirtilmedi{% endfor %}</dd></div>
-    {% if item.book.publisher %}<div><dt class="text-stone-600">Yayınevi</dt><dd class="break-words">{{ item.book.publisher }}</dd></div>{% endif %}
-    {% if item.book.published_year %}<div><dt class="text-stone-600">Basım yılı</dt><dd>{{ item.book.published_year }}</dd></div>{% endif %}
-    {% if item.book.isbn13 %}<div><dt class="text-stone-600">ISBN</dt><dd class="break-all">{{ item.book.isbn13 }}</dd></div>{% endif %}
-    {% if item.started_on %}<div><dt class="text-stone-600">Başlama</dt><dd>{{ item.started_on|date:"j F Y" }}</dd></div>{% endif %}
-  </dl>
-  {% if item.book.description %}<p class="mt-3 text-sm break-words">{{ item.book.description }}</p>{% endif %}
-</section>
-
-<section class="card space-y-2">
-  <h2 class="font-semibold">Raf</h2>
+<section class="card space-y-3">
+  <h2 class="section-title">Raf</h2>
   <form method="post" action="{% url 'update_status' item.pk %}" class="grid grid-cols-2 gap-2">
     {% csrf_token %}
     {% for value, label in statuses %}
-    <button name="status" value="{{ value }}" class="{% if value == item.status %}btn{% else %}btn-secondary{% endif %}" aria-pressed="{% if value == item.status %}true{% else %}false{% endif %}">{{ label }}</button>
+    <button name="status" value="{{ value }}" class="{% if value == item.status %}btn{% else %}btn-secondary{% endif %}" aria-pressed="{% if value == item.status %}true{% else %}false{% endif %}">{% if value == item.status %}{% include "_icon.html" with name="check" class="size-4" %}{% endif %}{{ label }}</button>
     {% endfor %}
   </form>
 </section>
 
 {% if item.status != "want" %}
-<section class="card space-y-2">
-  <h2 class="font-semibold">İlerleme</h2>
+<section class="card space-y-3">
+  <h2 class="section-title">İlerleme</h2>
   {% include "library/_progress.html" %}
 </section>
 {% endif %}
 
-<section class="card space-y-2" id="sayfa-sayisi">
-  <h2 class="font-semibold">Baskının sayfa sayısı</h2>
-  <form method="post" action="{% url 'update_page_count' item.pk %}" class="flex items-end gap-2">
-    {% csrf_token %}
-    <label class="min-w-0 flex-1">Toplam sayfa
-      <input type="number" name="page_count" min="1" inputmode="numeric" value="{{ item.page_count_override|default_if_none:'' }}" placeholder="{{ item.book.page_count|default_if_none:'' }}">
-    </label>
-    <button class="btn-secondary">Kaydet</button>
-  </form>
-</section>
-
 {% if item.status == "finished" %}
-<section class="card space-y-2">
-  <h2 class="font-semibold">Ne zaman okudun?</h2>
-  <form method="post" action="{% url 'update_finished_date' item.pk %}" class="grid grid-cols-2 gap-2">
+<section class="card space-y-3">
+  <h2 class="section-title">Ne zaman okudun?</h2>
+  <form method="post" action="{% url 'update_finished_date' item.pk %}" class="flex flex-wrap items-end gap-2">
     {% csrf_token %}
-    <label>Ay
+    <label class="min-w-0 flex-1">Ay
       <select name="finished_month"><option value="">Belirtme</option>{% for number, name in months %}<option value="{{ number }}" {% if number == item.finished_month %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
     </label>
-    <label>Yıl
+    <label class="w-24">Yıl
       <input type="number" name="finished_year" min="1900" inputmode="numeric" value="{{ item.finished_year|default_if_none:'' }}">
     </label>
-    <button class="btn-secondary col-span-2">Tarihi kaydet</button>
+    <button class="btn-secondary w-full sm:w-auto">Tarihi kaydet</button>
   </form>
 </section>
 {% endif %}
 
 {% if item.can_rate %}
 <section class="card space-y-2">
-  <h2 class="font-semibold">Puanın</h2>
-  <form method="post" action="{% url 'update_rating' item.pk %}" class="flex flex-wrap items-center gap-1">
+  <h2 class="section-title">Puanın</h2>
+  <form method="post" action="{% url 'update_rating' item.pk %}" class="flex flex-wrap items-center">
     {% csrf_token %}
     {% for star in stars %}
-    <button name="rating" value="{{ star }}" class="cursor-pointer rounded-lg px-2 py-1 text-3xl leading-none {% if item.rating and star <= item.rating %}text-amber-600{% else %}text-stone-500{% endif %}" aria-label="{{ star }} yıldız ver" aria-pressed="{% if star == item.rating %}true{% else %}false{% endif %}">{% if item.rating and star <= item.rating %}★{% else %}☆{% endif %}</button>
+    <button name="rating" value="{{ star }}" class="flex size-11 cursor-pointer items-center justify-center rounded-lg text-3xl leading-none transition hover:scale-110 {% if item.rating and star <= item.rating %}text-amber-500{% else %}text-stone-300 hover:text-amber-400{% endif %}" aria-label="{{ star }} yıldız ver" aria-pressed="{% if star == item.rating %}true{% else %}false{% endif %}">★</button>
     {% endfor %}
-    {% if item.rating %}<button name="rating" value="" class="link ml-2 cursor-pointer text-sm">Puanı kaldır</button>{% endif %}
+    {% if item.rating %}<button name="rating" value="" class="btn-ghost btn-sm ml-auto">Puanı kaldır</button>{% endif %}
   </form>
 </section>
 {% endif %}
 
-<section class="card space-y-2">
-  <h2 class="font-semibold">Yorumun</h2>
-  <form method="post" action="{% url 'update_review' item.pk %}" class="space-y-2">
+<section class="card space-y-3">
+  <h2 class="section-title">Yorumun</h2>
+  <form method="post" action="{% url 'update_review' item.pk %}" class="space-y-3">
     {% csrf_token %}
-    <label class="block">Yorum
-      <textarea name="review" rows="4" maxlength="5000">{{ item.review }}</textarea>
+    <label><span class="sr-only">Yorum</span>
+      <textarea name="review" rows="4" maxlength="5000" placeholder="Bu kitap sana ne düşündürdü?" class="!mt-0">{{ item.review }}</textarea>
     </label>
-    <label class="block">Görünürlük
-      <select name="review_visibility">{% for value, label in visibilities %}<option value="{{ value }}" {% if value == item.review_visibility %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
-    </label>
-    <p class="muted">Herkese açık yorumlar, görünen adınla bu kitabı kütüphanesine ekleyen diğer okurlara gösterilir.</p>
-    <button class="btn">Yorumu kaydet</button>
+    <div class="flex flex-wrap items-end gap-2">
+      <label class="min-w-0 flex-1">Görünürlük
+        <select name="review_visibility">{% for value, label in visibilities %}<option value="{{ value }}" {% if value == item.review_visibility %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      </label>
+      <button class="btn">Yorumu kaydet</button>
+    </div>
+    <p class="help">Herkese açık yorumlar, görünen adınla bu kitabı kütüphanesine ekleyen diğer okurlara gösterilir.</p>
   </form>
 </section>
 
-<section class="card space-y-2">
-  <h2 class="font-semibold">Herkese açık yorumlar</h2>
-  <ul class="space-y-3">
+<section class="card space-y-3">
+  <h2 class="section-title">Herkese açık yorumlar</h2>
+  <ul class="rows">
     {% for review in reviews %}
-    <li>
-      <p class="text-sm font-semibold">{{ review.user.profile.display_name|default:review.user.username }}</p>
-      <p class="text-sm break-words whitespace-pre-line">{{ review.review }}</p>
+    <li class="flex gap-3 py-3">
+      <span class="monogram" aria-hidden="true">{{ review.user.profile.display_name|default:review.user.username|first|upper }}</span>
+      <div class="min-w-0">
+        <p class="text-sm font-semibold">{{ review.user.profile.display_name|default:review.user.username }}</p>
+        <p class="text-sm break-words whitespace-pre-line text-stone-700">{{ review.review }}</p>
+      </div>
     </li>
     {% empty %}<li class="muted">Henüz herkese açık yorum yok.</li>{% endfor %}
   </ul>
 </section>
 
-<p><a class="text-sm font-medium text-red-700 underline" href="{% url 'remove_book' item.pk %}">Kütüphaneden kaldır</a></p>
+<section class="card space-y-4">
+  <h2 class="section-title">Kitap bilgileri</h2>
+  <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+    <div><dt class="eyebrow">Sayfa</dt><dd>{{ item.total_pages|default:"Bilinmiyor" }}</dd></div>
+    <div><dt class="eyebrow">Tür</dt><dd>{% for g in item.book.genres.all %}{{ g.name_tr }}{% if not forloop.last %}, {% endif %}{% empty %}Belirtilmedi{% endfor %}</dd></div>
+    {% if item.book.publisher %}<div><dt class="eyebrow">Yayınevi</dt><dd class="break-words">{{ item.book.publisher }}</dd></div>{% endif %}
+    {% if item.book.published_year %}<div><dt class="eyebrow">Basım yılı</dt><dd>{{ item.book.published_year }}</dd></div>{% endif %}
+    {% if item.book.isbn13 %}<div><dt class="eyebrow">ISBN</dt><dd class="break-all tabular-nums">{{ item.book.isbn13 }}</dd></div>{% endif %}
+    {% if item.started_on %}<div><dt class="eyebrow">Başlama</dt><dd>{{ item.started_on|date:"j F Y" }}</dd></div>{% endif %}
+  </dl>
+  {% if item.book.description %}<p class="text-sm break-words text-stone-700">{{ item.book.description }}</p>{% endif %}
+  {% if item.book.source_url %}<p class="text-sm"><a class="link" href="{{ item.book.source_url }}" target="_blank" rel="noopener noreferrer">{{ item.book.get_source_display }} sayfası ↗</a></p>{% endif %}
+  <form id="sayfa-sayisi" method="post" action="{% url 'update_page_count' item.pk %}" class="flex scroll-mt-24 items-end gap-2 border-t border-stone-100 pt-4">
+    {% csrf_token %}
+    <label class="min-w-0 flex-1">Baskının sayfa sayısı
+      <input type="number" name="page_count" min="1" inputmode="numeric" value="{{ item.page_count_override|default_if_none:'' }}" placeholder="{{ item.book.page_count|default_if_none:'Toplam sayfa' }}">
+    </label>
+    <button class="btn-secondary">Kaydet</button>
+  </form>
+</section>
+
+<a class="btn-danger w-full" href="{% url 'remove_book' item.pk %}">Kütüphaneden kaldır</a>
 {% endblock %}

@@ -2,15 +2,18 @@
 {% load static %}
 {% block title %}Kitap ekle{% endblock %}
 {% block content %}
-<h1 class="text-2xl font-bold">Kitap ekle</h1>
+<header>
+  <h1 class="page-title">Kitap ekle</h1>
+  <p class="muted mt-1">Ara, barkodunu okut ya da bilgilerini kendin gir.</p>
+</header>
 <div x-data="{ tab: '{{ tab }}' }" class="space-y-4">
-  <div class="grid grid-cols-3 gap-2">
-    <button type="button" @click="tab = 'search'" :class="tab === 'search' ? 'btn' : 'btn-secondary'" :aria-pressed="tab === 'search'" class="min-w-0">Arama</button>
-    <button type="button" @click="tab = 'scan'" :class="tab === 'scan' ? 'btn' : 'btn-secondary'" :aria-pressed="tab === 'scan'" class="min-w-0">Barkod / QR</button>
-    <button type="button" @click="tab = 'manual'" :class="tab === 'manual' ? 'btn' : 'btn-secondary'" :aria-pressed="tab === 'manual'" class="min-w-0">Elle giriş</button>
+  <div class="grid grid-cols-3 gap-1 rounded-2xl bg-stone-200/70 p-1">
+    <button type="button" @click="tab = 'search'" :class="tab === 'search' && 'bg-white !text-emerald-900 shadow-sm'" :aria-pressed="tab === 'search'" class="flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-stone-600">Arama</button>
+    <button type="button" @click="tab = 'scan'" :class="tab === 'scan' && 'bg-white !text-emerald-900 shadow-sm'" :aria-pressed="tab === 'scan'" class="flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-stone-600">Barkod / QR</button>
+    <button type="button" @click="tab = 'manual'" :class="tab === 'manual' && 'bg-white !text-emerald-900 shadow-sm'" :aria-pressed="tab === 'manual'" class="flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-stone-600">Elle giriş</button>
   </div>
 
-  <form method="post" action="{% url 'add_book' %}" enctype="multipart/form-data" class="card space-y-3" x-show="tab === 'manual'" {% if tab != "manual" %}x-cloak{% endif %} novalidate>
+  <form method="post" action="{% url 'add_book' %}" enctype="multipart/form-data" class="card space-y-4" x-show="tab === 'manual'" {% if tab != "manual" %}x-cloak{% endif %} novalidate>
     {% csrf_token %}
     {{ form.non_field_errors }}
     {% include "_field.html" with field=form.title %}
@@ -21,8 +24,8 @@
     {% include "_field.html" with field=form.cover %}
     <fieldset>
       <legend class="text-sm font-medium text-stone-700">Tür</legend>
-      <div class="mt-1 grid grid-cols-2 gap-1">
-        {% for box in form.genres %}<label class="flex items-center gap-2">{{ box.tag }} {{ box.choice_label }}</label>{% endfor %}
+      <div class="mt-1.5 grid grid-cols-2 gap-2">
+        {% for box in form.genres %}<label class="choice">{{ box.tag }} {{ box.choice_label }}</label>{% endfor %}
       </div>
     </fieldset>
     {% include "_field.html" with field=form.publisher %}
@@ -35,7 +38,7 @@
   <section id="scanner" class="card space-y-3" x-show="tab === 'scan'" {% if tab != "scan" %}x-cloak{% endif %} data-wasm="{% static 'vendor/zxing_reader-3.1.9.wasm' %}">
     <p class="muted">Kitabın arkasındaki barkodu veya ISBN içeren bir QR kodu okut.</p>
     <video class="w-full rounded-lg bg-stone-800" playsinline muted hidden></video>
-    <button type="button" class="btn w-full" data-start>Kamerayla tara</button>
+    <button type="button" class="btn w-full" data-start>{% include "_icon.html" with name="camera" %} Kamerayla tara</button>
     <button type="button" class="btn-secondary w-full" data-stop hidden>Taramayı durdur</button>
     <label>Kamera yerine barkod fotoğrafı
       <input type="file" accept="image/*">

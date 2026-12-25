@@ -1,9 +1,14 @@
-<div id="progress-{{ item.pk }}" class="space-y-2">
+<div id="progress-{{ item.pk }}" class="space-y-3">
   {% if item.percent is not None %}
-  <div class="bar" role="progressbar" aria-label="Okuma ilerlemesi" aria-valuenow="{{ item.percent }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ item.percent }}%"></span></div>
-  <p class="text-sm font-medium">%{{ item.percent }}{% if item.total_pages %} · {{ item.current_page }} / {{ item.total_pages }} sayfa{% endif %}</p>
+  <div class="space-y-1.5">
+    <p class="flex items-baseline justify-between gap-2 text-sm">
+      <span class="font-serif text-lg font-bold text-emerald-900">%{{ item.percent }}</span>
+      {% if item.total_pages %}<span class="text-stone-500 tabular-nums">{{ item.current_page }} / {{ item.total_pages }} sayfa</span>{% endif %}
+    </p>
+    <div class="bar" role="progressbar" aria-label="Okuma ilerlemesi" aria-valuenow="{{ item.percent }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ item.percent }}%"></span></div>
+  </div>
   {% else %}
-  <p class="text-sm font-medium">{{ item.current_page }}. sayfadasın. Yüzdeyi görmek için <a class="link" href="{% url 'book_detail' item.pk %}#sayfa-sayisi">toplam sayfa sayısını gir</a>.</p>
+  <p class="muted">{{ item.current_page }}. sayfadasın. Yüzdeyi görmek için <a class="link" href="{% url 'book_detail' item.pk %}#sayfa-sayisi">toplam sayfa sayısını gir</a>.</p>
   {% endif %}
 
   {% if item.status == "reading" %}
@@ -17,14 +22,14 @@
   </form>
   {% endif %}
 
-  {% if progress_error %}<p role="alert" class="text-sm text-red-700">{{ progress_error }}</p>{% endif %}
+  {% if progress_error %}<p role="alert" class="errorlist">{{ progress_error }}</p>{% endif %}
 
   {% if reached_end and item.status == "reading" %}
-  <form method="post" action="{% url 'update_status' item.pk %}" class="flex flex-wrap items-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 p-3">
+  <form method="post" action="{% url 'update_status' item.pk %}" class="alert alert-success flex flex-wrap items-center justify-between gap-2">
     {% csrf_token %}
-    <p class="text-sm font-semibold">Son sayfaya ulaştın. Bitirdin mi?</p>
+    <p class="font-semibold">Son sayfaya ulaştın. Bitirdin mi?</p>
     <input type="hidden" name="status" value="finished">
-    <button class="btn">Evet, bitirdim</button>
+    <button class="btn btn-sm">Evet, bitirdim</button>
   </form>
   {% endif %}
 </div>

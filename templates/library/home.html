@@ -1,54 +1,78 @@
 {% extends "base.html" %}
 {% block title %}Ana sayfa{% endblock %}
 {% block content %}
-<h1 class="text-2xl font-bold">Merhaba, {{ user.profile.display_name|default:user.username }}</h1>
+<header>
+  <p class="eyebrow">{% now "j F, l" %}</p>
+  <h1 class="page-title mt-1">Merhaba, {{ user.profile.display_name|default:user.username }}</h1>
+</header>
 
 <section class="space-y-3">
-  <h2 class="font-semibold">Şu an okuduklarım</h2>
+  <h2 class="section-title">Şu an okuduklarım</h2>
   {% for item in reading %}
-  <article class="card space-y-2">
-    <p><a class="link break-words" href="{% url 'book_detail' item.pk %}">{{ item.book.title }}</a></p>
-    <p class="muted">{{ item.book.author_names }}</p>
+  <article class="card space-y-4">
+    <div class="flex gap-4">
+      {% include "catalog/_cover.html" with url=item.book.cover title=item.book.title %}
+      <div class="min-w-0 flex-1">
+        <h3><a class="book-title hover:underline" href="{% url 'book_detail' item.pk %}">{{ item.book.title }}</a></h3>
+        <p class="muted break-words">{{ item.book.author_names }}</p>
+      </div>
+    </div>
     {% include "library/_progress.html" %}
   </article>
   {% empty %}
-  <p class="empty">Şu an okuduğun bir kitap yok. <a class="link" href="{% url 'add_book' %}">Kitap ekle</a></p>
+  <div class="empty space-y-4">
+    <p>Şu an okuduğun bir kitap yok.</p>
+    <a class="btn" href="{% url 'add_book' %}">{% include "_icon.html" with name="plus" %} Kitap ekle</a>
+  </div>
   {% endfor %}
 </section>
 
 {% for card in meeting_cards %}
-<section class="card space-y-2">
-  <h2 class="font-semibold">Yaklaşan toplantı</h2>
-  <p class="break-words"><a class="link text-sm" href="{% url 'club_detail' card.meeting.club_id %}">{{ card.meeting.club.name }}</a></p>
+<section class="card space-y-3 !border-emerald-200 !bg-emerald-50/60">
+  <div class="flex items-center justify-between gap-3">
+    <h2 class="eyebrow !font-sans">Yaklaşan toplantı</h2>
+    <a class="link min-w-0 truncate text-sm" href="{% url 'club_detail' card.meeting.club_id %}">{{ card.meeting.club.name }}</a>
+  </div>
   {% include "clubs/_meeting.html" %}
 </section>
 {% endfor %}
 
 {% if club_readings %}
-<section class="card space-y-2">
-  <h2 class="font-semibold">Kulübümde okunan</h2>
-  <ul class="space-y-1 text-sm">
+<section class="card">
+  <h2 class="section-title">Kulübümde okunan</h2>
+  <ul class="rows mt-1">
     {% for reading in club_readings %}
-    <li class="break-words"><a class="link" href="{% url 'club_detail' reading.club_id %}">{{ reading.club.name }}</a> · {{ reading.book.title }}</li>
+    <li><a class="row group" href="{% url 'club_detail' reading.club_id %}">
+      <span class="monogram" aria-hidden="true">{{ reading.club.name|first|upper }}</span>
+      <span class="min-w-0 flex-1"><span class="book-title block truncate">{{ reading.book.title }}</span><span class="muted block truncate">{{ reading.club.name }}</span></span>
+      {% include "_icon.html" with name="chevron" class="size-4 text-stone-400 group-hover:text-emerald-800" %}
+    </a></li>
     {% endfor %}
   </ul>
 </section>
 {% endif %}
 
-<section class="card space-y-2">
-  <h2 class="font-semibold">Ne okusam?</h2>
-  <p class="muted">Kütüphanene göre öneri al veya katalogda filtreyle ara.</p>
-  <a class="link text-sm" href="{% url 'discover' %}">Keşfet'e git</a>
-</section>
+<div class="grid grid-cols-2 gap-3">
+  <a class="card card-link space-y-2" href="{% url 'discover' %}">
+    <span class="flex size-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-900">{% include "_icon.html" with name="compass" %}</span>
+    <span class="block font-serif font-semibold">Ne okusam?</span>
+    <span class="muted block">Keşfet'te öneri al</span>
+  </a>
+  <a class="card card-link space-y-2" href="{% url 'stats' %}">
+    <span class="flex size-10 items-center justify-center rounded-xl bg-amber-100 text-amber-900">{% include "_icon.html" with name="chart" %}</span>
+    <span class="block font-serif font-semibold">İstatistiklerim</span>
+    <span class="muted block">Okuma yılına göz at</span>
+  </a>
+</div>
 
 {% if most_added %}
-<section class="card space-y-2">
-  <h2 class="font-semibold">En çok eklenenler</h2>
-  <ol class="space-y-1 text-sm">
-    {% for book in most_added %}<li>{{ forloop.counter }}. {{ book.title }} <span class="muted">· {{ book.author_names }}</span></li>{% endfor %}
+<section class="card">
+  <h2 class="section-title">En çok eklenenler</h2>
+  <ol class="rows mt-1">
+    {% for book in most_added %}
+    <li class="row"><span class="w-6 shrink-0 text-center font-serif text-xl font-bold text-emerald-800/60">{{ forloop.counter }}</span><span class="min-w-0"><span class="book-title block">{{ book.title }}</span><span class="muted block break-words">{{ book.author_names }}</span></span></li>
+    {% endfor %}
   </ol>
 </section>
 {% endif %}
-
-<p><a class="link" href="{% url 'stats' %}">İstatistiklerim</a></p>
 {% endblock %}
