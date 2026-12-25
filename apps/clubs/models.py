@@ -19,7 +19,7 @@ class Club(TimeStampedModel):
 
 class Membership(TimeStampedModel):
     class Role(models.TextChoices):
-        OWNER = "owner", "Sahip"
+        OWNER = "owner", "Yönetici"
         MEMBER = "member", "Üye"
 
     club = models.ForeignKey(Club, on_delete=models.CASCADE, related_name="memberships")

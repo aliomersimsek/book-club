@@ -10,7 +10,7 @@
   <form method="post">{% csrf_token %}<button class="btn">Kulübe katıl</button></form>
 </section>
 {% else %}
-<p class="empty">Bu davet bağlantısı artık geçerli değil. Kulübün sahibinden yeni bir bağlantı iste.</p>
+<p class="empty">Bu davet bağlantısı artık geçerli değil. Kulübün yöneticisinden yeni bir bağlantı iste.</p>
 {% endif %}
 <p><a class="link" href="{% url 'clubs' %}">Kulüplerime git</a></p>
 {% endblock %}

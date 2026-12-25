@@ -33,7 +33,7 @@ def delete_account(user):
     """Erase the user's personal data. Catalog books others rely on are kept."""
     if user.owned_clubs.exists():
         raise AccountError(
-            "Sahibi olduğun bir kulüp var. Sahipliği devretmeden veya kulübü silmeden "
+            "Yöneticisi olduğun bir kulüp var. Yöneticiliği devretmeden veya kulübü silmeden "
             "hesabını silemezsin."
         )
     profile = getattr(user, "profile", None)

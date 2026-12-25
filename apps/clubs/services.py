@@ -56,14 +56,14 @@ def _drop_member(club, user):
 @transaction.atomic
 def leave(club, user):
     if club.owner_id == user.pk:
-        raise ClubError("Ayrılmadan önce sahipliği devret veya kulübü sil.")
+        raise ClubError("Ayrılmadan önce yöneticiliği devret veya kulübü sil.")
     _drop_member(club, user)
 
 
 @transaction.atomic
 def remove_member(club, user):
     if club.owner_id == user.pk:
-        raise ClubError("Kulübün sahibi çıkarılamaz.")
+        raise ClubError("Kulübün yöneticisi çıkarılamaz.")
     _drop_member(club, user)
     # Otherwise the removed member could walk straight back in with a link they kept.
     club.invitations.filter(invited_user__isnull=True, status=Invitation.Status.PENDING).update(
@@ -75,7 +75,7 @@ def remove_member(club, user):
 def transfer_ownership(club, new_owner):
     member = club.memberships.filter(user=new_owner).first()
     if member is None or new_owner.pk == club.owner_id:
-        raise ClubError("Sahiplik yalnızca başka bir üyeye devredilebilir.")
+        raise ClubError("Yöneticilik yalnızca başka bir üyeye devredilebilir.")
     club.memberships.filter(user=club.owner_id).update(role=Role.MEMBER)
     member.role = Role.OWNER
     member.save(update_fields=["role", "updated_at"])

@@ -128,7 +128,7 @@
       <p class="break-words">{{ name }} <span class="muted">· {{ member.get_role_display }}</span></p>
       {% if is_owner and member.user_id != club.owner_id %}
       <div class="mt-1 flex gap-2">
-        <a class="btn-secondary" href="{% url 'transfer_club' club.pk member.user_id %}">Sahip yap</a>
+        <a class="btn-secondary" href="{% url 'transfer_club' club.pk member.user_id %}">Yönetici yap</a>
         <form method="post" action="{% url 'remove_member' club.pk member.user_id %}">{% csrf_token %}<button class="btn-secondary">Çıkar</button></form>
       </div>
       {% endif %}

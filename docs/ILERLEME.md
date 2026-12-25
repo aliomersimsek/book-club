@@ -72,7 +72,7 @@ Doğrulama (2026-12-25): 145 test SQLite ve Postgres 17'de geçti, `ruff` temiz.
 ### Faz 6
 - [x] Toplantı ertelenince ve iptal edilince davranış doğru.
 - [x] Gece yarısı çevresinde gün hesabı İstanbul saatine göre doğru.
-- [x] Üye olmayan toplantıyı göremiyor; yalnızca sahip değiştirebiliyor.
+- [x] Üye olmayan toplantıyı göremiyor; yalnızca yönetici değiştirebiliyor.
 
 Doğrulama (2026-12-25): 152 test SQLite ve Postgres 17'de geçti, `ruff` temiz. Tarayıcıda 360 px genişlikte geri sayım ve toplantı değiştirme denendi; iptal yalnızca testlerle. Motivasyon cümleleri eklendi (154 test, SQLite). Üretim migration'ı ve deploy yapıldı. Kullanıcı yayında toplantı ve geri sayımın çalıştığını bildirdi (2026-12-25).
 

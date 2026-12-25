@@ -292,13 +292,13 @@ def transfer(request, pk, user_pk):
     member = _member(club, user_pk)
     if request.method == "POST":
         _attempt(
-            request, lambda: services.transfer_ownership(club, member), "Sahiplik devredildi."
+            request, lambda: services.transfer_ownership(club, member), "Yöneticilik devredildi."
         )
         return _back(club)
     return render(request, "clubs/confirm.html", {
         "club": club,
-        "title": "Sahipliği devret",
-        "text": f"{services.display_name(member)} kulübün sahibi olacak; sen üye kalacaksın.",
+        "title": "Yöneticiliği devret",
+        "text": f"{services.display_name(member)} kulübün yöneticisi olacak; sen üye kalacaksın.",
         "button": "Devret",
     })
 

@@ -184,15 +184,15 @@ ISBN arama sırası: yerel veritabanı → Google Books → Open Library → ell
 Aynı kitap zaten kütüphanedeyse yeni kayıt açılmaz; mevcut kayıt gösterilir.
 
 ### 6.5 Kitap kulübü
-- Kullanıcı kulüp kurar ve sahibi olur. Davet iki yolla yapılır: kullanıcı adıyla (uygulama içi bildirim) veya 7 gün geçerli, iptal edilebilir bağlantıyla.
-- Yalnızca üyeler kulüp içeriğini görür. Sahip; üye çıkarabilir, kitap seçebilir, toplantı belirleyebilir. Sahip ayrılmadan önce sahipliği devreder veya kulübü siler.
-- **Ortak kitap:** Sahip kitabı seçince üyelere bildirim gider. Her üye "Okumaya başla" ile kitabı kütüphanesine ekler; kitap zaten varsa mevcut kayıt bağlanır.
+- Kullanıcı kulüp kurar ve yöneticisi olur. Davet iki yolla yapılır: kullanıcı adıyla (uygulama içi bildirim) veya 7 gün geçerli, iptal edilebilir bağlantıyla.
+- Yalnızca üyeler kulüp içeriğini görür. Yönetici; üye çıkarabilir, kitap seçebilir, toplantı belirleyebilir. Yönetici ayrılmadan önce yöneticiliği devreder veya kulübü siler.
+- **Ortak kitap:** Yönetici kitabı seçince üyelere bildirim gider. Her üye "Okumaya başla" ile kitabı kütüphanesine ekler; kitap zaten varsa mevcut kayıt bağlanır.
 - **İlerleme panosu:** Her üyenin adı, avatarı ve okuma **yüzdesi** görünür (baskılar farklı olduğundan sayfa değil yüzde esastır). Başlamayan üye "Henüz başlamadı", bırakan "Yarım bıraktı" olarak görünür. Diğer kitapları, puanları ve özel yorumları gösterilmez.
-- **Öneri:** Her üye not ekleyerek kitap önerebilir; üyeler 1–5 puan verir ve puanını değiştirebilir. Öneren kendi önerisini puanlayamaz. Liste ortalama puan, sonra oy sayısına göre sıralanır. Sahip bir öneriyi tek tıkla sıradaki ortak kitap yapabilir.
+- **Öneri:** Her üye not ekleyerek kitap önerebilir; üyeler 1–5 puan verir ve puanını değiştirebilir. Öneren kendi önerisini puanlayamaz. Liste ortalama puan, sonra oy sayısına göre sıralanır. Yönetici bir öneriyi tek tıkla sıradaki ortak kitap yapabilir.
 - Kulüpte seçilen veya önerilen elle girilmiş kitap yalnızca o kulübün üyelerine görünür.
 
 ### 6.6 Toplantı ve geri sayım
-- Sahip tarih, saat, yer veya bağlantı belirler; değişiklik ve iptalde üyelere uygulama içi bildirim gider. Kulübün aynı anda tek yaklaşan toplantısı olur.
+- Yönetici tarih, saat, yer veya bağlantı belirler; değişiklik ve iptalde üyelere uygulama içi bildirim gider. Kulübün aynı anda tek yaklaşan toplantısı olur.
 - Ana sayfada ve kulüp sayfasında geri sayım gösterilir. Gün hesabı İstanbul saatine göredir.
 - Üyenin kalan sayfasından günlük hedef hesaplanır ("Günde 18 sayfayla toplantıya yetişirsin"). Geride kalanı utandıran dil kullanılmaz; bitiren tebrik edilir.
 - Geri sayımın altında, üyenin durumuna uyan ve her gün değişen hazır bir motivasyon cümlesi gösterilir (en az 30 Türkçe cümle).
@@ -346,7 +346,7 @@ Her listede boş durum, yükleniyor ve hata görünümü olsun. Grafikler sayıs
 **Kabul kriterleri**
 - [ ] Toplantı ertelenince ve iptal edilince davranış doğru.
 - [ ] Gece yarısı çevresinde gün hesabı İstanbul saatine göre doğru.
-- [ ] Üye olmayan toplantıyı göremiyor; yalnızca sahip değiştirebiliyor.
+- [ ] Üye olmayan toplantıyı göremiyor; yalnızca yönetici değiştirebiliyor.
 
 ### Faz 7: İstatistik ve rozet
 - Bölüm 6.7 ve 6.8.
