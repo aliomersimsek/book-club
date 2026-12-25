@@ -9,7 +9,7 @@
 | 2 | Katalog ve kütüphane | Yayında, kullanıcı denedi; Google Books canlı denemesi bekliyor |
 | 3 | Barkod ve QR | Yayında, kullanıcı telefonda denedi |
 | 4 | Keşfet (yapay zekâsız) | Yayında, kullanıcı denedi |
-| 5 | Kitap kulübü | Yerelde uygulandı; yayın onayı bekliyor |
+| 5 | Kitap kulübü | Yayında; kullanıcı denemesi bekliyor |
 | 6 | Toplantı ve hatırlatma | Başlamadı |
 | 7 | İstatistik ve rozet | Başlamadı |
 | 8 | Yayına hazırlık | Başlamadı |
@@ -67,7 +67,7 @@ Düzeltme (2026-12-25): kullanıcı yayında filtrenin sonuç bulamadığını b
 - [x] Üye olmayan kulüp sayfasını göremiyor.
 - [x] Üye başına öneri başına tek puan var.
 
-Doğrulama (2026-12-25): 145 test SQLite ve Postgres 17'de geçti, `ruff` temiz. Tarayıcıda 360 px genişlikte bağlantı oluşturma, öneri, okumaya başlama, öneriyi ortak kitap yapma ve ikinci üyede bildirim denendi. Davete katılma yalnızca testlerle denendi. Doğrulanmadı: üretim migration'ı, yayın, gerçek telefon.
+Doğrulama (2026-12-25): 145 test SQLite ve Postgres 17'de geçti, `ruff` temiz. Tarayıcıda 360 px genişlikte bağlantı oluşturma, öneri, okumaya başlama, öneriyi ortak kitap yapma ve ikinci üyede bildirim denendi. Davete katılma yalnızca testlerle denendi. Üretim migration'ı ve deploy yapıldı (2026-12-25). Doğrulanmadı: yayında giriş yapılmış kulüp akışı, gerçek telefon.
 
 ### Faz 6
 - [ ] 7 / 3 / 1 / 0 gün hatırlatmaları sahte saatle test ediliyor.

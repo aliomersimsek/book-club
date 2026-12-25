@@ -36,4 +36,4 @@ Kalanlar:
 
 Barkod ve QR yerelde uygulandı; kapak tanıma projeden çıkarıldı. Yayında; kullanıcı telefonda barkod okuttu (telefon ve tarayıcı belirtilmedi).
 
-Faz 4 yapay zekâsız Keşfet olarak yayında ve kullanıcı denedi. Faz 5 (kitap kulübü) yerelde uygulandı; üretim migration'ı (`clubs.0002`, `notifications.0001`) ve yayın onay bekliyor. Sıra: önce migration, sonra push.
+Faz 4 yapay zekâsız Keşfet olarak yayında ve kullanıcı denedi. Faz 5 (kitap kulübü) yayında; kullanıcı denemesi bekliyor. Sıradaki iş: Faz 6 (toplantı ve hatırlatma) planı.
