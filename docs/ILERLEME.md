@@ -7,7 +7,7 @@
 | 0 | Prototip (yerel) | Uygulandı; kullanıcı incelemesi ve onayı bekliyor |
 | 1 | Altyapı ve giriş | Google hariç tamamlandı ve yayında doğrulandı |
 | 2 | Katalog ve kütüphane | Yayında, kullanıcı denedi; Google Books canlı denemesi bekliyor |
-| 3 | Barkod ve QR | Yerelde uygulandı; yayın ve telefon testi bekliyor |
+| 3 | Barkod ve QR | Yayında; telefon testi bekliyor |
 | 4 | Yapay zekâ asistanı | Başlamadı |
 | 5 | Kitap kulübü | Başlamadı |
 | 6 | Toplantı ve hatırlatma | Başlamadı |
