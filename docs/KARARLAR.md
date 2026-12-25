@@ -30,3 +30,6 @@
 | 2026-12-25 | Seçilen arama sonucu sunucu önbelleğinden okunur, formdan veya yeniden istekle alınmaz. | Uydurma kayıt engellenir, ek dış istek yapılmaz. |
 | 2026-12-25 | Elle eklenen kitap kütüphaneden kaldırılınca, başka yerde kullanılmıyorsa kapağıyla silinir. | Kimsenin göremeyeceği kayıt birikmez. |
 | 2026-12-25 | Google Books "powered by Google" logosu henüz eklenmedi; kaynak adı ve kitap bağlantısı gösteriliyor. | Logo indirmek için kullanıcı onayı gerekiyor; yayında Google araması açılmadan eklenmeli. |
+| 2026-12-25 | Kapak fotoğrafından tanıma projeden çıkarıldı; ücretli servis eklenmez. Elle girişte kapak görseli yükleme kalır. | Kullanıcı isteği. |
+| 2026-12-25 | Barkod için `barcode-detector` 3.2.6 ve `zxing-wasm` 3.1.9 (MIT) `static/vendor` altından sunulur; çözümleme tarayıcıda yapılır. | iOS Safari'de `BarcodeDetector` güvenilir değil; dış sunucuya istek gitmez. |
+| 2026-12-25 | Okunan kod sunucuya POST ile gider, yalnızca ISBN ayıklanır. | QR içeriği kişisel olabilir; adres çubuğuna ve loglara yazılmasın. |

@@ -7,7 +7,7 @@
 | 0 | Prototip (yerel) | Uygulandı; kullanıcı incelemesi ve onayı bekliyor |
 | 1 | Altyapı ve giriş | Google hariç tamamlandı ve yayında doğrulandı |
 | 2 | Katalog ve kütüphane | Yayında, kullanıcı denedi; Google Books canlı denemesi bekliyor |
-| 3 | Barkod, QR, kapak fotoğrafı | Başlamadı |
+| 3 | Barkod ve QR | Yerelde uygulandı; yayın ve telefon testi bekliyor |
 | 4 | Yapay zekâ asistanı | Başlamadı |
 | 5 | Kitap kulübü | Başlamadı |
 | 6 | Toplantı ve hatırlatma | Başlamadı |
@@ -44,11 +44,14 @@ Yayın (2026-12-25): `catalog.0003` üretime uygulandı, deploy başarılı; `/h
 
 ### Faz 3
 - [ ] Gerçek kitap barkodu Android Chrome ve iOS Safari'de okunuyor (cihaz testini kullanıcı yapar).
-- [ ] Kamera izni yokken diğer yollar kullanılabiliyor.
-- [ ] Kapak tanımada kullanıcı onayı olmadan kitap eklenmiyor; fotoğraf saklanmıyor.
-- [ ] Kota dolunca anlaşılır mesaj çıkıyor.
+- [x] Kamera izni yokken diğer yollar kullanılabiliyor.
+
+Doğrulama (2026-12-25): 111 test (SQLite) geçti, `ruff` temiz; veritabanı değişikliği yok. Tarayıcıda 360 px genişlikte sahte kamera akışındaki çizilmiş EAN-13 barkod ve yüklenen QR görseli okundu; izin reddi taklit edildiğinde yönlendirme mesajı çıktı. Doğrulanmadı: gerçek kamera, Android Chrome, iOS Safari, yayın.
 
 ### Faz 4
+Ücretli Claude API gerektirir; kullanıcı ücretli bir şey istemediği için yapılıp yapılmayacağı karar bekliyor.
+
+- [ ] Kota dolunca anlaşılır mesaj çıkıyor.
 - [ ] "300 sayfadan kısa, Türkçe bilim kurgu öner" isteği filtreye uygun ve katalogda bulunan kitaplar döndürüyor.
 - [ ] Popüler listede kaynak ve tarih görünüyor.
 - [ ] Öneriler kütüphanedeki kitapları içermiyor.

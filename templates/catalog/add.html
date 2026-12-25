@@ -4,10 +4,9 @@
 {% block content %}
 <h1 class="text-2xl font-bold">Kitap ekle</h1>
 <div x-data="{ tab: '{{ tab }}' }" class="space-y-4">
-  <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+  <div class="grid grid-cols-3 gap-2">
     <button type="button" @click="tab = 'search'" :class="tab === 'search' ? 'btn' : 'btn-secondary'" :aria-pressed="tab === 'search'" class="min-w-0">Arama</button>
     <button type="button" @click="tab = 'scan'" :class="tab === 'scan' ? 'btn' : 'btn-secondary'" :aria-pressed="tab === 'scan'" class="min-w-0">Barkod / QR</button>
-    <button type="button" @click="tab = 'photo'" :class="tab === 'photo' ? 'btn' : 'btn-secondary'" :aria-pressed="tab === 'photo'" class="min-w-0">Kapak fotoğrafı</button>
     <button type="button" @click="tab = 'manual'" :class="tab === 'manual' ? 'btn' : 'btn-secondary'" :aria-pressed="tab === 'manual'" class="min-w-0">Elle giriş</button>
   </div>
 
@@ -33,20 +32,19 @@
     <button class="btn w-full">Kütüphaneme ekle</button>
   </form>
 
-  <section class="card space-y-3 text-center" x-show="tab === 'scan'" x-cloak>
-    {% include "_sample_badge.html" %}
-    <div class="mx-auto flex h-40 max-w-xs items-center justify-center rounded-lg bg-stone-800 text-sm text-white">Kamera önizlemesi burada olacak</div>
-    <p class="muted">Kitabın arkasındaki barkod okutulacak. Tarama Faz 3'te çalışacak.</p>
-    <button type="button" class="btn w-full" disabled>Taramayı başlat</button>
-  </section>
-
-  <section class="card space-y-3" x-show="tab === 'photo'" x-cloak>
-    {% include "_sample_badge.html" %}
-    <p class="muted">Kapak fotoğrafından tanıma Faz 3'te çalışacak. Örnek adaylar:</p>
-    <ul class="space-y-2">
-      <li class="flex items-center justify-between gap-2"><span class="text-sm">Kürk Mantolu Madonna · Sabahattin Ali</span><button type="button" class="btn-secondary" disabled>Seç</button></li>
-      <li class="flex items-center justify-between gap-2"><span class="text-sm">İçimizdeki Şeytan · Sabahattin Ali</span><button type="button" class="btn-secondary" disabled>Seç</button></li>
-    </ul>
+  <section id="scanner" class="card space-y-3" x-show="tab === 'scan'" {% if tab != "scan" %}x-cloak{% endif %} data-wasm="{% static 'vendor/zxing_reader-3.1.9.wasm' %}">
+    <p class="muted">Kitabın arkasındaki barkodu veya ISBN içeren bir QR kodu okut.</p>
+    <video class="w-full rounded-lg bg-stone-800" playsinline muted hidden></video>
+    <button type="button" class="btn w-full" data-start>Kamerayla tara</button>
+    <button type="button" class="btn-secondary w-full" data-stop hidden>Taramayı durdur</button>
+    <label>Kamera yerine barkod fotoğrafı
+      <input type="file" accept="image/*">
+    </label>
+    <p class="muted" data-status role="status" aria-live="polite"></p>
+    <form method="post" action="{% url 'scan_code' %}">
+      {% csrf_token %}
+      <input type="hidden" name="code">
+    </form>
   </section>
 
   <section class="space-y-3" x-show="tab === 'search'" {% if tab != "search" %}x-cloak{% endif %}>
@@ -54,4 +52,6 @@
   </section>
 </div>
 <script src="{% static 'js/shrink.js' %}" defer></script>
+<script src="{% static 'vendor/barcode-detector-3.2.6.min.js' %}" defer></script>
+<script src="{% static 'js/scan.js' %}" defer></script>
 {% endblock %}

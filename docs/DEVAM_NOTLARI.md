@@ -35,3 +35,9 @@ Kalanlar:
 - Yayında silme ve kapak yükleme denemesi (ayrıca bildirilmedi).
 - `GOOGLE_BOOKS_API_KEY` girilince canlı Google Books denemesi.
 - Google logosu (indirmeden önce sorulacak).
+
+## Faz 3 durumu (2026-12-25)
+
+Barkod ve QR yerelde uygulandı; kapak tanıma projeden çıkarıldı. Yayın ve gerçek telefon testi bekliyor.
+
+Karar bekleyen: Faz 4 (yapay zekâ asistanı) ücretli Claude API istiyor; kullanıcı ücretli bir şey istemiyor.

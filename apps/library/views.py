@@ -1,11 +1,13 @@
 from django.contrib import messages
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from apps.assistant.sample_data import POPULAR, RECOMMENDATIONS
 from apps.catalog import services as catalog
 from apps.catalog.forms import ManualBookForm, PickForm, SearchForm
+from apps.catalog.isbn import extract_isbn
 from apps.catalog.models import Book, Genre
 from apps.clubs.sample_data import MEETING
 from config.images import ImageError, reencode
@@ -98,8 +100,18 @@ def add_book(request):
     return render(request, "catalog/add.html", {
         "form": form,
         "search_form": SearchForm(),
-        "tab": "manual" if request.method == "POST" or isbn else "search",
+        "tab": "manual" if request.method == "POST" or isbn
+        else "scan" if request.GET.get("tab") == "scan" else "search",
     })
+
+
+@require_POST
+def scan_code(request):
+    isbn = extract_isbn(request.POST.get("code", "")[:500])
+    if not isbn:
+        messages.info(request, "Bu kodda kitap bilgisi yok.")
+        return redirect(f"{reverse('add_book')}?tab=scan")
+    return redirect(f"{reverse('search_books')}?q={isbn}")
 
 
 def search(request):

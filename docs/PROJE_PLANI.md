@@ -32,7 +32,7 @@ Kullanıcıların okudukları kitapları takip ettiği, yapay zekâdan öneri al
 |---|---|
 | Hesap | Kullanıcı adı + şifre veya Google ile giriş |
 | Kütüphane | Dört sekmede kitap takibi, puan, yorum, okuma tarihi, sayfa ilerlemesi |
-| Hızlı ekleme | Barkod/QR tarama, kapak fotoğrafı, arama, elle giriş |
+| Hızlı ekleme | Barkod/QR tarama, arama, elle giriş |
 | Yapay zekâ asistanı | Güncel popüler kitaplar, filtreli arama, kişisel öneri |
 | Kitap kulübü | Davet, ortak kitap, üye ilerlemesi, öneri ve puanlama |
 | Toplantı | Tarih belirleme, yaklaşınca hatırlatma ve motivasyon mesajı |
@@ -178,9 +178,8 @@ Tüm modellerde `created_at` ve `updated_at` vardır. Zamanlar UTC saklanır, `E
 
 ### 6.4 Kitap ekleme
 1. **Barkod / QR:** Kitap arkasındaki kod genellikle QR değil, EAN-13 barkodudur (ISBN; 978/979 ile başlar). Tarayıcı ikisini de okusun. QR içinde ISBN veya ISBN içeren bir bağlantı varsa ISBN çıkarılır; yoksa "Bu kodda kitap bilgisi yok" denir. QR'daki bağlantı otomatik açılmaz ve sunucudan istek atılmaz. ISBN kontrol basamağı doğrulanır.
-2. **Kapak fotoğrafı:** Fotoğraf Claude görüntü analizine gönderilir; ad, yazar ve güven düzeyi alınır, katalogda aranır, en fazla 5 aday gösterilir. Kullanıcı seçmeden kitap eklenmez. Tanıma fotoğrafı saklanmaz.
-3. **Arama:** Ad, yazar veya ISBN.
-4. **Elle giriş:** Hiçbir kaynakta yoksa ad ve yazar zorunlu, gerisi isteğe bağlı.
+2. **Arama:** Ad, yazar veya ISBN.
+3. **Elle giriş:** Hiçbir kaynakta yoksa ad ve yazar zorunlu, gerisi isteğe bağlı.
 
 ISBN arama sırası: yerel veritabanı → Google Books → Open Library → elle giriş (ISBN dolu gelir). Türkçe kitaplarda dış kaynak eksik kalabileceği için elle giriş birinci sınıf bir yoldur. Kamera izni reddedilirse ISBN yazma ve galeriden fotoğraf seçme sunulur. Kamera yalnızca HTTPS veya `localhost` üzerinde çalışır.
 
@@ -233,7 +232,7 @@ Model adları ortam değişkeninden okunur, koda gömülmez.
 | İş | Önerilen model | Fiyat (1M token, girdi / çıktı) |
 |---|---|---|
 | Asistan, öneri, popüler liste | `claude-sonnet-5-6` | 2 $ / 10 $ |
-| Kapak tanıma, motivasyon cümlesi | `claude-haiku-5-5` | 0,10 $ / 0,50 $'dan başlayan |
+| Motivasyon cümlesi | `claude-haiku-5-5` | 0,10 $ / 0,50 $'dan başlayan |
 
 Web araması ayrıca ücretlidir (1.000 arama yaklaşık 10 $). Fiyatlar Aralık 2026 itibarıyladır; kesin değer için resmî fiyat sayfasına bak.
 
@@ -259,7 +258,7 @@ Google Books'ta "güncel popüler" listesi yoktur. Bu yüzden günlük cron, lis
 - Üçten az kitabı olan kullanıcıya önce birkaç tür seçtirilir. Sonuç saklanır; "Yenile" denince yeniden üretilir.
 
 ### Kota ve kapatma
-Kullanıcı başına günlük sınır (ayarlanabilir): 20 asistan mesajı, 5 öneri yenileme, 20 kapak tanıma. Ayrıca tüm uygulama için günlük üst sınır bulunur. `AI_ENABLED=false` olunca uygulamanın geri kalanı sorunsuz çalışır.
+Kullanıcı başına günlük sınır (ayarlanabilir): 20 asistan mesajı, 5 öneri yenileme. Ayrıca tüm uygulama için günlük üst sınır bulunur. `AI_ENABLED=false` olunca uygulamanın geri kalanı sorunsuz çalışır.
 
 ---
 
@@ -273,7 +272,7 @@ Mobil öncelikli (360 px'den başlayarak). Mobilde alt menü: **Ana sayfa, Küt�
 | Ana sayfa | Okunan kitaplar ve hızlı sayfa güncelleme, yaklaşan toplantı, öneriler, popülerler |
 | Kütüphane | Dört sekme, arama, filtre, sıralama |
 | Kitap detayı | Bilgiler, durum, ilerleme, puan, yorum, okuma ayı/yılı, herkese açık yorumlar |
-| Kitap ekle | Barkod/QR, kapak fotoğrafı, arama, elle giriş |
+| Kitap ekle | Barkod/QR, arama, elle giriş |
 | Keşfet / Asistan | Sohbet, filtre formu, popüler listeler, öneriler |
 | Kulüpler | Kulüp listesi, kulüp kurma, davetler |
 | Kulüp detayı | Ortak kitap, ilerleme panosu, toplantı, öneriler, üyeler |
@@ -293,7 +292,7 @@ Her listede boş durum, yükleniyor ve hata görünümü olsun. Grafikler sayıs
 - Yüklemede tür, boyut ve gerçek görüntü içeriği denetlenir; konum bilgisi (EXIF) silinir.
 - Üretimde: `DEBUG=False`, HTTPS, güvenli çerez, CSRF, dar `ALLOWED_HOSTS`, güvenlik başlıkları.
 - Herkese açık yorumlar yönetici panelinden gizlenebilir.
-- Hesap silinince kişisel veriler silinir. Yayından önce gizlilik/KVKK metni hazırlanır; kitap listesi özeti ve kapak fotoğrafının Claude API'ye gönderildiği belirtilir. Metni kullanıcı veya hukukçusu onaylar.
+- Hesap silinince kişisel veriler silinir. Yayından önce gizlilik/KVKK metni hazırlanır; kitap listesi özetinin Claude API'ye gönderildiği belirtilir. Metni kullanıcı veya hukukçusu onaylar.
 
 ---
 
@@ -338,18 +337,17 @@ Her listede boş durum, yükleniyor ve hata görünümü olsun. Grafikler sayıs
 - [ ] Kitap onayla kütüphaneden kaldırılıyor; başkasının kaydı kaldırılamıyor.
 - [ ] Özel yorum başka kullanıcıya hiçbir yerde görünmüyor.
 
-### Faz 3: Barkod, QR ve kapak fotoğrafı
-- Tarama ekranı, ISBN doğrulama, istemcide küçültme.
-- Claude servis katmanı, kota, kapak tanıma.
+### Faz 3: Barkod ve QR
+- Tarama ekranı, barkod fotoğrafı yükleme, ISBN doğrulama.
+- Kapak fotoğrafından tanıma projeden çıkarıldı (ücretli API gerektiriyordu).
 
 **Kabul kriterleri**
 - [ ] Gerçek kitap barkodu Android Chrome ve iOS Safari'de okunuyor (cihaz testini kullanıcı yapar).
 - [ ] Kamera izni yokken diğer yollar kullanılabiliyor.
-- [ ] Kapak tanımada kullanıcı onayı olmadan kitap eklenmiyor; fotoğraf saklanmıyor.
-- [ ] Kota dolunca anlaşılır mesaj çıkıyor.
 
 ### Faz 4: Yapay zekâ asistanı
-- Sohbet, araçlar, popüler liste yenileme, iki modlu öneri, kullanım kaydı.
+- Claude servis katmanı, kota, sohbet, araçlar, popüler liste yenileme, iki modlu öneri, kullanım kaydı.
+- [ ] Kota dolunca anlaşılır mesaj çıkıyor.
 
 **Kabul kriterleri**
 - [ ] "300 sayfadan kısa, Türkçe bilim kurgu öner" isteği filtreye uygun ve katalogda bulunan kitaplar döndürüyor.
@@ -408,8 +406,8 @@ Her listede boş durum, yükleniyor ve hata görünümü olsun. Grafikler sayıs
 | `SUPABASE_S3_ENDPOINT`, `SUPABASE_S3_REGION`, `SUPABASE_S3_ACCESS_KEY`, `SUPABASE_S3_SECRET_KEY`, `SUPABASE_BUCKET` | 1 | Dosya depolama |
 | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | 1 | SMTP: şifre sıfırlama, hatırlatma |
 | `GOOGLE_BOOKS_API_KEY` | 2 | Kitap arama |
-| `ANTHROPIC_API_KEY` | 3 | Claude API anahtarı (uygulama sahibinin) |
-| `AI_ENABLED`, `CLAUDE_MODEL_MAIN`, `CLAUDE_MODEL_FAST`, `AI_DAILY_GLOBAL_LIMIT` | 3 | Yapay zekâ ayarları |
+| `ANTHROPIC_API_KEY` | 4 | Claude API anahtarı (uygulama sahibinin) |
+| `AI_ENABLED`, `CLAUDE_MODEL_MAIN`, `CLAUDE_MODEL_FAST`, `AI_DAILY_GLOBAL_LIMIT` | 4 | Yapay zekâ ayarları |
 | `CRON_SECRET` | 4 | Günlük görev ucu |
 
 Üretim, önizleme ve yerel ortam ayrı değerler kullansın; önizleme yayını üretim veritabanına bağlanmasın.
@@ -422,8 +420,8 @@ Claude Code ilgili faz başlarken bu adımları hatırlatır ve hazır olmasın�
 
 - **Faz 1:** Supabase projesi, Vercel hesabı ve GitHub deposu; Google Cloud'da OAuth istemcisi (yerel ve yayın dönüş adresleri); SMTP hizmeti.
 - **Faz 2:** Google Cloud'da Books API'yi açıp anahtar oluşturma.
-- **Faz 3:** Claude Console'da API anahtarı ve aylık harcama sınırı; gerçek telefonlarda tarama testi.
-- **Faz 4:** Claude Console'da web aramasını etkinleştirme.
+- **Faz 3:** Gerçek telefonlarda tarama testi.
+- **Faz 4:** Claude Console'da API anahtarı, aylık harcama sınırı ve web aramasını etkinleştirme.
 - **Faz 8:** Alan adı, gizlilik/KVKK metni onayı. Vercel Hobby planı yalnızca kişisel ve ticari olmayan kullanım içindir; ticari yayında Pro gerekir.
 
 ---
