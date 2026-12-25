@@ -1,22 +1,39 @@
 {% extends "base.html" %}
 {% block title %}Kulüpler{% endblock %}
 {% block content %}
-<div class="flex items-center justify-between gap-2"><h1 class="text-2xl font-bold">Kulüpler</h1>{% include "_sample_badge.html" %}</div>
-<a href="{% url 'club_detail' %}" class="card block">
-  <p class="font-semibold text-emerald-800 underline">{{ club.name }}</p>
-  <p class="muted">Ortak kitap: {{ club.book }}</p>
-</a>
-<section class="card space-y-2">
+<h1 class="text-2xl font-bold">Kulüpler</h1>
+
+{% if invitations %}
+<section class="card space-y-3">
   <h2 class="font-semibold">Davetler</h2>
-  {% for invite in invitations %}
-  <p class="text-sm">{{ invite.by }} seni <strong>{{ invite.club }}</strong> kulübüne davet etti.</p>
-  <div class="flex gap-2"><button type="button" class="btn" disabled>Katıl</button><button type="button" class="btn-secondary" disabled>Reddet</button></div>
-  {% empty %}<p class="empty">Bekleyen davet yok.</p>{% endfor %}
+  {% for invite, by in invitations %}
+  <div class="space-y-2">
+    <p class="text-sm break-words">{{ by }} seni <strong>{{ invite.club.name }}</strong> kulübüne davet etti.</p>
+    <form method="post" action="{% url 'answer_invitation' invite.pk %}" class="flex gap-2">
+      {% csrf_token %}
+      <button class="btn" name="answer" value="accept">Katıl</button>
+      <button class="btn-secondary" name="answer" value="decline">Reddet</button>
+    </form>
+  </div>
+  {% endfor %}
 </section>
+{% endif %}
+
+{% for club in clubs %}
+<a href="{% url 'club_detail' club.pk %}" class="card block">
+  <p class="font-semibold text-emerald-800 underline break-words">{{ club.name }}</p>
+  <p class="muted break-words">{% if club.reading %}Ortak kitap: {{ club.reading.book.title }}{% else %}Henüz ortak kitap yok{% endif %}</p>
+</a>
+{% empty %}
+<p class="empty">Henüz bir kulübün yok. Aşağıdan kurabilir veya bir davetle katılabilirsin.</p>
+{% endfor %}
+
 <section class="card space-y-2">
   <h2 class="font-semibold">Kulüp kur</h2>
-  <label class="block">Kulüp adı<input type="text"></label>
-  <label class="block">Açıklama<textarea rows="2"></textarea></label>
-  <button type="button" class="btn" disabled>Kur (Faz 5'te)</button>
+  <form method="post" class="space-y-2">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button class="btn">Kur</button>
+  </form>
 </section>
 {% endblock %}

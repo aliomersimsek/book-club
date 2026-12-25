@@ -3,7 +3,7 @@ import uuid
 from django.db import transaction
 
 from apps.catalog.models import Book
-from apps.catalog.services import delete_unused_own_books
+from apps.catalog.services import delete_unused_own_books, hand_over_own_books
 from config.images import ImageError, reencode
 
 AVATAR_SIZE = 512
@@ -41,9 +41,12 @@ def delete_account(user):
     storage = profile.avatar.storage if profile else None
 
     with transaction.atomic():
-        own_books = list(Book.objects.filter(created_by=user).values_list("pk", flat=True))
+        # Books are settled before the user goes: an ownerless manual book would be shared.
+        user.user_books.all().delete()
+        user.suggestion_set.all().delete()
+        delete_unused_own_books(Book.objects.filter(created_by=user))
+        hand_over_own_books(user)
         user.delete()
-        delete_unused_own_books(Book.objects.filter(pk__in=own_books))
 
     if avatar:
         storage.delete(avatar)

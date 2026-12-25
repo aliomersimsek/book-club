@@ -9,7 +9,7 @@
 | 2 | Katalog ve kütüphane | Yayında, kullanıcı denedi; Google Books canlı denemesi bekliyor |
 | 3 | Barkod ve QR | Yayında, kullanıcı telefonda denedi |
 | 4 | Keşfet (yapay zekâsız) | Yayında, kullanıcı denedi |
-| 5 | Kitap kulübü | Başlamadı |
+| 5 | Kitap kulübü | Yerelde uygulandı; yayın onayı bekliyor |
 | 6 | Toplantı ve hatırlatma | Başlamadı |
 | 7 | İstatistik ve rozet | Başlamadı |
 | 8 | Yayına hazırlık | Başlamadı |
@@ -62,10 +62,12 @@ Doğrulama (2026-12-25): 122 test (SQLite) geçti, `ruff` temiz; veritabanı de�
 Düzeltme (2026-12-25): kullanıcı yayında filtrenin sonuç bulamadığını bildirdi (katalog küçük). Filtre artık Open Library'de de arıyor; 125 test geçti, "polisiye, en çok 500" ve "kişisel gelişim, Türkçe, en çok 300" yerelde sonuç verdi. Ardından Google Books listesi eklendi (kullanıcı isteği). Yayına alındı ve kullanıcı filtrenin sonuç verdiğini bildirdi.
 
 ### Faz 5
-- [ ] Davet bağlantısı süre dolunca veya iptal edilince çalışmıyor.
-- [ ] Bir üye sayfa girince panodaki yüzdesi güncelleniyor; farklı baskılar doğru hesaplanıyor.
-- [ ] Üye olmayan kulüp sayfasını göremiyor.
-- [ ] Üye başına öneri başına tek puan var.
+- [x] Davet bağlantısı süre dolunca veya iptal edilince çalışmıyor.
+- [x] Bir üye sayfa girince panodaki yüzdesi güncelleniyor; farklı baskılar doğru hesaplanıyor.
+- [x] Üye olmayan kulüp sayfasını göremiyor.
+- [x] Üye başına öneri başına tek puan var.
+
+Doğrulama (2026-12-25): 145 test SQLite ve Postgres 17'de geçti, `ruff` temiz. Tarayıcıda 360 px genişlikte bağlantı oluşturma, öneri, okumaya başlama, öneriyi ortak kitap yapma ve ikinci üyede bildirim denendi. Davete katılma yalnızca testlerle denendi. Doğrulanmadı: üretim migration'ı, yayın, gerçek telefon.
 
 ### Faz 6
 - [ ] 7 / 3 / 1 / 0 gün hatırlatmaları sahte saatle test ediliyor.

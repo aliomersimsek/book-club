@@ -1,6 +1,6 @@
 # Devam notları (2026-12-24 oturumu)
 
-Sıradaki iş: **Faz 2'nin kalanları, ardından Faz 3 planı**.
+Güncel durum en alttaki bölümde.
 Faz durumu: [ILERLEME.md](ILERLEME.md) · Kararlar: [KARARLAR.md](KARARLAR.md)
 
 ## Yapılanlar
@@ -36,4 +36,4 @@ Kalanlar:
 
 Barkod ve QR yerelde uygulandı; kapak tanıma projeden çıkarıldı. Yayında; kullanıcı telefonda barkod okuttu (telefon ve tarayıcı belirtilmedi).
 
-Faz 4 yapay zekâsız Keşfet olarak yayında ve kullanıcı denedi. Sıradaki iş: Faz 5 (kitap kulübü) planı.
+Faz 4 yapay zekâsız Keşfet olarak yayında ve kullanıcı denedi. Faz 5 (kitap kulübü) yerelde uygulandı; üretim migration'ı (`clubs.0002`, `notifications.0001`) ve yayın onay bekliyor. Sıra: önce migration, sonra push.

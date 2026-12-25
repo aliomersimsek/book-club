@@ -16,13 +16,16 @@
   {% endfor %}
 </section>
 
-<section class="card space-y-1">
-  <div class="flex items-center justify-between gap-2"><h2 class="font-semibold">Yaklaşan toplantı</h2>{% include "_sample_badge.html" %}</div>
-  <p class="text-2xl font-bold text-emerald-800">{{ meeting.days_left }} gün kaldı</p>
-  <p class="muted">{{ meeting.club }} · {{ meeting.when }}</p>
-  <p class="text-sm">{{ meeting.message }}</p>
-  <a class="link text-sm" href="{% url 'club_detail' %}">Kulübe git</a>
+{% if club_readings %}
+<section class="card space-y-2">
+  <h2 class="font-semibold">Kulübümde okunan</h2>
+  <ul class="space-y-1 text-sm">
+    {% for reading in club_readings %}
+    <li class="break-words"><a class="link" href="{% url 'club_detail' reading.club_id %}">{{ reading.club.name }}</a> · {{ reading.book.title }}</li>
+    {% endfor %}
+  </ul>
 </section>
+{% endif %}
 
 <section class="card space-y-2">
   <h2 class="font-semibold">Ne okusam?</h2>

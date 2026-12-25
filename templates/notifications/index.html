@@ -1,15 +1,22 @@
 {% extends "base.html" %}
 {% block title %}Bildirimler{% endblock %}
 {% block content %}
-<div class="flex items-center justify-between gap-2"><h1 class="text-2xl font-bold">Bildirimler</h1>{% include "_sample_badge.html" %}</div>
+<h1 class="text-2xl font-bold">Bildirimler</h1>
 <ul class="space-y-2">
   {% for item in notifications %}
-  <li class="card {% if not item.read %}border-l-4 border-l-emerald-700{% endif %}">
-    <p class="text-sm font-semibold">{{ item.title }}</p>
-    <p class="text-sm">{{ item.body }}</p>
-    <p class="muted">{{ item.when }} · {% if item.read %}Okundu{% else %}Okunmadı{% endif %}</p>
+  <li class="card space-y-1 {% if not item.read_at %}border-l-4 border-l-emerald-700{% endif %}">
+    <p class="text-sm font-semibold break-words">{{ item.title }}</p>
+    <p class="text-sm break-words">{{ item.body }}</p>
+    <p class="muted">{{ item.created_at|date:"j E, H:i" }} · {% if item.read_at %}Okundu{% else %}Okunmadı{% endif %}</p>
+    <form method="post" action="{% url 'open_notification' item.pk %}">
+      {% csrf_token %}<button class="btn-secondary">Aç</button>
+    </form>
   </li>
   {% empty %}<li class="empty">Bildirimin yok.</li>{% endfor %}
 </ul>
-<button type="button" class="btn-secondary w-full" disabled>Tümünü okundu işaretle (Faz 5'te)</button>
+{% if unread_notifications %}
+<form method="post" action="{% url 'read_all_notifications' %}">
+  {% csrf_token %}<button class="btn-secondary w-full">Tümünü okundu işaretle</button>
+</form>
+{% endif %}
 {% endblock %}

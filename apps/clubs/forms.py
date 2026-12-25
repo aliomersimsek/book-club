@@ -1,0 +1,49 @@
+from django import forms
+
+from apps.catalog.models import Book
+from apps.library.models import UserBook
+
+
+class ClubForm(forms.Form):
+    name = forms.CharField(label="Kulüp adı", max_length=120)
+    description = forms.CharField(
+        label="Açıklama", required=False, max_length=500,
+        widget=forms.Textarea(attrs={"rows": 2}),
+    )
+
+
+class InviteForm(forms.Form):
+    username = forms.CharField(label="Kullanıcı adı", max_length=150)
+
+
+class BookChoiceField(forms.ModelChoiceField):
+    def label_from_instance(self, book):
+        return f"{book.title} · {book.author_names}"
+
+
+class _OwnBookForm(forms.Form):
+    """Only books from the user's own library that they are allowed to show others."""
+
+    book = BookChoiceField(
+        label="Kitap", queryset=Book.objects.none(), empty_label="Kütüphanenden seç"
+    )
+
+    def __init__(self, *args, user, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Another member's manual entry stays inside the club it was shared in.
+        shelved = UserBook.objects.filter(user=user).values("book_id")
+        self.fields["book"].queryset = (
+            Book.objects.visible_to(user).filter(pk__in=shelved)
+            .prefetch_related("authors").order_by("title_key", "pk")
+        )
+
+
+class SetBookForm(_OwnBookForm):
+    target_date = forms.DateField(
+        label="Hedef tarih (isteğe bağlı)", required=False,
+        widget=forms.DateInput(attrs={"type": "date"}),
+    )
+
+
+class SuggestForm(_OwnBookForm):
+    note = forms.CharField(label="Not (isteğe bağlı)", required=False, max_length=500)

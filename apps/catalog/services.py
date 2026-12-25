@@ -77,7 +77,9 @@ def create_book(*, title, author_names, genres=(), created_by=None, **fields):
 
 def delete_unused_own_books(user_books_qs):
     """Delete manual books (and their cover files) that nothing refers to any more."""
-    unused = list(user_books_qs.filter(user_books__isnull=True, clubreading__isnull=True))
+    unused = list(user_books_qs.filter(
+        user_books__isnull=True, clubreading__isnull=True, suggestion__isnull=True
+    ).distinct())
     if not unused:
         return
     covers = [(book.cover_file.storage, book.cover_file.name) for book in unused if book.cover_file]
@@ -86,6 +88,29 @@ def delete_unused_own_books(user_books_qs):
     Author.objects.filter(pk__in=author_ids, books__isnull=True).delete()
     for storage, name in covers:
         transaction.on_commit(lambda storage=storage, name=name: storage.delete(name))
+
+
+def hand_over_own_books(user):
+    """Pass a leaving user's manual books to someone who still uses them.
+
+    Without an owner a manual book would turn into a shared one that everybody can see.
+    """
+    for book in Book.objects.filter(created_by=user):
+        record = book.user_books.exclude(user=user).order_by("pk").first()
+        reading = book.clubreading_set.select_related("club").order_by("pk").first()
+        suggestion = book.suggestion_set.exclude(suggested_by=user).order_by("pk").first()
+        if record:
+            heir = record.user_id
+        elif reading:
+            heir = reading.club.owner_id
+        elif suggestion:
+            heir = suggestion.suggested_by_id
+        else:
+            continue
+        if book.isbn13 and Book.objects.filter(created_by=heir, isbn13=book.isbn13).exists():
+            book.isbn13 = None
+        book.created_by_id = heir
+        book.save(update_fields=["created_by", "isbn13", "updated_at"])
 
 
 # --- search and import ------------------------------------------------------

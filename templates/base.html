@@ -15,7 +15,7 @@
       <a href="{% url 'home' %}" class="truncate text-lg font-bold text-emerald-800">{{ APP_NAME }}</a>
       {% if user.is_authenticated %}
       <div class="flex shrink-0 items-center gap-4 text-sm font-medium">
-        <a href="{% url 'notifications' %}">Bildirimler</a>
+        <a href="{% url 'notifications' %}">Bildirimler{% with unread=unread_notifications %}{% if unread %} <span class="rounded-full bg-emerald-700 px-2 py-0.5 text-xs text-white">{{ unread }}<span class="sr-only"> okunmamış</span></span>{% endif %}{% endwith %}</a>
         <a href="{% url 'profile' %}">Profil</a>
       </div>
       {% endif %}

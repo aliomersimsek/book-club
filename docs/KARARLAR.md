@@ -40,3 +40,7 @@
 | 2026-12-25 | Filtre Open Library'de de arar; ölçütleri kaynak uygular, Google Books kullanılmaz. | Katalog küçük olduğu için kullanıcı sonuç bulamadı; Google sonuçları süzülemiyor. |
 | 2026-12-25 | Filtrede Google Books ayrı ve süzülmemiş listelenir; dil Türkçe ise tür Türkçe kelimeyle aranır. | Kullanıcı istedi; Google süzmeye izin vermiyor, `subject:` aramasında dil ayarını yok sayıyor. |
 | 2026-12-25 | Google ile giriş projeden çıkarıldı; önceki erteleme kararının yerine geçer. | Kullanıcı isteği. |
+| 2026-12-25 | Kulüpte seçilen veya önerilen elle girilmiş kitap o kulübün üyelerine görünür; "Okumaya başla" diyen üyenin kütüphanesine bağlanır. Kitap yalnızca kendi kütüphanesindeki görünür kitaplardan seçilir. | Faz 5 planı, kullanıcı onayı. |
+| 2026-12-25 | Davet yalnızca sahipte; bağlantı süresi dolana kadar çok kişilik; üye çıkarılınca açık bağlantılar iptal edilir. | Faz 5 planı; çıkarılan üye eski bağlantıyla geri girmesin. |
+| 2026-12-25 | Ayrılan üyenin puanları silinir, önerileri kalır; hesap silinince önerileri de silinir. | Faz 5 planı ve bölüm 9. |
+| 2026-12-25 | Hesap silinirken başkalarının kullandığı elle girilmiş kitap bir kullanana devredilir. | Sahipsiz kalırsa ortak kataloğa geçip herkese görünürdü. |
