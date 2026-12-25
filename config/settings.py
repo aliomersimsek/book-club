@@ -44,7 +44,7 @@ if HOSTED:
     # names Vercel reports are accepted, never a *.vercel.app wildcard.
     ALLOWED_HOSTS += vercel_hosts(os.environ)
     CSRF_TRUSTED_ORIGINS += [f"https://{host}" for host in vercel_hosts(os.environ)]
-APP_NAME = env("APP_NAME", "Kitaplık")
+APP_NAME = env("APP_NAME", "Marginalia")
 SITE_URL = env("SITE_URL", "http://localhost:8000")
 
 INSTALLED_APPS = [

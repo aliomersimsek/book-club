@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="htmx-config" content='{"includeIndicatorStyles": true, "allowEval": false}'>
   <title>{% block title %}{% endblock %} · {{ APP_NAME }}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/logo.svg' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
   <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
@@ -12,7 +13,10 @@
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
   <header class="sticky top-0 z-10 border-b border-stone-200 bg-white">
     <div class="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-3">
-      <a href="{% url 'home' %}" class="truncate text-lg font-bold text-emerald-800">{{ APP_NAME }}</a>
+      <a href="{% url 'home' %}" class="flex min-w-0 items-center gap-2 font-serif text-xl font-bold text-emerald-800">
+        <img src="{% static 'img/logo.svg' %}" alt="" width="32" height="32" class="size-8 shrink-0">
+        <span class="truncate">{{ APP_NAME }}</span>
+      </a>
       {% if user.is_authenticated %}
       <div class="flex shrink-0 items-center gap-4 text-sm font-medium">
         <a href="{% url 'notifications' %}">Bildirimler{% with unread=unread_notifications %}{% if unread %} <span class="rounded-full bg-emerald-700 px-2 py-0.5 text-xs text-white">{{ unread }}<span class="sr-only"> okunmamış</span></span>{% endif %}{% endwith %}</a>
