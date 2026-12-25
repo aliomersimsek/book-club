@@ -1,45 +1,33 @@
-# Devam notları (2026-12-24 oturumu)
+# Devam notları (son güncelleme: 2026-12-26)
 
-Güncel durum en alttaki bölümde.
 Faz durumu: [ILERLEME.md](ILERLEME.md) · Kararlar: [KARARLAR.md](KARARLAR.md)
 
-## Yapılanlar
+## Güncel durum
 
-- **Faz 0 (yerel prototip):** tamamlandı. Kütüphane akışı gerçek; asistan, kulüp, toplantı, bildirim, istatistik ve rozet ekranları "Örnek veri".
-- **Faz 1 (altyapı ve giriş):** tamamlandı ve yayında doğrulandı.
-  - `django-allauth` (kullanıcı adı veya e-posta), parola değiştirme/sıfırlama, hız sınırı, avatar, hesap silme.
-  - Supabase Postgres ve Storage, `/healthz/`, `vercel.json`, üretim güvenlik ayarları.
-  - Üretim migration'ı uygulandı.
-  - Vercel'deki 400 hatası: her deploy'un ayrı adresi vardı; uygulama artık Vercel'in bildirdiği adresleri kabul ediyor.
-- **Plana eklenen:** Faz 2'de kütüphaneden kitap silme.
-
-## Adresler
+Uygulama (Marginalia) yayında; planın son fazı olan Faz 8 tamamlandı.
 
 - Yayın: https://book-club-seven-chi.vercel.app (`main` dalına push otomatik deploy eder)
 - Depo (özel): https://github.com/aliomersimsek/book-club
+- **Canlı veritabanı 2026-12-26'da kullanıcı isteğiyle yedeksiz sıfırlandı:** hesap, kitap, kulüp yok; yalnızca 20 kitap türü ve tablo yapısı var. Yerel SQLite değişmedi.
 
-## Açık konular
+## Yayında olanlar
 
-- **E-posta (SMTP) satırları boş:** şifre sıfırlama yayında çalışmıyor.
-- **Yayında denenmeyenler:** hız sınırı, hesap silme, sayfa ilerlemesi güncelleme.
-- **Ev ağı:** modem (Turkcell SIM) `*.vercel.app` bağlantılarını kesiyordu; sonradan açıldı. Kalıcı çözüm kendi alan adı (planda Faz 8).
+- Hesap: kayıt, giriş, parola değiştirme ve sıfırlama (SMTP `marginalia@takastudios.com`, çalışıyor), e-posta değiştirme, hesap silme.
+- Kütüphane ve katalog (Google Books, Open Library, elle ekleme, barkod/QR), Keşfet, kitap kulübü, toplantı ve geri sayım, bildirimler, istatistik ve rozetler.
+- Yönetici paneli (`/yonetim/`), gizlilik metni (`/gizlilik/`), ana ekrana ekleme (yeni kayıtta bir kez anlatan pop-up), açık/koyu tema, Türkçe/İngilizce, üst çubukta dil ve tema kısayolları.
 
-## Faz 2 durumu (2026-12-25)
+## Sonraya bırakılanlar
 
-Plan onaylandı ve yerelde uygulandı; ayrıntı ve doğrulama [ILERLEME.md](ILERLEME.md) içinde.
+- Yeni hesap açmak ve yayında pop-up'ı görmek (ana ekran simgesinden değil, tarayıcıdan).
+- Yetkili hesap: `DB_TARGET=migration uv run python manage.py createsuperuser`.
+- Yedek alışkanlığı: `DB_TARGET=migration uv run python manage.py backup` (Supabase ücretsiz planda otomatik yedek yok).
+- Supabase Storage'da `covers/` içinde eski bir kapak dosyası kalmış olabilir; sıfırlamada buradan silinemedi.
+- İngilizce gizlilik metni (`templates/_privacy_en.html`) ve Türkçe metindeki son eklemeler kullanıcı onayı bekliyor.
+- [ILERLEME.md](ILERLEME.md): Faz 0 onayı ve Faz 2 Google Books canlı denemesi hâlâ "bekliyor" görünüyor.
+- Android'de barkod okuma ayrıca doğrulanmadı.
 
-Kalanlar:
-- Yayında silme ve kapak yükleme denemesi (ayrıca bildirilmedi).
-- Google Books anahtarı girildi, yerelde doğrulandı; yayında Google sonucu görüldüğü henüz bildirilmedi.
+## Bilmek gerekenler
 
-## Faz 3 durumu (2026-12-25)
-
-Barkod ve QR yerelde uygulandı; kapak tanıma projeden çıkarıldı. Yayında; kullanıcı telefonda barkod okuttu (telefon ve tarayıcı belirtilmedi).
-
-Faz 4 yapay zekâsız Keşfet olarak yayında ve kullanıcı denedi. Faz 5 (kitap kulübü) yayında ve kullanıcı denedi. Faz 7 (istatistik ve rozet) yayında ve kullanıcı denedi. Sıradaki iş: Faz 8 (yayına hazırlık) planı.
-
-Arayüz yenilemesi 2026-12-25 tarihinde yayınlandı ve kullanıcı telefonda denedi.
-
-Faz 8 yayında. Kalan: `createsuperuser`, ardından iki hesapla deneme.
-
-Yayında (2026-12-26): e-posta değiştirme, ana ekrana ekleme pop-up'ı, açık/koyu tema, İngilizce (`accounts.0004` uygulandı). Gerçek telefonda denenmedi. İngilizce gizlilik metni (`templates/_privacy_en.html`) onay bekliyor.
+- Ev ağı: modem (Turkcell SIM) `*.vercel.app` bağlantılarını bir ara kesiyordu; kalıcı çözüm kendi alan adı (ücretli, istenmedi).
+- Ücretli hizmet istenmiyor. Vercel Hobby yalnızca ticari olmayan kullanım içindir.
+- Yeni arayüz metni eklenince `locale/en` çevirisi güncellenip `django.mo` commit edilir (komutlar `CLAUDE.md` içinde).
