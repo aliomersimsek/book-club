@@ -13,6 +13,7 @@ from apps.library import services as library
 from apps.library.models import UserBook
 from apps.notifications import services as notifications
 from apps.notifications.models import Notification
+from apps.stats import badges
 
 from .models import (
     Club,
@@ -81,6 +82,7 @@ def transfer_ownership(club, new_owner):
     member.save(update_fields=["role", "updated_at"])
     club.owner = new_owner
     club.save(update_fields=["owner", "updated_at"])
+    badges.award(new_owner)
 
 
 @transaction.atomic
@@ -144,6 +146,7 @@ def join(invitation, user):
     if invitation.invited_user_id:
         invitation.status = Invitation.Status.ACCEPTED
         invitation.save(update_fields=["status", "updated_at"])
+    badges.award(invitation.club.owner)
     return invitation.club
 
 
@@ -218,6 +221,7 @@ def start_reading(reading, user):
     ReadingParticipant.objects.update_or_create(
         club_reading=reading, user=user, defaults={"user_book": user_book}
     )
+    badges.award(user)
     return user_book
 
 

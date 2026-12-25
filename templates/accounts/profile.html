@@ -27,7 +27,7 @@
 </section>
 
 <section class="card space-y-3">
-  <div class="flex items-center justify-between gap-2"><h2 class="font-semibold">Rozetler</h2>{% include "_sample_badge.html" %}</div>
+  <h2 class="font-semibold">Rozetler</h2>
   <ul class="grid grid-cols-2 gap-2">
     {% for badge in badges %}
     <li class="rounded-lg border p-3 {% if badge.earned %}border-emerald-300 bg-emerald-50{% else %}border-stone-200 bg-stone-100{% endif %}">

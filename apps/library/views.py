@@ -62,6 +62,12 @@ def library(request):
 def _added(request, user_book, created):
     if created:
         messages.success(request, "Kitap kütüphanene eklendi.")
+        if user_book.status == UserBook.Status.FINISHED:
+            messages.info(
+                request,
+                "Ne zaman okuduğunu aşağıdan girebilirsin; girene kadar yıllık "
+                "istatistiğe eklenmez.",
+            )
     else:
         messages.info(request, "Bu kitap zaten kütüphanende. Mevcut kaydın açıldı.")
     return redirect("book_detail", pk=user_book.pk)

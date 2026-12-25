@@ -3,7 +3,7 @@ from django.contrib.auth import logout
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
-from apps.stats.sample_data import BADGES
+from apps.stats import badges
 
 from . import services
 from .forms import AvatarForm, DeleteAccountForm, ProfileForm
@@ -19,10 +19,12 @@ def profile(request):
     form = ProfileForm(request.POST or None, instance=instance)
     if request.method == "POST" and form.is_valid():
         form.save()
+        badges.award(request.user)
         messages.success(request, "Profilin güncellendi.")
         return redirect("profile")
     return render(request, "accounts/profile.html", {
-        "form": form, "avatar_form": AvatarForm(), "profile": instance, "badges": BADGES,
+        "form": form, "avatar_form": AvatarForm(), "profile": instance,
+        "badges": badges.overview(request.user),
     })
 
 

@@ -47,3 +47,6 @@
 | 2026-12-25 | Hatırlatma (7/3/1/0 gün), cron, e-posta bildirimi ve motivasyon cümlesi havuzu projeden çıkarıldı; toplantı, geri sayım ve günlük hedef kalır. Profildeki e-posta bildirimi kutusu kaldırıldı, veritabanı alanı duruyor. | Kullanıcı isteği. |
 | 2026-12-25 | Motivasyon cümleleri geri eklendi; hatırlatmayla değil geri sayımla gösterilir. | Kullanıcı isteği; önceki çıkarma kararının bu kısmı değişti. |
 | 2026-12-25 | Kulüpte ekranda "sahip" yerine "yönetici" denir; koddaki `owner` adı değişmez. | Kullanıcı isteği. |
+| 2026-12-25 | Doğrudan "Okuduklarım"a eklenen kitabın okuma tarihi boş kalır. Rafı sonradan "Okuduklarım"a taşınanda bugün yazılır. | Kullanıcı seçimi; eski kitaplar bu yılın sayılarını şişirmesin. |
+| 2026-12-25 | Tamamlama oranı ve güncel seri tüm zamanlar için; yıllık hedef yalnızca bu yıl için gösterilir. Seri, dün girilmişse sürer sayılır. | Yarım bırakılanın tarihi ve geçmiş yılların hedefi saklanmıyor. |
+| 2026-12-25 | Seri rozeti en uzun seriye bakar; "Kaşif" sayımına "Diğer" türü girmez. | Geçmiş veriler de sayılsın; "Diğer" ayrı bir tür değil. |

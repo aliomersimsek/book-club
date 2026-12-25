@@ -9,6 +9,7 @@ from django.utils import timezone
 from apps.catalog import services as catalog
 from apps.catalog.models import Book
 from apps.catalog.text import normalize
+from apps.stats import badges
 
 from .models import ProgressLog, UserBook
 
@@ -36,7 +37,7 @@ def _log(user_book, from_page, to_page):
         )
 
 
-def _apply_status(user_book, status):
+def _apply_status(user_book, status, dated=True):
     previous = user_book.status
     today = timezone.localdate()
     user_book.status = status
@@ -45,7 +46,8 @@ def _apply_status(user_book, status):
     if status == Status.READING and not user_book.started_on:
         user_book.started_on = today
     if status == Status.FINISHED and previous != Status.FINISHED:
-        user_book.finished_year, user_book.finished_month = today.year, today.month
+        if dated:
+            user_book.finished_year, user_book.finished_month = today.year, today.month
         total = user_book.total_pages
         if total:
             # Only a book that was being read counts as pages read today; shelving an
@@ -66,6 +68,7 @@ def change_status(user_book, status):
         user_book.current_page = 0
     _apply_status(user_book, status)
     user_book.save()
+    badges.award(user_book.user)
     return user_book
 
 
@@ -109,8 +112,13 @@ def shelve(user, book, status):
     user_book, created = UserBook.objects.get_or_create(
         user=user, book=book, defaults={"status": Status.WANT}
     )
-    if created:
-        change_status(user_book, status)
+    if created and status != Status.WANT:
+        if status not in Status.values:
+            raise LibraryError("Geçersiz raf.")
+        # A book shelved straight as read was finished at an unknown time, not today.
+        _apply_status(user_book, status, dated=False)
+        user_book.save()
+        badges.award(user)
     return user_book, created
 
 
@@ -157,6 +165,7 @@ def set_page(user_book, page):
     _log(user_book, user_book.current_page, page)
     user_book.current_page = page
     user_book.save()
+    badges.award(user_book.user)
     return bool(total) and page == total
 
 
@@ -171,6 +180,7 @@ def set_page_count(user_book, count):
         raise LibraryError(f"Kaldığın sayfa ({user_book.current_page}) bu sayıdan büyük.")
     user_book.page_count_override = count
     user_book.save()
+    badges.award(user_book.user)
 
 
 def set_rating(user_book, rating):
@@ -188,6 +198,7 @@ def set_review(user_book, review, visibility):
     user_book.review = review.strip()
     user_book.review_visibility = visibility
     user_book.save()
+    badges.award(user_book.user)
 
 
 def set_finished_date(user_book, year, month):
@@ -204,6 +215,7 @@ def set_finished_date(user_book, year, month):
         raise LibraryError("Gelecek bir tarih giremezsin.")
     user_book.finished_year, user_book.finished_month = year, month
     user_book.save()
+    badges.award(user_book.user)
 
 
 def shelf(user, status, query="", genre="", sort="added"):

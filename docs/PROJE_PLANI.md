@@ -201,7 +201,7 @@ Aynı kitap zaten kütüphanedeyse yeni kayıt açılmaz; mevcut kayıt gösteri
 ### 6.7 İstatistik
 Yıl seçilebilir. Gösterilecekler: biten kitap ve sayfa sayısı, aylık kitap grafiği, tür dağılımı, en çok okunan yazarlar, ortalama puan ve puan dağılımı, ortalama kitap uzunluğu, tamamlama oranı (biten / (biten + yarım)), okuma serisi, yıllık hedef ilerlemesi.
 
-- Yıllık ve aylık değerler `finished_year` ve `finished_month` alanlarından hesaplanır. Ayı bilinmeyen kitap yıl toplamına girer, aylık grafikte ayrıca belirtilir.
+- Yıllık ve aylık değerler `finished_year` ve `finished_month` alanlarından hesaplanır. Doğrudan "Okuduklarım"a eklenen kitabın tarihi boş kalır. Tamamlama oranı ve seri tüm zamanlar için hesaplanır; hedef yalnızca bu yıl için gösterilir. Ayı bilinmeyen kitap yıl toplamına girer, aylık grafikte ayrıca belirtilir.
 - Seri ve günlük sayfa yalnızca `ProgressLog` kaydından hesaplanır. Sayfa sayısı bilinmeyen kitap sayfa toplamına katılmaz ve bu belirtilir.
 
 ### 6.8 Rozetler
