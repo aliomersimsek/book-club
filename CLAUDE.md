@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Mobil öncelikli kitap takip ve kitap kulübü web uygulaması (uygulama içi ad "Marginalia"; ad `APP_NAME` ayarından gelir).
+Mobil öncelikli kitap takip ve kitap kulübü web uygulaması (geçici ad "Kitaplık"; ad `APP_NAME` ayarından gelir).
 
 Tek gereksinim kaynağı `docs/PROJE_PLANI.md`. Bu dosya yalnızca özettir; ayrıntı için `docs/PROJE_PLANI.md` içindeki ilgili bölümü oku.
 Faz durumu: `docs/ILERLEME.md`. Alınan kararlar: `docs/KARARLAR.md`.

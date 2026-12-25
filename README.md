@@ -1,4 +1,4 @@
-# Marginalia
+# Kitaplık
 
 Kitap takibi ve kitap kulübü için mobil öncelikli web uygulaması. Şu an **Faz 1 (altyapı ve giriş)**.
 Yerelde çalıştırmak için dış servis ve API anahtarı gerekmez: veri SQLite'ta, dosyalar `media/` içinde kalır.
