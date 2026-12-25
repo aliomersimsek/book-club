@@ -10,12 +10,20 @@
   apply();
   media.addEventListener("change", apply);
   document.addEventListener("DOMContentLoaded", () => {
-    for (const input of document.querySelectorAll('input[name="theme"]')) {
+    const inputs = document.querySelectorAll('input[name="theme"]');
+    const choose = (value) => {
+      localStorage.setItem("theme", value);
+      apply();
+      for (const input of inputs) input.checked = input.value === value;
+      // The chart picks its colours when it is drawn.
+      if (document.getElementById("monthly-chart")) location.reload();
+    };
+    for (const input of inputs) {
       input.checked = input.value === stored();
-      input.addEventListener("change", () => {
-        localStorage.setItem("theme", input.value);
-        apply();
-      });
+      input.addEventListener("change", () => choose(input.value));
     }
+    document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+      choose(document.documentElement.classList.contains("dark") ? "light" : "dark");
+    });
   });
 })();

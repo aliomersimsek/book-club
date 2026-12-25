@@ -1638,3 +1638,6 @@ msgstr "%(count)s books"
 
 msgid "Rozetlerimi gör"
 msgstr "See my badges"
+
+msgid "Açık / koyu temayı değiştir"
+msgstr "Switch light / dark theme"

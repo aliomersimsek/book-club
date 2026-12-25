@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../../templates";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Headings use a book-like serif that ships with the operating system. */
 @theme {
