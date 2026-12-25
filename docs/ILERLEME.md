@@ -10,7 +10,7 @@
 | 3 | Barkod ve QR | Yayında, kullanıcı telefonda denedi |
 | 4 | Keşfet (yapay zekâsız) | Yayında, kullanıcı denedi |
 | 5 | Kitap kulübü | Yayında, kullanıcı denedi |
-| 6 | Toplantı ve geri sayım | Yayında; kullanıcı denemesi bekliyor |
+| 6 | Toplantı ve geri sayım | Yayında, kullanıcı denedi |
 | 7 | İstatistik ve rozet | Başlamadı |
 | 8 | Yayına hazırlık | Başlamadı |
 
@@ -74,7 +74,7 @@ Doğrulama (2026-12-25): 145 test SQLite ve Postgres 17'de geçti, `ruff` temiz.
 - [x] Gece yarısı çevresinde gün hesabı İstanbul saatine göre doğru.
 - [x] Üye olmayan toplantıyı göremiyor; yalnızca sahip değiştirebiliyor.
 
-Doğrulama (2026-12-25): 152 test SQLite ve Postgres 17'de geçti, `ruff` temiz. Tarayıcıda 360 px genişlikte geri sayım ve toplantı değiştirme denendi; iptal yalnızca testlerle. Motivasyon cümleleri eklendi (154 test, SQLite). Üretim migration'ı ve deploy yapıldı. Doğrulanmadı: yayında giriş yapılmış toplantı akışı, gerçek telefon.
+Doğrulama (2026-12-25): 152 test SQLite ve Postgres 17'de geçti, `ruff` temiz. Tarayıcıda 360 px genişlikte geri sayım ve toplantı değiştirme denendi; iptal yalnızca testlerle. Motivasyon cümleleri eklendi (154 test, SQLite). Üretim migration'ı ve deploy yapıldı. Kullanıcı yayında toplantı ve geri sayımın çalıştığını bildirdi (2026-12-25).
 
 ### Faz 7
 - [ ] İstatistikler elle hesaplanmış örnek veriyle birebir tutuyor.
