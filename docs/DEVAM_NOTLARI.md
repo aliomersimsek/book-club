@@ -39,4 +39,4 @@ Kalanlar:
 
 Barkod ve QR yerelde uygulandı; kapak tanıma projeden çıkarıldı. Yayında; kullanıcı telefonda barkod okuttu (telefon ve tarayıcı belirtilmedi).
 
-Faz 4 yapay zekâsız Keşfet olarak yerelde uygulandı; yayın bekliyor.
+Faz 4 yapay zekâsız Keşfet olarak uygulandı ve yayında; kullanıcı denemesi bekliyor.
