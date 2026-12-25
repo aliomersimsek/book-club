@@ -1,6 +1,6 @@
 # Devam notları (2026-12-24 oturumu)
 
-Sıradaki iş: **Faz 2'yi yayına almak**.
+Sıradaki iş: **Faz 2'yi yayında denemek ve onaylamak**.
 Faz durumu: [ILERLEME.md](ILERLEME.md) · Kararlar: [KARARLAR.md](KARARLAR.md)
 
 ## Yapılanlar
@@ -32,6 +32,6 @@ Faz durumu: [ILERLEME.md](ILERLEME.md) · Kararlar: [KARARLAR.md](KARARLAR.md)
 Plan onaylandı ve yerelde uygulandı; ayrıntı ve doğrulama [ILERLEME.md](ILERLEME.md) içinde.
 
 Kalanlar:
-- Push/deploy ve üretim migration'ı (`catalog.0003`): kullanıcı onayı gerekiyor.
+- Yayında giriş yapıp arama, ekleme, silme ve kapak yükleme denemesi (kullanıcı).
 - `GOOGLE_BOOKS_API_KEY` girilince canlı Google Books denemesi.
 - Google logosu (indirmeden önce sorulacak).
