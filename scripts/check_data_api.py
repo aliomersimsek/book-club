@@ -29,7 +29,9 @@ def main():
             request = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(request, timeout=15) as response:
                 status = response.status
-                readable.append(table)
+                # With row level security and no policy the API answers 200 with no rows.
+                if response.read().strip() != b"[]":
+                    readable.append(table)
         except urllib.error.HTTPError as error:
             status = error.code
         print(f"{table}: HTTP {status}")

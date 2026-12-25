@@ -17,7 +17,7 @@ for (const input of document.querySelectorAll("input[type=file][data-shrink]")) 
       context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
       const transfer = new DataTransfer();
-      transfer.items.add(new File([blob], "avatar.jpg", { type: "image/jpeg" }));
+      transfer.items.add(new File([blob], "foto.jpg", { type: "image/jpeg" }));
       input.files = transfer.files;
     } catch {
       // Keep the original file; the server validates it anyway.

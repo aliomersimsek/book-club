@@ -6,7 +6,7 @@
 |---|---|---|
 | 0 | Prototip (yerel) | Uygulandı; kullanıcı incelemesi ve onayı bekliyor |
 | 1 | Altyapı ve giriş | Google hariç tamamlandı ve yayında doğrulandı |
-| 2 | Katalog ve kütüphane | Plan onayı bekliyor |
+| 2 | Katalog ve kütüphane | Yerelde uygulandı; Google Books canlı denemesi ve yayın bekliyor |
 | 3 | Barkod, QR, kapak fotoğrafı | Başlamadı |
 | 4 | Yapay zekâ asistanı | Başlamadı |
 | 5 | Kitap kulübü | Başlamadı |
@@ -33,10 +33,12 @@ Doğrulama (2026-12-24): `pytest` 49 test geçti, `ruff` temiz. README adımlar�
 Durum (2026-12-24): yayın https://book-club-seven-chi.vercel.app. 69 test (SQLite; Postgres 17'de 68 test, sonradan eklenen adres testi yalnızca SQLite'ta) geçti. Üretimde kayıt, kitap ekleme ve avatar yükleme doğrulandı; avatar Storage'da. Anon anahtarla REST istekleri veri döndürmüyor (503 PGRST002) ve `anon` rolü RLS nedeniyle satır görmüyor (23/23 tablo, politika yok). Doğrulanmadı: şifre sıfırlama (SMTP boş), yayında hız sınırı ve hesap silme, Data API düğmesinin kapalı olduğu (panelden bakılmadı).
 
 ### Faz 2
-- [ ] Türkçe ve yabancı kitap aranıp eklenebiliyor; kaynak çökünce elle giriş çalışıyor.
-- [ ] Aynı kitap iki kez eklenemiyor.
-- [ ] Kitap onayla kütüphaneden kaldırılıyor; başkasının kaydı kaldırılamıyor.
-- [ ] Özel yorum başka kullanıcıya hiçbir yerde görünmüyor.
+- [ ] Türkçe ve yabancı kitap aranıp eklenebiliyor; kaynak çökünce elle giriş çalışıyor. (Open Library ile yerelde denendi; Google Books anahtar olmadığı için canlı denenmedi.)
+- [x] Aynı kitap iki kez eklenemiyor.
+- [x] Kitap onayla kütüphaneden kaldırılıyor; başkasının kaydı kaldırılamıyor.
+- [x] Özel yorum başka kullanıcıya hiçbir yerde görünmüyor.
+
+Doğrulama (2026-12-25): 95 test SQLite ve Postgres 17 üzerinde geçti, `ruff` temiz. Tarayıcıda 360 px genişlikte Open Library araması (ad ve ISBN), ekleme ve onaylı kaldırma denendi. Doğrulanmadı: Google Books canlı yanıtı, dil filtresinin canlı sonucu, tarayıcıdan kapak yükleme (testte geçiyor), gerçek telefon, yayın ve üretim migration'ı (`catalog.0003`).
 
 ### Faz 3
 - [ ] Gerçek kitap barkodu Android Chrome ve iOS Safari'de okunuyor (cihaz testini kullanıcı yapar).

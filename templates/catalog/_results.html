@@ -1,0 +1,26 @@
+{% if limit_error %}<p role="alert" class="empty">{{ limit_error }}</p>{% endif %}
+{% if results %}
+  {% for error in results.errors %}<p role="alert" class="rounded-lg border border-amber-400 bg-amber-50 px-3 py-2 text-sm text-amber-900">{{ error }}</p>{% endfor %}
+
+  {% if results.local %}
+  <h2 class="font-semibold">Katalogda</h2>
+  <ul class="space-y-2">
+    {% for book in results.local %}
+    {% include "catalog/_result.html" with source="local" source_id=book.pk authors=book.author_names cover=book.cover info_url="" %}
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if results.external %}
+  <h2 class="font-semibold">{{ results.source_name }} sonuçları</h2>
+  <ul class="space-y-2">
+    {% for book in results.external %}
+    {% include "catalog/_result.html" with source=book.source source_id=book.source_id authors=book.authors|join:", " cover=book.cover_url info_url=book.info_url %}
+    {% endfor %}
+  </ul>
+  <p class="muted">Kitap bilgileri: {{ results.source_name }}</p>
+  {% endif %}
+
+  {% if not results.local and not results.external %}<p class="empty">Sonuç bulunamadı.</p>{% endif %}
+  <p class="text-sm">Aradığın kitap yok mu? <a class="link" href="{% url 'add_book' %}?isbn={{ results.isbn }}">Elle ekle</a></p>
+{% endif %}

@@ -1,5 +1,7 @@
 from django import forms
 
+from config.images import PhotoField
+
 from .isbn import to_isbn13
 from .models import Genre
 from .services import split_authors
@@ -29,6 +31,7 @@ class ManualBookForm(forms.Form):
     description = forms.CharField(
         label="Açıklama", required=False, widget=forms.Textarea(attrs={"rows": 3})
     )
+    cover = PhotoField(label="Kapak fotoğrafı", required=False)
     status = forms.ChoiceField(label="Raf")
 
     def __init__(self, *args, status_choices, **kwargs):
@@ -53,3 +56,23 @@ class ManualBookForm(forms.Form):
             except ValueError as error:
                 self.add_error("isbn", str(error))
         return data
+
+
+class SearchForm(forms.Form):
+    q = forms.CharField(label="Ad, yazar veya ISBN", min_length=2, max_length=120)
+    lang = forms.ChoiceField(
+        label="Dil", required=False,
+        choices=[("", "Tümü"), ("tr", "Türkçe"), ("en", "İngilizce")],
+    )
+
+
+class PickForm(forms.Form):
+    source = forms.ChoiceField(
+        choices=[("local", "local"), ("google", "google"), ("openlibrary", "openlibrary")]
+    )
+    source_id = forms.CharField(max_length=100)
+    status = forms.ChoiceField()
+
+    def __init__(self, *args, status_choices, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["status"].choices = status_choices

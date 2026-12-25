@@ -110,6 +110,8 @@ CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.db.DatabaseCache",
         "LOCATION": "django_cache",
+        # The default of 300 rows would cull rate limit counters along with search results.
+        "OPTIONS": {"MAX_ENTRIES": 5000},
     }
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
@@ -144,6 +146,8 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+GOOGLE_BOOKS_API_KEY = env("GOOGLE_BOOKS_API_KEY")
 
 # Uploads: Supabase Storage (S3 protocol) when remote, the local media folder otherwise.
 MEDIA_URL = "/media/"

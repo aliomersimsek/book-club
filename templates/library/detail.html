@@ -1,9 +1,13 @@
 {% extends "base.html" %}
 {% block title %}{{ item.book.title }}{% endblock %}
 {% block content %}
-<header class="space-y-1">
-  <h1 class="text-2xl font-bold break-words">{{ item.book.title }}</h1>
-  <p class="muted break-words">{{ item.book.author_names }}</p>
+<header class="flex gap-3">
+  {% include "catalog/_cover.html" with url=item.book.cover %}
+  <div class="min-w-0 space-y-1">
+    <h1 class="text-2xl font-bold break-words">{{ item.book.title }}</h1>
+    <p class="muted break-words">{{ item.book.author_names }}</p>
+    {% if item.book.source_url %}<p class="text-sm"><a class="link" href="{{ item.book.source_url }}" target="_blank" rel="noopener noreferrer">{{ item.book.get_source_display }} sayfası</a></p>{% endif %}
+  </div>
 </header>
 
 <section class="card">
@@ -85,12 +89,22 @@
     <label class="block">Görünürlük
       <select name="review_visibility">{% for value, label in visibilities %}<option value="{{ value }}" {% if value == item.review_visibility %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
     </label>
+    <p class="muted">Herkese açık yorumlar, görünen adınla bu kitabı kütüphanesine ekleyen diğer okurlara gösterilir.</p>
     <button class="btn">Yorumu kaydet</button>
   </form>
 </section>
 
 <section class="card space-y-2">
   <h2 class="font-semibold">Herkese açık yorumlar</h2>
-  <p class="muted">Diğer okurların yorumları Faz 2'de burada görünecek.</p>
+  <ul class="space-y-3">
+    {% for review in reviews %}
+    <li>
+      <p class="text-sm font-semibold">{{ review.user.profile.display_name|default:review.user.username }}</p>
+      <p class="text-sm break-words whitespace-pre-line">{{ review.review }}</p>
+    </li>
+    {% empty %}<li class="muted">Henüz herkese açık yorum yok.</li>{% endfor %}
+  </ul>
 </section>
+
+<p><a class="text-sm font-medium text-red-700 underline" href="{% url 'remove_book' item.pk %}">Kütüphaneden kaldır</a></p>
 {% endblock %}

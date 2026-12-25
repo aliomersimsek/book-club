@@ -1,9 +1,8 @@
 from django import forms
 
-from .models import Profile
+from config.images import PhotoField
 
-MAX_AVATAR_BYTES = 4 * 1024 * 1024  # Vercel rejects request bodies over 4.5 MB.
-ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP"}
+from .models import Profile
 
 
 class ProfileForm(forms.ModelForm):
@@ -13,18 +12,7 @@ class ProfileForm(forms.ModelForm):
 
 
 class AvatarForm(forms.Form):
-    avatar = forms.ImageField(
-        label="Profil fotoğrafı",
-        widget=forms.FileInput(attrs={"accept": "image/jpeg,image/png,image/webp"}),
-    )
-
-    def clean_avatar(self):
-        upload = self.cleaned_data["avatar"]
-        if upload.size > MAX_AVATAR_BYTES:
-            raise forms.ValidationError("Dosya 4 MB'tan küçük olmalı.")
-        if upload.image.format not in ALLOWED_FORMATS:
-            raise forms.ValidationError("Yalnızca JPEG, PNG veya WebP yükleyebilirsin.")
-        return upload
+    avatar = PhotoField(label="Profil fotoğrafı")
 
 
 class DeleteAccountForm(forms.Form):

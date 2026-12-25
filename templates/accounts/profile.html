@@ -46,5 +46,5 @@
   <p><a class="link" href="{% url 'delete_account' %}">Hesabı sil</a></p>
   <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button class="btn-secondary w-full">Çıkış yap</button></form>
 </section>
-<script src="{% static 'js/avatar.js' %}" defer></script>
+<script src="{% static 'js/shrink.js' %}" defer></script>
 {% endblock %}

@@ -1,10 +1,13 @@
 """Library business rules (project plan sections 6.2 and 6.3)."""
 
+import uuid
+
 from django.db import transaction
 from django.db.models import Count, F
 from django.utils import timezone
 
 from apps.catalog import services as catalog
+from apps.catalog.models import Book
 from apps.catalog.text import normalize
 
 from .models import ProgressLog, UserBook
@@ -67,8 +70,12 @@ def change_status(user_book, status):
 
 
 @transaction.atomic
-def add_book(user, *, status, title, author_names, isbn13=None, genres=(), **fields):
+def add_book(user, *, status, title, author_names, isbn13=None, genres=(), cover=None,
+             **fields):
     """Return (user_book, created); an already shelved book is returned untouched."""
+    shelved = find_shelved(user, title, author_names, isbn13)
+    if shelved:
+        return shelved, False
     book = catalog.find_existing(user, title, author_names, isbn13)
     if book is None:
         book = catalog.create_book(
@@ -79,12 +86,62 @@ def add_book(user, *, status, title, author_names, isbn13=None, genres=(), **fie
             isbn13=isbn13,
             **fields,
         )
+        if cover is not None:
+            book.cover_file.save(f"{uuid.uuid4().hex}.jpg", cover)
+    return shelve(user, book, status)
+
+
+def find_shelved(user, title, author_names, isbn13=None):
+    """The user's record for this book, whether it matches by ISBN or by title and authors."""
+    mine = UserBook.objects.filter(user=user).select_related("book")
+    if isbn13:
+        match = mine.filter(book__isbn13=isbn13).first()
+        if match:
+            return match
+    for item in mine.filter(book__title_key=normalize(title)).prefetch_related("book__authors"):
+        if catalog.same_book(item.book, title, author_names):
+            return item
+    return None
+
+
+@transaction.atomic
+def shelve(user, book, status):
     user_book, created = UserBook.objects.get_or_create(
         user=user, book=book, defaults={"status": Status.WANT}
     )
     if created:
         change_status(user_book, status)
     return user_book, created
+
+
+def add_external(user, data, status):
+    """Shelve a search result, unless the user already has this book."""
+    shelved = find_shelved(user, data.title, data.authors, data.isbn13)
+    if shelved:
+        return shelved, False
+    return shelve(user, catalog.import_book(data), status)
+
+
+@transaction.atomic
+def remove_book(user_book):
+    """Delete the user's record and history. Shared catalog books stay."""
+    book_id, user = user_book.book_id, user_book.user
+    user_book.delete()
+    # A private manual entry nobody else can see would only linger with its old mistakes.
+    catalog.delete_unused_own_books(Book.objects.filter(pk=book_id, created_by=user))
+
+
+def public_reviews(user_book):
+    """Other readers' public reviews of the same book. Private ones are never returned."""
+    return (
+        UserBook.objects.filter(
+            book=user_book.book_id, review_visibility=UserBook.Visibility.PUBLIC
+        )
+        .exclude(user=user_book.user_id)
+        .exclude(review="")
+        .select_related("user__profile")
+        .order_by("-updated_at")[:50]
+    )
 
 
 @transaction.atomic

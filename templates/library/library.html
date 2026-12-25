@@ -29,7 +29,9 @@
 
   <ul class="space-y-2">
     {% for item in books %}
-    <li class="card space-y-1">
+    <li class="card flex gap-3">
+      {% include "catalog/_cover.html" with url=item.book.cover %}
+      <div class="min-w-0 flex-1 space-y-1">
       <a class="link break-words" href="{% url 'book_detail' item.pk %}">{{ item.book.title }}</a>
       <p class="muted">{{ item.book.author_names }}</p>
       {% if item.status == "reading" and item.percent is not None %}
@@ -37,6 +39,7 @@
       <p class="text-xs font-medium">%{{ item.percent }}</p>
       {% endif %}
       {% if item.can_rate and item.rating %}<p class="text-sm">Puanın: {{ item.rating }} / 5</p>{% endif %}
+      </div>
     </li>
     {% empty %}
     <li class="empty">{% if query or genre %}Aramana uyan kitap yok.{% else %}Bu raf boş. <a class="link" href="{% url 'add_book' %}">Kitap ekle</a>{% endif %}</li>

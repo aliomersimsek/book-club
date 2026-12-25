@@ -24,3 +24,9 @@
 | 2026-12-24 | Avatar en fazla 4 MB; sunucuda 512 px JPEG olarak yeniden kodlanır. | Vercel istek sınırı 4,5 MB; yeniden kodlama EXIF konumunu siler. |
 | 2026-12-24 | `check --deploy` W005 ve W021 bırakıldı. | `vercel.app` alt alan adında HSTS preload/subdomain ayarı bizim kararımız değil; alan adı Faz 8'de. |
 | 2026-12-24 | Vercel'in bildirdiği deploy, dal ve üretim adresleri `ALLOWED_HOSTS` ve `CSRF_TRUSTED_ORIGINS` listelerine eklenir; joker (`.vercel.app`) kullanılmaz. | Her deploy ayrı adres alıyor ve 400 veriyordu; liste dar kalıyor. |
+| 2026-12-25 | Elle eklenen kitaplar yalnızca ekleyene görünür; ISBN benzersizliği ortak katalogda ve kullanıcı başına ayrıdır. | Kullanıcı onayladı; hatalı kayıtlar başkalarına yayılmaz. |
+| 2026-12-25 | Yorum gizleme için yönetici paneli Faz 8'e kaldı. | Kullanıcı onayladı. |
+| 2026-12-25 | Arama sınırı kullanıcı başına dakikada 20, günde 200; sonuçlar 1 saat önbellekte. | Dış kaynak kotalarını korur. |
+| 2026-12-25 | Seçilen arama sonucu sunucu önbelleğinden okunur, formdan veya yeniden istekle alınmaz. | Uydurma kayıt engellenir, ek dış istek yapılmaz. |
+| 2026-12-25 | Elle eklenen kitap kütüphaneden kaldırılınca, başka yerde kullanılmıyorsa kapağıyla silinir. | Kimsenin göremeyeceği kayıt birikmez. |
+| 2026-12-25 | Google Books "powered by Google" logosu henüz eklenmedi; kaynak adı ve kitap bağlantısı gösteriliyor. | Logo indirmek için kullanıcı onayı gerekiyor; yayında Google araması açılmadan eklenmeli. |

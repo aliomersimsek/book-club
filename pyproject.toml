@@ -25,6 +25,7 @@ package = false
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings"
 testpaths = ["apps"]
+pythonpath = ["."]
 python_files = ["test_*.py"]
 
 [tool.ruff]

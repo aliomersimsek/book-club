@@ -1,11 +1,14 @@
 from django.contrib import messages
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from apps.assistant.sample_data import POPULAR, RECOMMENDATIONS
-from apps.catalog.forms import ManualBookForm
-from apps.catalog.models import Genre
+from apps.catalog import services as catalog
+from apps.catalog.forms import ManualBookForm, PickForm, SearchForm
+from apps.catalog.models import Book, Genre
 from apps.clubs.sample_data import MEETING
+from config.images import ImageError, reencode
 
 from . import forms, services
 from .models import UserBook
@@ -15,6 +18,7 @@ MONTHS = [
     "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
 ]
 INVALID_INPUT = "Girdiğin değer geçersiz."
+COVER_SIZE = 800
 
 
 def _own_book(request, pk):
@@ -52,34 +56,101 @@ def library(request):
     })
 
 
+def _added(request, user_book, created):
+    if created:
+        messages.success(request, "Kitap kütüphanene eklendi.")
+    else:
+        messages.info(request, "Bu kitap zaten kütüphanende. Mevcut kaydın açıldı.")
+    return redirect("book_detail", pk=user_book.pk)
+
+
 def add_book(request):
+    isbn = request.GET.get("isbn", "")[:20]
     form = ManualBookForm(
         request.POST or None,
+        request.FILES or None,
         status_choices=UserBook.Status.choices,
-        initial={"status": UserBook.Status.WANT},
+        initial={"status": UserBook.Status.WANT, "isbn": isbn},
     )
     if request.method == "POST" and form.is_valid():
         data = form.cleaned_data
-        user_book, created = services.add_book(
-            request.user,
-            status=data["status"],
-            title=data["title"],
-            author_names=data["authors"],
-            isbn13=data["isbn13"],
-            isbn10=data["isbn10"],
-            genres=data["genres"],
-            page_count=data["page_count"],
-            publisher=data["publisher"],
-            published_year=data["published_year"],
-            language=data["language"],
-            description=data["description"],
-        )
-        if created:
-            messages.success(request, "Kitap kütüphanene eklendi.")
+        try:
+            cover = reencode(data["cover"], COVER_SIZE) if data["cover"] else None
+        except ImageError as error:
+            form.add_error("cover", str(error))
         else:
-            messages.info(request, "Bu kitap zaten kütüphanende. Mevcut kaydın açıldı.")
-        return redirect("book_detail", pk=user_book.pk)
-    return render(request, "catalog/add.html", {"form": form})
+            user_book, created = services.add_book(
+                request.user,
+                status=data["status"],
+                title=data["title"],
+                author_names=data["authors"],
+                isbn13=data["isbn13"],
+                isbn10=data["isbn10"],
+                genres=data["genres"],
+                page_count=data["page_count"],
+                publisher=data["publisher"],
+                published_year=data["published_year"],
+                language=data["language"],
+                description=data["description"],
+                cover=cover,
+            )
+            return _added(request, user_book, created)
+    return render(request, "catalog/add.html", {
+        "form": form,
+        "search_form": SearchForm(),
+        "tab": "manual" if request.method == "POST" or isbn else "search",
+    })
+
+
+def search(request):
+    form = SearchForm(request.GET or None)
+    context = {"search_form": form, "statuses": UserBook.Status.choices, "results": None}
+    if form.is_valid():
+        query = form.cleaned_data["q"].strip()
+        try:
+            language = form.cleaned_data["lang"]
+            context["results"] = catalog.search_books(request.user, query, language)
+        except catalog.SearchLimit as error:
+            context["limit_error"] = str(error)
+    elif form.is_bound:
+        context["limit_error"] = "Aramak için en az 2 karakter yaz."
+    partial = request.headers.get("HX-Request")
+    return render(request, "catalog/_results.html" if partial else "catalog/search.html", context)
+
+
+@require_POST
+def pick_book(request):
+    form = PickForm(request.POST, status_choices=UserBook.Status.choices)
+    if not form.is_valid():
+        messages.error(request, INVALID_INPUT)
+        return redirect("add_book")
+    source, source_id = form.cleaned_data["source"], form.cleaned_data["source_id"]
+    status = form.cleaned_data["status"]
+    if source == "local":
+        if not source_id.isdecimal():
+            raise Http404
+        book = get_object_or_404(Book.objects.visible_to(request.user), pk=source_id)
+        shelved = services.find_shelved(
+            request.user, book.title, [a.name for a in book.authors.all()], book.isbn13
+        )
+        if shelved:
+            return _added(request, shelved, False)
+        return _added(request, *services.shelve(request.user, book, status))
+    data = catalog.cached_result(source, source_id)
+    if data is None:
+        messages.error(request, "Arama sonucunun süresi doldu. Lütfen tekrar ara.")
+        return redirect("add_book")
+    return _added(request, *services.add_external(request.user, data, status))
+
+
+def remove_book(request, pk):
+    user_book = _own_book(request, pk)
+    if request.method == "POST":
+        title = user_book.book.title
+        services.remove_book(user_book)
+        messages.success(request, f"“{title}” kütüphanenden kaldırıldı.")
+        return redirect("library")
+    return render(request, "library/remove.html", {"item": user_book})
 
 
 def _progress_context(user_book, error="", reached_end=False):
@@ -94,6 +165,7 @@ def book_detail(request, pk):
         "visibilities": UserBook.Visibility.choices,
         "months": list(enumerate(MONTHS, start=1)),
         "stars": range(1, 6),
+        "reviews": services.public_reviews(user_book),
     })
 
 
