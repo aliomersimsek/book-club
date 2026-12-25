@@ -8,7 +8,7 @@
 | 1 | Altyapı ve giriş | Google hariç tamamlandı ve yayında doğrulandı |
 | 2 | Katalog ve kütüphane | Yayında, kullanıcı denedi; Google Books canlı denemesi bekliyor |
 | 3 | Barkod ve QR | Yayında, kullanıcı telefonda denedi |
-| 4 | Keşfet (yapay zekâsız) | Yayında; kullanıcı denemesi bekliyor |
+| 4 | Keşfet (yapay zekâsız) | Yayında, kullanıcı denedi |
 | 5 | Kitap kulübü | Başlamadı |
 | 6 | Toplantı ve hatırlatma | Başlamadı |
 | 7 | İstatistik ve rozet | Başlamadı |
@@ -58,7 +58,7 @@ Yayın (2026-12-25): deploy başarılı. Kullanıcı yayında telefonda barkodun
 
 Doğrulama (2026-12-25): 122 test (SQLite) geçti, `ruff` temiz; veritabanı değişikliği yok. Tarayıcıda 360 px genişlikte filtre ve gerçek Open Library ile öneri denendi. Doğrulanmadı: yayın, gerçek telefon.
 
-Düzeltme (2026-12-25): kullanıcı yayında filtrenin sonuç bulamadığını bildirdi (katalog küçük). Filtre artık Open Library'de de arıyor; 125 test geçti, "polisiye, en çok 500" ve "kişisel gelişim, Türkçe, en çok 300" yerelde sonuç verdi. Ardından Google Books listesi eklendi (kullanıcı isteği).
+Düzeltme (2026-12-25): kullanıcı yayında filtrenin sonuç bulamadığını bildirdi (katalog küçük). Filtre artık Open Library'de de arıyor; 125 test geçti, "polisiye, en çok 500" ve "kişisel gelişim, Türkçe, en çok 300" yerelde sonuç verdi. Ardından Google Books listesi eklendi (kullanıcı isteği). Yayına alındı ve kullanıcı filtrenin sonuç verdiğini bildirdi.
 
 ### Faz 5
 - [ ] Davet bağlantısı süre dolunca veya iptal edilince çalışmıyor.
