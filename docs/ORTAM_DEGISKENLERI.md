@@ -73,9 +73,5 @@ Vercel'de farklı olanlar: `DJANGO_DEBUG` boş, `DJANGO_SECRET_KEY` yeni üretil
 
 ## Faz 8: gizlilik sayfası
 
-Vercel'de (Production) ekle, sonra yeniden deploy et:
-
-- `PRIVACY_CONTROLLER`: veri sorumlusunun adı.
-- `PRIVACY_CONTACT`: başvuruların gönderileceği adres. Sayfada herkese görünür.
-
-Boş bırakılırsa sayfada "henüz girilmedi" yazar.
+Vercel'e bir şey eklemek gerekmez. Sayfada "Marginalia yöneticisi" ve `marginalia@takastudios.com` yazar.
+Değiştirmek istersen `PRIVACY_CONTROLLER` ve `PRIVACY_CONTACT` değişkenleri bu değerlerin yerine geçer.

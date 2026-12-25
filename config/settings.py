@@ -150,9 +150,9 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 GOOGLE_BOOKS_API_KEY = env("GOOGLE_BOOKS_API_KEY")
 
-# Shown on the privacy page; set on the host so that no personal detail lives in the code.
-PRIVACY_CONTROLLER = env("PRIVACY_CONTROLLER")
-PRIVACY_CONTACT = env("PRIVACY_CONTACT")
+# Shown on the privacy page. A role name and a project address, not anyone's personal details.
+PRIVACY_CONTROLLER = env("PRIVACY_CONTROLLER", "Marginalia yöneticisi")
+PRIVACY_CONTACT = env("PRIVACY_CONTACT", "marginalia@takastudios.com")
 
 # The site is served from a shared domain (vercel.app): its subdomains and the browser preload
 # list are not ours to opt in.

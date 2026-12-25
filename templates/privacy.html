@@ -8,8 +8,8 @@
 
 <section class="card space-y-2">
   <h2 class="section-title">Veri sorumlusu</h2>
-  <p>{{ controller|default:"[Veri sorumlusunun adı henüz girilmedi]" }}</p>
-  <p>İletişim: {{ contact|default:"[İletişim adresi henüz girilmedi]" }}</p>
+  <p>{{ controller }}</p>
+  <p>İletişim: <a class="link break-all" href="mailto:{{ contact }}">{{ contact }}</a></p>
 </section>
 
 <section class="card space-y-2">

@@ -52,6 +52,6 @@
 | 2026-12-25 | Seri rozeti en uzun seriye bakar; "Kaşif" sayımına "Diğer" türü girmez. | Geçmiş veriler de sayılsın; "Diğer" ayrı bir tür değil. |
 | 2026-12-25 | Arayüz yenilendi: sistemdeki serif yazı tipiyle başlıklar, ikonlu alt menü (geniş ekranda üst menü), kapağı olmayan kitaba yazılı kapak. Dış yazı tipi veya ikon paketi eklenmedi. | Kullanıcı görsel kalitenin artırılmasını istedi; CDN kullanılmıyor. |
 | 2026-12-25 | Yönetici paneli `/yonetim/`; giriş allauth üzerinden (aynı hız sınırı). Panelde yalnızca herkese açık yorumlar gizlenip gösterilir; yorum silinmez. | Plan madde 9. |
-| 2026-12-25 | Gizlilik sayfasındaki ad ve adres `PRIVACY_CONTROLLER`, `PRIVACY_CONTACT` değişkenlerinden gelir. | Kişisel bilgi koda girmesin. |
+| 2026-12-25 | Gizlilik sayfasında varsayılan olarak "Marginalia yöneticisi" ve `marginalia@takastudios.com` yazar; `PRIVACY_CONTROLLER`, `PRIVACY_CONTACT` bunları değiştirir. | Kullanıcı adının ve kişisel adresinin görünmesini istemiyor. |
 | 2026-12-25 | `security.W005` ve `W021` susturuldu. | `vercel.app` alt alan adları ve ön yükleme listesi bize ait değil. |
 | 2026-12-25 | Yedek `dumpdata` ile JSON (`backup` komutu); hata izleme Vercel logları. PWA yalnızca ana ekrana eklenir, çevrimdışı çalışmaz. | Ücretli hizmet istenmiyor; Supabase ücretsiz planda otomatik yedek yok. |
