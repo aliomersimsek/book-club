@@ -36,4 +36,4 @@ Kalanlar:
 
 Barkod ve QR yerelde uygulandı; kapak tanıma projeden çıkarıldı. Yayında; kullanıcı telefonda barkod okuttu (telefon ve tarayıcı belirtilmedi).
 
-Faz 4 yapay zekâsız Keşfet olarak yayında ve kullanıcı denedi. Faz 5 (kitap kulübü) yayında ve kullanıcı denedi. Faz 6 yayında ve denendi. Faz 7 (istatistik ve rozet) yerelde uygulandı; yayın için: üretim migration'ı (`stats.0001`, `clubs.0004`), push, ardından üretimde `backfill_badges`. Onay bekliyor.
+Faz 4 yapay zekâsız Keşfet olarak yayında ve kullanıcı denedi. Faz 5 (kitap kulübü) yayında ve kullanıcı denedi. Faz 7 (istatistik ve rozet) yayında; kullanıcı denemesi bekliyor. Sıradaki iş: Faz 8 (yayına hazırlık) planı.

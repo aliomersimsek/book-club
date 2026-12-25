@@ -11,7 +11,7 @@
 | 4 | Keşfet (yapay zekâsız) | Yayında, kullanıcı denedi |
 | 5 | Kitap kulübü | Yayında, kullanıcı denedi |
 | 6 | Toplantı ve geri sayım | Yayında, kullanıcı denedi |
-| 7 | İstatistik ve rozet | Yerelde uygulandı; yayın onayı bekliyor |
+| 7 | İstatistik ve rozet | Yayında; kullanıcı denemesi bekliyor |
 | 8 | Yayına hazırlık | Başlamadı |
 
 ## Kabul kriterleri
@@ -81,7 +81,7 @@ Doğrulama (2026-12-25): 152 test SQLite ve Postgres 17'de geçti, `ruff` temiz.
 - [x] Eksik ay veya sayfa sayısı hataya yol açmıyor.
 - [x] Rozet yalnızca bir kez veriliyor; geçmiş veriler için `backfill_badges` komutu var.
 
-Doğrulama (2026-12-25): 162 test SQLite ve Postgres 17'de geçti, `ruff` temiz. Tarayıcıda 360 px genişlikte istatistik, grafik ve profil rozetleri denendi. Doğrulanmadı: üretim migration'ı, yayın, üretimde `backfill_badges`, gerçek telefon.
+Doğrulama (2026-12-25): 162 test SQLite ve Postgres 17'de geçti, `ruff` temiz. Tarayıcıda 360 px genişlikte istatistik, grafik ve profil rozetleri denendi. Üretim migration'ı, deploy ve `backfill_badges` yapıldı. Doğrulanmadı: yayında giriş yapılmış ekranlar, gerçek telefon.
 
 ### Faz 8
 - [ ] `manage.py check --deploy` uyarıları giderildi veya gerekçelendirildi.
