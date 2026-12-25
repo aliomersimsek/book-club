@@ -5,7 +5,7 @@
 | Faz | Konu | Durum |
 |---|---|---|
 | 0 | Prototip (yerel) | Uygulandı; kullanıcı incelemesi ve onayı bekliyor |
-| 1 | Altyapı ve giriş | Google hariç tamamlandı ve yayında doğrulandı |
+| 1 | Altyapı ve giriş | Tamamlandı ve yayında doğrulandı |
 | 2 | Katalog ve kütüphane | Yayında, kullanıcı denedi; Google Books canlı denemesi bekliyor |
 | 3 | Barkod ve QR | Yayında, kullanıcı telefonda denedi |
 | 4 | Keşfet (yapay zekâsız) | Yayında, kullanıcı denedi |
@@ -25,12 +25,11 @@
 Doğrulama (2026-12-24): `pytest` 49 test geçti, `ruff` temiz. README adımları projenin temiz bir kopyasında çalıştırıldı (uv önbelleği ve kurulu Python 3.13 vardı). Ekranlar tarayıcıda 360 px genişlikte ölçüldü; gerçek telefonda denenmedi. Giriş ve kayıt ekranlarına menüden değil, çıkış yapınca ulaşılır.
 
 ### Faz 1
-- [ ] Yayındaki adreste iki yöntemle de giriş yapılıyor. (Kullanıcı adı/e-posta + parola: kullanıcı yayında doğruladı. Google ertelendi.)
+- [x] Yayındaki adreste kullanıcı adı veya e-posta + parola ile giriş yapılıyor.
 - [x] Veri Supabase'e yazılıyor; ardışık isteklerde prepared statement hatası yok.
 - [x] Anon anahtarla tablolar okunamıyor.
-- [ ] Aynı e-postalı hesaplar kendiliğinden birleşmiyor. (Google ile birlikte ertelendi)
 
-Durum (2026-12-24): yayın https://book-club-seven-chi.vercel.app. 69 test (SQLite; Postgres 17'de 68 test, sonradan eklenen adres testi yalnızca SQLite'ta) geçti. Üretimde kayıt, kitap ekleme ve avatar yükleme doğrulandı; avatar Storage'da. Anon anahtarla REST istekleri veri döndürmüyor (503 PGRST002) ve `anon` rolü RLS nedeniyle satır görmüyor (23/23 tablo, politika yok). Doğrulanmadı: şifre sıfırlama (SMTP boş), yayında hız sınırı ve hesap silme, Data API düğmesinin kapalı olduğu (panelden bakılmadı).
+Durum (2026-12-24): yayın https://book-club-seven-chi.vercel.app. 69 test (SQLite; Postgres 17'de 68 test, sonradan eklenen adres testi yalnızca SQLite'ta) geçti. Üretimde kayıt, kitap ekleme ve avatar yükleme doğrulandı; avatar Storage'da. Anon anahtarla REST istekleri veri döndürmüyor (503 PGRST002) ve `anon` rolü RLS nedeniyle satır görmüyor (23/23 tablo, politika yok). Doğrulanmadı: şifre sıfırlama (SMTP boş), yayında hız sınırı ve hesap silme, Data API düğmesi sonradan kullanıcı tarafından kapalı olarak doğrulandı.
 
 ### Faz 2
 - [ ] Türkçe ve yabancı kitap aranıp eklenebiliyor; kaynak çökünce elle giriş çalışıyor. (Open Library ile yerelde denendi; Google Books anahtar olmadığı için canlı denenmedi.)
@@ -49,6 +48,8 @@ Yayın (2026-12-25): `catalog.0003` üretime uygulandı, deploy başarılı; `/h
 Doğrulama (2026-12-25): 111 test (SQLite) geçti, `ruff` temiz; veritabanı değişikliği yok. Tarayıcıda 360 px genişlikte sahte kamera akışındaki çizilmiş EAN-13 barkod ve yüklenen QR görseli okundu; izin reddi taklit edildiğinde yönlendirme mesajı çıktı. Doğrulanmadı: gerçek kamera, Android Chrome, iOS Safari, yayın.
 
 Yayın (2026-12-25): deploy başarılı. Kullanıcı yayında telefonda barkodun okunduğunu bildirdi; hangi telefon ve tarayıcıyla denediği belirtilmediği için Android Chrome ve iOS Safari kriteri işaretlenmedi.
+
+Kullanıcı barkod okumayı iPhone'da denedi, çalışıyor (2026-12-25). Android Chrome denenmediği için ilk kriter işaretlenmedi.
 
 ### Faz 4
 - [x] "Bilim kurgu, Türkçe, en çok 300 sayfa" filtresi yalnızca uyan kitapları döndürüyor.

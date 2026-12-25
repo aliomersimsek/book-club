@@ -30,7 +30,7 @@ Kullanıcıların okudukları kitapları takip ettiği, kendine kitap önerisi a
 
 | Modül | Kullanıcının yapabildiği |
 |---|---|
-| Hesap | Kullanıcı adı + şifre veya Google ile giriş |
+| Hesap | Kullanıcı adı veya e-posta + şifre ile giriş |
 | Kütüphane | Dört sekmede kitap takibi, puan, yorum, okuma tarihi, sayfa ilerlemesi |
 | Hızlı ekleme | Barkod/QR tarama, arama, elle giriş |
 | Keşfet | Katalogda filtre, basit öneri, en çok eklenenler |
@@ -151,9 +151,7 @@ Tüm modellerde `created_at` ve `updated_at` vardır. Zamanlar UTC saklanır, `E
 ## 6. Özellikler ve iş kuralları
 
 ### 6.1 Giriş
-- Kullanıcı adı + şifre ile kayıt ve giriş; Google ile giriş. E-posta kayıtta istenir (şifre sıfırlama ve hatırlatma için).
-- Google ile ilk girişte kullanıcı adı otomatik önerilir, kullanıcı değiştirebilir.
-- Google e-postası mevcut bir hesapla aynıysa hesaplar kendiliğinden **birleştirilmez**. Kullanıcı şifresiyle girip profilden Google'ı bağlar.
+- Kullanıcı adı veya e-posta + şifre ile kayıt ve giriş. E-posta kayıtta istenir (şifre sıfırlama ve hatırlatma için).
 - Giriş denemelerinde hız sınırı, şifre sıfırlama, çıkış, hesap silme bulunur.
 
 ### 6.2 Kütüphane
@@ -248,7 +246,7 @@ Mobil öncelikli (360 px'den başlayarak). Mobilde alt menü: **Ana sayfa, Küt�
 
 | Ekran | İçerik |
 |---|---|
-| Giriş / kayıt | Kullanıcı adı-şifre, Google düğmesi, şifre sıfırlama |
+| Giriş / kayıt | Kullanıcı adı-şifre, şifre sıfırlama |
 | Ana sayfa | Okunan kitaplar ve hızlı sayfa güncelleme, yaklaşan toplantı, öneriler, popülerler |
 | Kütüphane | Dört sekme, arama, filtre, sıralama |
 | Kitap detayı | Bilgiler, durum, ilerleme, puan, yorum, okuma ayı/yılı, herkese açık yorumlar |
@@ -257,7 +255,7 @@ Mobil öncelikli (360 px'den başlayarak). Mobilde alt menü: **Ana sayfa, Küt�
 | Kulüpler | Kulüp listesi, kulüp kurma, davetler |
 | Kulüp detayı | Ortak kitap, ilerleme panosu, toplantı, öneriler, üyeler |
 | İstatistik | Yıl seçimi, grafikler, hedef |
-| Profil | Rozetler, ayarlar, Google bağlantısı, hesap silme |
+| Profil | Rozetler, ayarlar, hesap silme |
 | Bildirimler | Liste, okundu işareti |
 
 Her listede boş durum, yükleniyor ve hata görünümü olsun. Grafikler sayısal karşılığıyla birlikte verilsin. Klavye ile kullanım, form etiketleri ve yeterli kontrast sağlansın.
@@ -298,13 +296,12 @@ Her listede boş durum, yükleniyor ve hata görünümü olsun. Grafikler sayıs
 ### Faz 1: Altyapı ve giriş
 - Supabase bağlantısı, migration akışı, Data API kontrolü, Storage.
 - Vercel yayını, ortam değişkenleri, `/healthz/` ucu.
-- allauth ile Google girişi, şifre sıfırlama, hız sınırı, profil.
+- allauth ile şifre sıfırlama, hız sınırı, profil.
 
 **Kabul kriterleri**
-- [ ] Yayındaki adreste iki yöntemle de giriş yapılıyor.
+- [ ] Yayındaki adreste giriş yapılıyor.
 - [ ] Veri Supabase'e yazılıyor; ardışık isteklerde prepared statement hatası yok.
 - [ ] Anon anahtarla tablolar okunamıyor.
-- [ ] Aynı e-postalı hesaplar kendiliğinden birleşmiyor.
 
 ### Faz 2: Katalog ve kütüphane
 - Google Books ve Open Library istemcileri, tür eşleme, filtreli arama, yinelenen kitap kontrolü.
@@ -381,7 +378,6 @@ Her listede boş durum, yükleniyor ve hata görünümü olsun. Grafikler sayıs
 | `APP_NAME`, `SITE_URL` | 0–1 | Uygulama adı ve adresi |
 | `DATABASE_URL` | 1 | Supabase transaction pooler (6543) |
 | `MIGRATION_DATABASE_URL` | 1 | Supabase session pooler (5432); yalnızca yerelde |
-| `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` | 1 | Google girişi |
 | `SUPABASE_S3_ENDPOINT`, `SUPABASE_S3_REGION`, `SUPABASE_S3_ACCESS_KEY`, `SUPABASE_S3_SECRET_KEY`, `SUPABASE_BUCKET` | 1 | Dosya depolama |
 | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | 1 | SMTP: şifre sıfırlama, hatırlatma |
 | `GOOGLE_BOOKS_API_KEY` | 2 | Kitap arama |
@@ -395,7 +391,7 @@ Her listede boş durum, yükleniyor ve hata görünümü olsun. Grafikler sayıs
 
 Claude Code ilgili faz başlarken bu adımları hatırlatır ve hazır olmasını bekler.
 
-- **Faz 1:** Supabase projesi, Vercel hesabı ve GitHub deposu; Google Cloud'da OAuth istemcisi (yerel ve yayın dönüş adresleri); SMTP hizmeti.
+- **Faz 1:** Supabase projesi, Vercel hesabı ve GitHub deposu; SMTP hizmeti.
 - **Faz 2:** Google Cloud'da Books API'yi açıp anahtar oluşturma.
 - **Faz 3:** Gerçek telefonlarda tarama testi.
 - **Faz 8:** Alan adı, gizlilik/KVKK metni onayı. Vercel Hobby planı yalnızca kişisel ve ticari olmayan kullanım içindir; ticari yayında Pro gerekir.

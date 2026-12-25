@@ -39,3 +39,4 @@
 | 2026-12-25 | En çok eklenenler için alt sınır 3 okur. | Az kullanıcıda kimin ne okuduğu anlaşılmasın. |
 | 2026-12-25 | Filtre Open Library'de de arar; ölçütleri kaynak uygular, Google Books kullanılmaz. | Katalog küçük olduğu için kullanıcı sonuç bulamadı; Google sonuçları süzülemiyor. |
 | 2026-12-25 | Filtrede Google Books ayrı ve süzülmemiş listelenir; dil Türkçe ise tür Türkçe kelimeyle aranır. | Kullanıcı istedi; Google süzmeye izin vermiyor, `subject:` aramasında dil ayarını yok sayıyor. |
+| 2026-12-25 | Google ile giriş projeden çıkarıldı; önceki erteleme kararının yerine geçer. | Kullanıcı isteği. |

@@ -33,22 +33,7 @@ uv run python -c "from django.core.management.utils import get_random_secret_key
    - `SUPABASE_S3_REGION`: sayfada gösterilen değer
    - `SUPABASE_S3_ACCESS_KEY`, `SUPABASE_S3_SECRET_KEY`: gizli anahtar bir kez gösterilir
 
-## 3. Google ile giriş (ertelendi)
-
-[Google Cloud Console](https://console.cloud.google.com/) içinde bir proje oluştur.
-
-1. **Google Auth platform > Branding > Get Started**: uygulama adı, destek e-postası, **Audience: External**, iletişim e-postası.
-2. **Google Auth platform > Clients > Create Client**, tür **Web application**.
-3. **Authorized redirect URIs** (sondaki `/` dahil, birebir):
-   - `http://localhost:8000/accounts/google/login/callback/`
-   - `http://127.0.0.1:8000/accounts/google/login/callback/`
-   - Vercel adresi belli olunca: `https://<uygulama>.vercel.app/accounts/google/login/callback/`
-4. **Authorized JavaScript origins**: aynı adreslerin yolsuz hali (`http://localhost:8000` gibi).
-5. Client ID → `GOOGLE_OAUTH_CLIENT_ID`, Client secret → `GOOGLE_OAUTH_CLIENT_SECRET` (bir kez tam gösterilir).
-
-Yalnızca ad ve e-posta istendiği için test kullanıcısı eklemen gerekmez.
-
-## 4. E-posta (SMTP)
+## 3. E-posta (SMTP)
 
 Alan adın olmadığı için en basit yol Gmail uygulama şifresi. Google hesabında 2 adımlı doğrulama açık olmalı.
 [Uygulama şifreleri](https://myaccount.google.com/apppasswords) sayfasında 16 karakterlik şifre üret.
@@ -63,7 +48,7 @@ Alan adın olmadığı için en basit yol Gmail uygulama şifresi. Google hesab�
 
 Hatırlatma e-postalarında gönderen olarak bu adres görünür. İstemezsen ayrı bir Gmail hesabı aç.
 
-## 5. GitHub ve Vercel
+## 4. GitHub ve Vercel
 
 Yayın adımı Faz 1 kodu hazır olunca yapılır.
 
@@ -79,7 +64,7 @@ Vercel'de **Enable access to System Environment Variables** açık olmalı; uygu
 Vercel'de farklı olanlar: `DJANGO_DEBUG` boş, `DJANGO_SECRET_KEY` yeni üretilmiş, `ALLOWED_HOSTS=<uygulama>.vercel.app`,
 `CSRF_TRUSTED_ORIGINS=https://<uygulama>.vercel.app`, `SITE_URL` aynı adres, `MIGRATION_DATABASE_URL` girilmez.
 
-## 6. Google Books (Faz 2)
+## 5. Google Books (Faz 2)
 
 1. **APIs & Services > Library**: "Books API" → **Enable**.
 2. **APIs & Services > Credentials > Create credentials > API key**.

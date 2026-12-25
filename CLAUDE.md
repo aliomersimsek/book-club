@@ -37,7 +37,7 @@ DB_TARGET=migration uv run python manage.py migrate          # ÜRETİM; önce k
 
 - Python 3.13, Django 5.2 LTS; Django şablonları + HTMX + Alpine.js + Tailwind (ayrı frontend yok).
 - Veritabanı: `DEBUG` açıkken SQLite; `DEBUG` kapalıyken (veya `DB_TARGET` verilince) Supabase Postgres (`psycopg` 3). Tek Supabase projesi üretimdir.
-- Kimlik: `django-allauth` (Google ertelendi). Supabase Auth kullanılmaz. `User` ilk migration'dan beri özel model.
+- Kimlik: `django-allauth`, kullanıcı adı veya e-posta + şifre (Google girişi yok). Supabase Auth kullanılmaz. `User` ilk migration'dan beri özel model.
 - Yayın: Vercel Python runtime. Dosya sistemi kalıcı değil.
 - Yapı: `config/` (ayarlar, url), `apps/{accounts,catalog,library,assistant,clubs,notifications,stats}`, `templates/`, `static/`.
 
